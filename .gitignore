@@ -5,3 +5,12 @@ __pycache__/
 .venv/
 adapters/
 logs/
+
+cat << 'EOF' >> .gitignore
+
+CHECKIN_3.md
+CHECKIN_4.md
+DATA_EXPLORATION.md
+PROJECT_PLAN.md
+
+EOF
