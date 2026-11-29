@@ -8,3 +8,4 @@ bitsandbytes
 datasets
 jinja2
 matplotlib
+gradio          # demo_app.py (interactive bug-repair demo)
