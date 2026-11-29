@@ -3,9 +3,8 @@
 `demo_app.py` is a [Gradio](https://gradio.app) app for the slides / offline video. Paste a buggy
 Python function and its unit tests, and it runs the project's **repair protocol** — generate a fix,
 run the tests in the sandbox, feed the failure back, repeat — for the **baseline, LoRA and QLoRA**
-systems **side by side**. The demo makes **1 repair attempt** by default to keep clicks quick
-(`ROUNDS` in `demo_app.py`); the reported evaluation uses 3 rounds. Every preset gives the same
-result either way, because all of their fixes land in round 1.
+systems **side by side**. A **Max rounds** slider (1–3, default 3, the same as the evaluation)
+sets how many attempts each system gets. Use 1 for quick clicks, or 3 to show the feedback loop.
 
 It reuses the exact same pieces as the evaluation harness (`load_system`/`generate` from
 `src/evaluate.py`, `render_prompt`/`extract_code` from `src/prompts.py`, `run`/`format_feedback`
@@ -57,8 +56,19 @@ from `src/mutate.py`), so what you see on screen matches the evaluated numbers.
 
 ## Recording the offline video
 
-- Use the **preset dropdown** — four known buggy tasks (operator, off-by-one, wrong-return,
-  negated-condition bugs) that make a clean recording. Or paste your own buggy code + tests.
+- Use the **preset dropdown**. All six are real cases from the MBPP test eval, re-checked live
+  on an A100 at 3 rounds:
+
+  | Preset | Baseline | LoRA | QLoRA | Shows |
+  |---|---|---|---|---|
+  | ① Sort matrix, ② Regex match, ③ Most-common words | ❌ | ✅ round 1 | ✅ round 1 | why fine-tuning is needed |
+  | ④ Prism volume | ❌ | ✅ round 1 | ❌ | LoRA beats QLoRA |
+  | ⑤ Sequential search | ❌ | ✅ round 2 | ✅ round 2 | two bugs, one fixed per round |
+  | ⑥ Sum of repeats | ❌ | ✅ round 2 | ❌ | wrong first guess, fixed by feedback |
+
+  ⑤ and ⑥ need Max rounds ≥ 2. ⑤ is the slowest preset (close to a minute with all three
+  systems), because the sandbox waits for the infinite loop to time out. You can also paste your
+  own buggy code and tests.
 - Click **Repair 🔧**. Each column shows the initial code (failing), every repair round with a
   ✅/❌ test badge and the feedback that was fed back, and a FIXED/NOT-FIXED summary with timing.
 - Good narrative: pick a case where **baseline fails but LoRA/QLoRA fix it**, to show the

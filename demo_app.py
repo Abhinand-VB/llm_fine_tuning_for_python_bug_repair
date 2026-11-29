@@ -47,7 +47,7 @@ SYSTEM_LABEL = {
 }
 MODEL_ID_DEFAULT = "Qwen/Qwen2.5-Coder-0.5B-Instruct"
 MAX_NEW_TOKENS = 512
-ROUNDS = 1   # single repair attempt for a snappier demo (the evaluation itself uses 3 rounds)
+ROUNDS = 3   # default max repair rounds; the UI slider can lower it to 1 for quicker clicks
 
 # A model/tokenizer per system, loaded on first use and then cached.
 _LOADED = {}
@@ -122,6 +122,41 @@ PRESETS = {
             "assert find_Volume(1, 2, 1) == 1"
         ),
     },
+    # Multi-round presets: the fix needs test feedback from an earlier round (MBPP tasks 280, 42).
+    # Two bugs: `or` makes the loop infinite (sandbox TimeoutError), and it returns the list
+    # instead of `found`. In the eval LoRA fixed the loop in round 1 and the return in round 2.
+    "⑤ Sequential search — two bugs, one fixed per round (needs feedback)": {
+        "problem": "Write a function to search an element in the given array by using sequential search.",
+        "code": (
+            "def sequential_search(dlist, item):\n"
+            "    pos = 0\n"
+            "    found = False\n"
+            "    while pos < len(dlist) or not found:\n"
+            "        if dlist[pos] == item:\n"
+            "            found = True\n"
+            "        else:\n"
+            "            pos = pos + 1\n"
+            "    return (dlist, pos)"
+        ),
+        "tests": (
+            "assert sequential_search([11, 23, 58, 31, 56, 77, 43, 12, 65, 19], 31) == (True, 3)\n"
+            "assert sequential_search([12, 32, 45, 62, 35, 47, 44, 61], 61) == (True, 7)\n"
+            "assert sequential_search([9, 10, 17, 19, 22, 39, 48, 56], 48) == (True, 6)"
+        ),
+    },
+    # LoRA's first guess (== 2) is wrong; the failing test steers it to > 1 in round 2.
+    "⑥ Sum of repeats — wrong first guess, fixed by feedback (boundary bug)": {
+        "problem": "Write a python function to find the sum of repeated elements in a given array.",
+        "code": (
+            "def find_Sum(arr, n):\n"
+            "    return sum([x for x in arr if arr.count(x) > 2])"
+        ),
+        "tests": (
+            "assert find_Sum([1, 2, 3, 1, 1, 4, 5, 6], 8) == 3\n"
+            "assert find_Sum([1, 2, 3, 1, 1], 5) == 3\n"
+            "assert find_Sum([1, 1, 2], 3) == 2"
+        ),
+    },
 }
 
 
@@ -182,16 +217,16 @@ def repair_one(system, problem, buggy_code, tests, rounds=ROUNDS):
 
 # ------------------------------------------------------------------ rendering
 
-def render_result(system, result):
+def render_result(system, result, rounds):
     """Format one system's repair run as Markdown for its column."""
     lines = [f"### {SYSTEM_LABEL[system]}"]
     solved = result["solved_round"]
     if solved == 0:
         lines.append("> The code already passed its tests (nothing to repair).")
     elif solved is not None:
-        lines.append(f"**✅ FIXED after {solved} round(s)** · {result['seconds']:.1f}s")
+        lines.append(f"**✅ FIXED in round {solved}** · {result['seconds']:.1f}s")
     else:
-        lines.append(f"**❌ NOT FIXED after {ROUNDS} rounds** · {result['seconds']:.1f}s")
+        lines.append(f"**❌ NOT FIXED after {rounds} round(s)** · {result['seconds']:.1f}s")
 
     for step in result["rounds"]:
         r = step["round"]
@@ -205,8 +240,9 @@ def render_result(system, result):
     return "\n".join(lines)
 
 
-def run_demo(selected, problem, buggy_code, tests_text):
+def run_demo(selected, rounds, problem, buggy_code, tests_text):
     """Gradio callback: run the chosen systems and return one Markdown string per column."""
+    rounds = int(rounds or ROUNDS)
     tests = [ln for ln in (tests_text or "").splitlines() if ln.strip()]
     outputs = {s: "" for s in SYSTEMS}
 
@@ -226,8 +262,8 @@ def run_demo(selected, problem, buggy_code, tests_text):
         if s not in selected:
             continue
         try:
-            result = repair_one(s, problem.strip(), buggy_code, tests)
-            outputs[s] = render_result(s, result)
+            result = repair_one(s, problem.strip(), buggy_code, tests, rounds=rounds)
+            outputs[s] = render_result(s, result, rounds)
         except Exception:
             outputs[s] = f"### {SYSTEM_LABEL[s]}\n**Error:**\n```\n{traceback.format_exc()}\n```"
     return [outputs[s] for s in SYSTEMS]
@@ -240,7 +276,7 @@ def build_ui(default_systems):
         gr.Markdown(
             "# 🐛→✅ LLM Fine-Tuning for Python Bug Repair\n"
             "Give the model buggy Python and its unit tests. Each system gets up to "
-            f"**{ROUNDS} rounds** to fix it: generate a fix, run the tests in a sandbox, feed the "
+            "**Max rounds** attempts to fix it: generate a fix, run the tests in a sandbox, feed the "
             "failure back, repeat. Baseline is the untuned model; LoRA and QLoRA are fine-tuned on "
             "our MBPP bug-mutation data. *(CMPE 258 — Qwen2.5-Coder-0.5B-Instruct)*"
         )
@@ -253,6 +289,9 @@ def build_ui(default_systems):
                     info="Pick an example, or edit the fields below / paste your own.")
                 systems = gr.CheckboxGroup(
                     choices=list(SYSTEMS), value=default_systems, label="Systems to compare")
+                rounds = gr.Slider(
+                    minimum=1, maximum=3, step=1, value=ROUNDS, label="Max rounds",
+                    info="1 = single attempt (fastest). 3 = feed test failures back for up to 3 tries.")
                 problem = gr.Textbox(label="Problem description", lines=2)
                 buggy = gr.Code(label="Buggy code", language="python", lines=10)
                 tests = gr.Textbox(
@@ -270,7 +309,7 @@ def build_ui(default_systems):
         problem.value, buggy.value, tests.value = p0
 
         preset.change(load_preset, inputs=preset, outputs=[problem, buggy, tests])
-        btn.click(run_demo, inputs=[systems, problem, buggy, tests],
+        btn.click(run_demo, inputs=[systems, rounds, problem, buggy, tests],
                   outputs=[out_baseline, out_lora, out_qlora])
     return demo
 
