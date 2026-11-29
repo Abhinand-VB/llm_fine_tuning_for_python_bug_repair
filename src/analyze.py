@@ -303,21 +303,31 @@ def write_examples(evals, k=3):
     if not base or not tuned:
         return
     name, tuned = tuned
+    qlora = evals.get(("qlora", "mbpp")) if name != "qlora" else None
     data = load_eval_set("mbpp", len(base["per_task"]))
+    vs = f"Baseline vs {LABELS[name]}" + (f" vs {LABELS['qlora']}" if qlora else "")
     L = ["# Qualitative examples (MBPP test mutants)", "",
-         f"Baseline vs {LABELS[name]}. Code is the final program each system produced.", ""]
+         f"{vs}. Code is the final program each system produced.", ""]
+
+    rnd = lambda r: "failed all 3" if r is None else f"solved round {r}"
 
     def block(title, i):
         ex, b, t = data[i], base["per_task"][i], tuned["per_task"][i]
         last = lambda row: row["rounds"][-1]["code"] if row["rounds"] else ""
-        return [f"### {title}: task {ex['task_id']} ({ex['bug_type']}, {ex['mutation']})", "",
-                f"**Problem:** {ex['problem']}", "", "**Buggy code**", "```python",
-                ex["buggy_code"], "```", "", f"**Initial feedback**", "```", ex["feedback"], "```", "",
-                f"**Baseline** (solved round {b['solved_round']})", "```python", last(b), "```", "",
-                f"**{LABELS[name]}** (solved round {t['solved_round']})", "```python", last(t),
-                "```", ""]
+        lines = [f"### {title}: task {ex['task_id']} ({ex['bug_type']}, {ex['mutation']})", "",
+                 f"**Problem:** {ex['problem']}", "", "**Buggy code**", "```python",
+                 ex["buggy_code"], "```", "", f"**Initial feedback**", "```", ex["feedback"], "```", "",
+                 f"**Baseline** ({rnd(b['solved_round'])})", "```python", last(b), "```", "",
+                 f"**{LABELS[name]}** ({rnd(t['solved_round'])})", "```python", last(t),
+                 "```", ""]
+        if qlora:
+            q = qlora["per_task"][i]
+            lines += [f"**{LABELS['qlora']}** ({rnd(q['solved_round'])})", "```python",
+                      last(q), "```", ""]
+        return lines
 
-    n = min(len(base["per_task"]), len(tuned["per_task"]))
+    n = min([len(base["per_task"]), len(tuned["per_task"])]
+            + ([len(qlora["per_task"])] if qlora else []))
     won = [i for i in range(n) if tuned["per_task"][i]["solved_round"] is not None
            and base["per_task"][i]["solved_round"] is None]
     lost = [i for i in range(n) if tuned["per_task"][i]["solved_round"] is None
@@ -326,15 +336,45 @@ def write_examples(evals, k=3):
                  and base["per_task"][i]["solved_round"] is None]
     noop = [i for i in range(n) if base["per_task"][i]["rounds"]
             and base["per_task"][i]["rounds"][0].get("unchanged")]
+    q_won = [i for i in range(n) if qlora and qlora["per_task"][i]["solved_round"] is not None
+             and base["per_task"][i]["solved_round"] is None]
+    q_txt = f"; {LABELS['qlora']} fixed {len(q_won)} the baseline missed" if qlora else ""
     L += [f"Counts over {n} tasks: {LABELS[name]} fixed {len(won)} the baseline missed; the "
           f"baseline fixed {len(lost)} that {LABELS[name]} missed; {len(both_fail)} unsolved by "
-          f"both; the baseline returned the buggy code unchanged in round 1 on {len(noop)}.", ""]
+          f"both{q_txt}; the baseline returned the buggy code unchanged in round 1 on {len(noop)}.", ""]
+    
+    if qlora:
+        q = qlora["per_task"]
+        t = tuned["per_task"]
+        lora_over_qlora = [i for i in range(n) if t[i]["solved_round"] is not None
+                           and q[i]["solved_round"] is None]
+        qlora_over_lora = [i for i in range(n) if q[i]["solved_round"] is not None
+                           and t[i]["solved_round"] is None]
+        both_tuned = [i for i in range(n) if t[i]["solved_round"] is not None
+                      and q[i]["solved_round"] is not None]
+        
+        counts_by_sys = {
+            LABELS["baseline"]: sum(1 for i in range(n)
+                                    if base["per_task"][i]["solved_round"] is not None),
+            LABELS[name]: sum(1 for i in range(n) if t[i]["solved_round"] is not None),
+            LABELS["qlora"]: sum(1 for i in range(n) if q[i]["solved_round"] is not None),
+        }
+        best = max(counts_by_sys, key=counts_by_sys.get)
+        
+        L[-2] = (L[-2][:-1] + f"; {LABELS[name]} fixed {len(lora_over_qlora)} that {LABELS['qlora']} "
+                 f"missed; {LABELS['qlora']} fixed {len(qlora_over_lora)} that {LABELS[name]} missed; "
+                 f"{len(both_tuned)} solved by both {LABELS[name]} and {LABELS['qlora']}."
+                 f" Overall, {best} solved the most tasks ({counts_by_sys[best]}/{n}).")
+        
+        
     for title, idx in ((f"{LABELS[name]} repairs, baseline fails", won),
                        (f"Baseline repairs, {LABELS[name]} fails", lost),
                        ("Both fail", both_fail),
                        ("Baseline returns the bug unchanged", noop)):
         for i in idx[:k]:
             L += block(title, i)
+            
+    
     (RESULTS / "examples.md").write_text("\n".join(L), encoding="utf-8")
 
 
