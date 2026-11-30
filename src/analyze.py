@@ -437,7 +437,7 @@ def main():
     fig_accuracy_vs_compute(plt, rows)
     fig_by_bug_type(plt, rows)
     fig_loss(plt, train)
-    fig_epoch_ablation(plt, train, evals)
+    fig_epoch_ablation(plt, train, rows)
     write_examples(evals)
     found = [f"train_{s}" for s in train if train[s]] + [f"eval_{s}_{e}" for (s, e) in evals
                                                           if evals[(s, e)]]
