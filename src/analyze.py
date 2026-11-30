@@ -293,6 +293,51 @@ def fig_loss(plt, train):
     plt.close(fig)
 
 
+ABLATIONS = ROOT / "results" / "ablations"
+
+
+def fig_epoch_ablation(plt, train, evals):
+    """Compare 3-epoch (main) vs 1-epoch ablation repair curves on MBPP if ablation evals exist."""
+    ab_evals = {
+        s: load(ABLATIONS / f"eval_{s}_1ep_mbpp.json")
+        for s in ("lora", "qlora")
+    }
+    present = [s for s in ("lora", "qlora") if ab_evals[s] and get(evals, s, "mbpp", "repair_rate_by_round")]
+    if not present:
+        return
+
+    fig, axes = plt.subplots(1, len(present), figsize=(5.4 * len(present), 3.6), squeeze=False)
+    for ax, s in zip(axes[0], present):
+        rr_3ep = get(evals, s, "mbpp", "repair_rate_by_round")
+        rr_1ep = (ab_evals[s].get("metrics") or {}).get("repair_rate_by_round") or {}
+
+        ks = [1, 2, 3]
+        ys_3ep = [100 * rr_3ep[str(k)] for k in ks if str(k) in rr_3ep]
+        ys_1ep = [100 * rr_1ep[str(k)] for k in ks if str(k) in rr_1ep]
+
+        ax.plot(ks[: len(ys_3ep)], ys_3ep, color=COLORS[s], linewidth=2, marker=MARKERS[s],
+                markersize=7, markeredgecolor="white", markeredgewidth=1.5, label="3 epochs (main)")
+        ax.plot(ks[: len(ys_1ep)], ys_1ep, color=COLORS[s], linewidth=2, linestyle="--",
+                marker="D", markersize=6, markeredgecolor="white", markeredgewidth=1.5,
+                label="1 epoch (ablation)")
+
+        if ys_3ep:
+            ax.annotate(f"3ep: {ys_3ep[-1]:.1f}%", (ks[len(ys_3ep) - 1], ys_3ep[-1]),
+                        xytext=(6, 4), textcoords="offset points", fontsize=8, color=INK)
+        if ys_1ep:
+            ax.annotate(f"1ep: {ys_1ep[-1]:.1f}%", (ks[len(ys_1ep) - 1], ys_1ep[-1]),
+                        xytext=(6, -12), textcoords="offset points", fontsize=8, color=INK_2)
+
+        ax.set_xticks([1, 2, 3])
+        ax.set_xlim(0.8, 3.75)
+        ax.set_ylim(0, 100)
+        style(ax, f"{LABELS[s]}: 1-epoch vs 3-epoch (MBPP)", "Repaired by round k (%)", "Repair round")
+        ax.legend(frameon=False, fontsize=8, loc="upper left")
+
+    fig.tight_layout()
+    fig.savefig(FIGURES / "epoch_ablation_comparison.png", dpi=200)
+    plt.close(fig)
+
 # ------------------------------------------------------------------ qualitative examples
 
 def write_examples(evals, k=3):
@@ -392,6 +437,7 @@ def main():
     fig_accuracy_vs_compute(plt, rows)
     fig_by_bug_type(plt, rows)
     fig_loss(plt, train)
+    fig_epoch_ablation(plt, train, evals)
     write_examples(evals)
     found = [f"train_{s}" for s in train if train[s]] + [f"eval_{s}_{e}" for (s, e) in evals
                                                           if evals[(s, e)]]

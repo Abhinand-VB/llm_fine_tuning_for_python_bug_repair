@@ -1,0 +1,2559 @@
+[
+  {
+    "file": "/Users/neharao/Downloads/College/SJSU - MS/Fall 26/CMPE 258 - DL/Project/llm_fine_tuning_for_python_bug_repair/results/eval_baseline_humaneval-gen.json",
+    "system": "baseline",
+    "eval_set": "humaneval-gen",
+    "model": "/home/019107920/models/Qwen2.5-Coder-0.5B-Instruct",
+    "few_shot": 1,
+    "rounds": 3,
+    "pass_rate": 0.5549,
+    "pass_at_1": 0.5122,
+    "n_tasks": 164,
+    "repair_rate_by_round": {
+      "1": 0.0875,
+      "2": 0.0875,
+      "3": 0.0875
+    },
+    "avg_repair_rounds_used": 2.825,
+    "unchanged_rate_round1": 0.5625,
+    "lowest_repair_by_bug_type": [
+      {
+        "key": "generation",
+        "n": 80,
+        "repair_rate": 0.0875
+      }
+    ],
+    "lowest_repair_by_initial_error": [
+      {
+        "key": "TypeError",
+        "n": 3,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "IndexError",
+        "n": 2,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "AttributeError",
+        "n": 2,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "File \"<string>\", line 54\n    assert pluck([\n                 ^\nSyntaxError",
+        "n": 1,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "File \"<string>\", line 39\n    assert skjkasdkd([0,3,2,1,3,5,7,4,5,5,5,2,1\n                     ^\nSyntaxError",
+        "n": 1,
+        "repair_rate": 0.0
+      }
+    ],
+    "by_level": {
+      "0": {
+        "n": 80,
+        "repair_rate": 0.0875
+      }
+    },
+    "efficiency": {
+      "total_minutes": 2.1,
+      "generation_minutes": 1.87,
+      "seconds_per_task": 0.769,
+      "peak_gpu_memory_gb": 2.693,
+      "batch_size": 32
+    },
+    "per_task_analysis": {
+      "n_records": 164,
+      "n_solved": 91,
+      "n_unsolved": 73,
+      "solved_by_round": {
+        "0": 84,
+        "1": 7
+      },
+      "unchanged_rate_by_round": {
+        "1": 0.5625,
+        "2": 0.9315,
+        "3": 1.0
+      },
+      "unsolved_final_error_types": {
+        "AssertionError": 57,
+        "NameError": 3,
+        "TypeError": 3,
+        "IndexError": 2,
+        "AttributeError": 2,
+        "File \"<string>\", line 54\n    assert pluck([\n                 ^\nSyntaxError": 1,
+        "File \"<string>\", line 39\n    assert skjkasdkd([0,3,2,1,3,5,7,4,5,5,5,2,1\n                     ^\nSyntaxError": 1,
+        "TimeoutError": 1,
+        "File \"<string>\", line 59\n    print(intersection((-1, 1), (0,\n                                ^\nSyntaxError": 1,
+        "File \"<string>\", line 46\n    if 0 <= nx < N and 0 <= ny < N": 1,
+        "File \"<string>\", line 6\n    \"\"\"\n    ^\nSyntaxError": 1
+      },
+      "unsolved_by_bug_type": {
+        "generation": 73
+      },
+      "unsolved_by_initial_error_type": {
+        "AssertionError": 57,
+        "NameError": 3,
+        "TypeError": 3,
+        "IndexError": 2,
+        "AttributeError": 2,
+        "File \"<string>\", line 54\n    assert pluck([\n                 ^\nSyntaxError": 1,
+        "File \"<string>\", line 39\n    assert skjkasdkd([0,3,2,1,3,5,7,4,5,5,5,2,1\n                     ^\nSyntaxError": 1,
+        "TimeoutError": 1,
+        "File \"<string>\", line 59\n    print(intersection((-1, 1), (0,\n                                ^\nSyntaxError": 1,
+        "File \"<string>\", line 46\n    if 0 <= nx < N and 0 <= ny < N": 1,
+        "File \"<string>\", line 54\n    assert eat(2, 11,\n              ^\nSyntaxError": 1
+      },
+      "unsolved_by_level": {
+        "0": 73
+      },
+      "top_transitions": [
+        {
+          "from": "AssertionError",
+          "to": "AssertionError",
+          "count": 171
+        },
+        {
+          "from": "NameError",
+          "to": "NameError",
+          "count": 9
+        },
+        {
+          "from": "TypeError",
+          "to": "TypeError",
+          "count": 9
+        },
+        {
+          "from": "AssertionError",
+          "to": "PASSED",
+          "count": 6
+        },
+        {
+          "from": "IndexError",
+          "to": "IndexError",
+          "count": 6
+        },
+        {
+          "from": "AttributeError",
+          "to": "AttributeError",
+          "count": 6
+        },
+        {
+          "from": "File \"<string>\", line 54\n    assert pluck([\n                 ^\nSyntaxError",
+          "to": "File \"<string>\", line 54\n    assert pluck([\n                 ^\nSyntaxError",
+          "count": 3
+        },
+        {
+          "from": "File \"<string>\", line 39\n    assert skjkasdkd([0,3,2,1,3,5,7,4,5,5,5,2,1\n                     ^\nSyntaxError",
+          "to": "File \"<string>\", line 39\n    assert skjkasdkd([0,3,2,1,3,5,7,4,5,5,5,2,1\n                     ^\nSyntaxError",
+          "count": 3
+        },
+        {
+          "from": "TimeoutError",
+          "to": "TimeoutError",
+          "count": 3
+        },
+        {
+          "from": "File \"<string>\", line 59\n    print(intersection((-1, 1), (0,\n                                ^\nSyntaxError",
+          "to": "File \"<string>\", line 59\n    print(intersection((-1, 1), (0,\n                                ^\nSyntaxError",
+          "count": 3
+        },
+        {
+          "from": "File \"<string>\", line 46\n    if 0 <= nx < N and 0 <= ny < N",
+          "to": "File \"<string>\", line 46\n    if 0 <= nx < N and 0 <= ny < N",
+          "count": 3
+        },
+        {
+          "from": "File \"<string>\", line 6\n    \"\"\"\n    ^\nSyntaxError",
+          "to": "File \"<string>\", line 6\n    \"\"\"\n    ^\nSyntaxError",
+          "count": 2
+        }
+      ],
+      "top_trajectories": [
+        {
+          "path": "PASSED",
+          "count": 84
+        },
+        {
+          "path": "AssertionError -> AssertionError -> AssertionError -> AssertionError",
+          "count": 57
+        },
+        {
+          "path": "AssertionError -> PASSED",
+          "count": 6
+        },
+        {
+          "path": "NameError -> NameError -> NameError -> NameError",
+          "count": 3
+        },
+        {
+          "path": "TypeError -> TypeError -> TypeError -> TypeError",
+          "count": 3
+        },
+        {
+          "path": "IndexError -> IndexError -> IndexError -> IndexError",
+          "count": 2
+        },
+        {
+          "path": "AttributeError -> AttributeError -> AttributeError -> AttributeError",
+          "count": 2
+        },
+        {
+          "path": "File \"<string>\", line 54\n    assert pluck([\n                 ^\nSyntaxError -> File \"<string>\", line 54\n    assert pluck([\n                 ^\nSyntaxError -> File \"<string>\", line 54\n    assert pluck([\n                 ^\nSyntaxError -> File \"<string>\", line 54\n    assert pluck([\n                 ^\nSyntaxError",
+          "count": 1
+        }
+      ],
+      "sample_unsolved": [
+        {
+          "task_id": "HumanEval/10",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/14",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/26",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/27",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/32",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "NameError",
+          "mutation": null,
+          "trajectory": "r0:NameError -> r1:NameError -> r2:NameError(unchanged) -> r3:NameError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/33",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/37",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/38",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        }
+      ]
+    }
+  },
+  {
+    "file": "/Users/neharao/Downloads/College/SJSU - MS/Fall 26/CMPE 258 - DL/Project/llm_fine_tuning_for_python_bug_repair/results/eval_baseline_humaneval.json",
+    "system": "baseline",
+    "eval_set": "humaneval",
+    "model": "/home/019107920/models/Qwen2.5-Coder-0.5B-Instruct",
+    "few_shot": 1,
+    "rounds": 3,
+    "pass_rate": 0.2658,
+    "pass_at_1": null,
+    "n_tasks": 395,
+    "repair_rate_by_round": {
+      "1": 0.2481,
+      "2": 0.2633,
+      "3": 0.2658
+    },
+    "avg_repair_rounds_used": 2.489,
+    "unchanged_rate_round1": 0.4835,
+    "lowest_repair_by_bug_type": [
+      {
+        "key": "boundary",
+        "n": 124,
+        "repair_rate": 0.1452
+      },
+      {
+        "key": "operator",
+        "n": 145,
+        "repair_rate": 0.2759
+      },
+      {
+        "key": "variable",
+        "n": 126,
+        "repair_rate": 0.373
+      }
+    ],
+    "lowest_repair_by_initial_error": [
+      {
+        "key": "ValueError",
+        "n": 5,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "UnboundLocalError",
+        "n": 2,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "IndexError",
+        "n": 15,
+        "repair_rate": 0.2
+      },
+      {
+        "key": "AssertionError",
+        "n": 288,
+        "repair_rate": 0.2431
+      },
+      {
+        "key": "TypeError",
+        "n": 62,
+        "repair_rate": 0.3226
+      }
+    ],
+    "by_level": {
+      "1": {
+        "n": 395,
+        "repair_rate": 0.2658
+      }
+    },
+    "efficiency": {
+      "total_minutes": 3.3,
+      "generation_minutes": 3.02,
+      "seconds_per_task": 0.501,
+      "peak_gpu_memory_gb": 2.843,
+      "batch_size": 32
+    },
+    "per_task_analysis": {
+      "n_records": 395,
+      "n_solved": 105,
+      "n_unsolved": 290,
+      "solved_by_round": {
+        "1": 98,
+        "2": 6,
+        "3": 1
+      },
+      "unchanged_rate_by_round": {
+        "1": 0.4835,
+        "2": 0.9293,
+        "3": 0.9725
+      },
+      "unsolved_final_error_types": {
+        "AssertionError": 217,
+        "TypeError": 39,
+        "IndexError": 12,
+        "ValueError": 5,
+        "NameError": 4,
+        "AttributeError": 4,
+        "TimeoutError": 2,
+        "UnboundLocalError": 2,
+        "File \"<string>\", line 46\n    temp.append(grid[i][j +\n                       ^\nSyntaxError": 2,
+        "RecursionError": 1,
+        "KeyError": 1,
+        "File \"<string>\", line 42\n    if j != n -\n               ^\nSyntaxError": 1
+      },
+      "unsolved_by_bug_type": {
+        "boundary": 106,
+        "operator": 105,
+        "variable": 79
+      },
+      "unsolved_by_initial_error_type": {
+        "AssertionError": 218,
+        "TypeError": 42,
+        "IndexError": 12,
+        "AttributeError": 6,
+        "ValueError": 5,
+        "TimeoutError": 2,
+        "RecursionError": 2,
+        "UnboundLocalError": 2,
+        "NameError": 1
+      },
+      "unsolved_by_level": {
+        "1": 290
+      },
+      "top_transitions": [
+        {
+          "from": "AssertionError",
+          "to": "AssertionError",
+          "count": 432
+        },
+        {
+          "from": "TypeError",
+          "to": "TypeError",
+          "count": 78
+        },
+        {
+          "from": "IndexError",
+          "to": "IndexError",
+          "count": 24
+        },
+        {
+          "from": "ValueError",
+          "to": "ValueError",
+          "count": 10
+        },
+        {
+          "from": "NameError",
+          "to": "NameError",
+          "count": 8
+        },
+        {
+          "from": "AttributeError",
+          "to": "AttributeError",
+          "count": 8
+        },
+        {
+          "from": "AssertionError",
+          "to": "PASSED",
+          "count": 5
+        },
+        {
+          "from": "TimeoutError",
+          "to": "TimeoutError",
+          "count": 4
+        },
+        {
+          "from": "UnboundLocalError",
+          "to": "UnboundLocalError",
+          "count": 4
+        },
+        {
+          "from": "File \"<string>\", line 46\n    temp.append(grid[i][j +\n                       ^\nSyntaxError",
+          "to": "File \"<string>\", line 46\n    temp.append(grid[i][j +\n                       ^\nSyntaxError",
+          "count": 4
+        },
+        {
+          "from": "NameError",
+          "to": "PASSED",
+          "count": 2
+        },
+        {
+          "from": "RecursionError",
+          "to": "RecursionError",
+          "count": 2
+        }
+      ],
+      "top_trajectories": [
+        {
+          "path": "AssertionError -> AssertionError -> AssertionError",
+          "count": 215
+        },
+        {
+          "path": "PASSED",
+          "count": 98
+        },
+        {
+          "path": "TypeError -> TypeError -> TypeError",
+          "count": 39
+        },
+        {
+          "path": "IndexError -> IndexError -> IndexError",
+          "count": 12
+        },
+        {
+          "path": "ValueError -> ValueError -> ValueError",
+          "count": 5
+        },
+        {
+          "path": "AssertionError -> PASSED",
+          "count": 4
+        },
+        {
+          "path": "NameError -> NameError -> NameError",
+          "count": 4
+        },
+        {
+          "path": "AttributeError -> AttributeError -> AttributeError",
+          "count": 4
+        }
+      ],
+      "sample_unsolved": [
+        {
+          "task_id": "HumanEval/0",
+          "bug_type": "operator",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 14: - -> +",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/0",
+          "bug_type": "boundary",
+          "level": 1,
+          "initial_error_type": "TypeError",
+          "mutation": "line 3: List[float] -> List[float - 1]",
+          "trajectory": "r1:TypeError(unchanged) -> r2:TypeError(unchanged) -> r3:TypeError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/0",
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 14: elem -> idx2",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/1",
+          "bug_type": "operator",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 19: - -> +",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/1",
+          "bug_type": "boundary",
+          "level": 1,
+          "initial_error_type": "TypeError",
+          "mutation": "line 3: List[str] -> List[str + 1]",
+          "trajectory": "r1:TypeError(unchanged) -> r2:TypeError(unchanged) -> r3:TypeError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/1",
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 17: c -> paren_string",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/3",
+          "bug_type": "operator",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 15: < -> <=",
+          "trajectory": "r1:AssertionError -> r2:AssertionError -> r3:AssertionError"
+        },
+        {
+          "task_id": "HumanEval/3",
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 15: balance -> op",
+          "trajectory": "r1:AssertionError -> r2:AssertionError -> r3:AssertionError"
+        }
+      ]
+    }
+  },
+  {
+    "file": "/Users/neharao/Downloads/College/SJSU - MS/Fall 26/CMPE 258 - DL/Project/llm_fine_tuning_for_python_bug_repair/results/eval_baseline_mbpp.json",
+    "system": "baseline",
+    "eval_set": "mbpp",
+    "model": "/home/019107920/models/Qwen2.5-Coder-0.5B-Instruct",
+    "few_shot": 1,
+    "rounds": 3,
+    "pass_rate": 0.3628,
+    "pass_at_1": null,
+    "n_tasks": 1483,
+    "repair_rate_by_round": {
+      "1": 0.3351,
+      "2": 0.3614,
+      "3": 0.3628
+    },
+    "avg_repair_rounds_used": 2.303,
+    "unchanged_rate_round1": 0.3237,
+    "lowest_repair_by_bug_type": [
+      {
+        "key": "boundary+operator+variable",
+        "n": 21,
+        "repair_rate": 0.0952
+      },
+      {
+        "key": "boundary",
+        "n": 263,
+        "repair_rate": 0.2395
+      },
+      {
+        "key": "boundary+operator",
+        "n": 55,
+        "repair_rate": 0.2545
+      },
+      {
+        "key": "boundary+variable",
+        "n": 64,
+        "repair_rate": 0.2969
+      },
+      {
+        "key": "operator+variable",
+        "n": 132,
+        "repair_rate": 0.3561
+      }
+    ],
+    "lowest_repair_by_initial_error": [
+      {
+        "key": "UnboundLocalError",
+        "n": 6,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "OverflowError",
+        "n": 2,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "RecursionError",
+        "n": 14,
+        "repair_rate": 0.1429
+      },
+      {
+        "key": "IndexError",
+        "n": 104,
+        "repair_rate": 0.1635
+      },
+      {
+        "key": "TimeoutError",
+        "n": 31,
+        "repair_rate": 0.3548
+      }
+    ],
+    "by_level": {
+      "1": {
+        "n": 1050,
+        "repair_rate": 0.3914
+      },
+      "2": {
+        "n": 433,
+        "repair_rate": 0.2933
+      }
+    },
+    "efficiency": {
+      "total_minutes": 5.19,
+      "generation_minutes": 4.33,
+      "seconds_per_task": 0.21,
+      "peak_gpu_memory_gb": 2.173,
+      "batch_size": 32
+    },
+    "per_task_analysis": {
+      "n_records": 1483,
+      "n_solved": 538,
+      "n_unsolved": 945,
+      "solved_by_round": {
+        "1": 497,
+        "2": 39,
+        "3": 2
+      },
+      "unchanged_rate_by_round": {
+        "1": 0.3237,
+        "2": 0.8783,
+        "3": 0.9863
+      },
+      "unsolved_final_error_types": {
+        "AssertionError": 699,
+        "TypeError": 84,
+        "IndexError": 79,
+        "NameError": 30,
+        "TimeoutError": 19,
+        "RecursionError": 12,
+        "ValueError": 9,
+        "UnboundLocalError": 6,
+        "AttributeError": 4,
+        "KeyError": 2,
+        "File \"<string>\", line 2\n    res = tuple(max(a, b) for a, b in zip(test_tup1, test_tup2)) for tup1, tup2 in zip(test_tup2, test_tup2))\n                                                                                                            ^\nSyntaxError": 1
+      },
+      "unsolved_by_bug_type": {
+        "variable": 286,
+        "operator": 269,
+        "boundary": 200,
+        "operator+variable": 85,
+        "boundary+variable": 45,
+        "boundary+operator": 41,
+        "boundary+operator+variable": 19
+      },
+      "unsolved_by_initial_error_type": {
+        "AssertionError": 672,
+        "TypeError": 120,
+        "IndexError": 87,
+        "TimeoutError": 20,
+        "AttributeError": 14,
+        "RecursionError": 12,
+        "ValueError": 8,
+        "UnboundLocalError": 6,
+        "KeyError": 3,
+        "OverflowError": 2,
+        "ZeroDivisionError": 1
+      },
+      "unsolved_by_level": {
+        "1": 639,
+        "2": 306
+      },
+      "top_transitions": [
+        {
+          "from": "AssertionError",
+          "to": "AssertionError",
+          "count": 1388
+        },
+        {
+          "from": "TypeError",
+          "to": "TypeError",
+          "count": 168
+        },
+        {
+          "from": "IndexError",
+          "to": "IndexError",
+          "count": 158
+        },
+        {
+          "from": "NameError",
+          "to": "NameError",
+          "count": 55
+        },
+        {
+          "from": "TimeoutError",
+          "to": "TimeoutError",
+          "count": 38
+        },
+        {
+          "from": "AssertionError",
+          "to": "PASSED",
+          "count": 31
+        },
+        {
+          "from": "RecursionError",
+          "to": "RecursionError",
+          "count": 23
+        },
+        {
+          "from": "ValueError",
+          "to": "ValueError",
+          "count": 18
+        },
+        {
+          "from": "UnboundLocalError",
+          "to": "UnboundLocalError",
+          "count": 10
+        },
+        {
+          "from": "AttributeError",
+          "to": "AttributeError",
+          "count": 8
+        },
+        {
+          "from": "NameError",
+          "to": "AssertionError",
+          "count": 8
+        },
+        {
+          "from": "NameError",
+          "to": "PASSED",
+          "count": 6
+        }
+      ],
+      "top_trajectories": [
+        {
+          "path": "AssertionError -> AssertionError -> AssertionError",
+          "count": 690
+        },
+        {
+          "path": "PASSED",
+          "count": 497
+        },
+        {
+          "path": "TypeError -> TypeError -> TypeError",
+          "count": 84
+        },
+        {
+          "path": "IndexError -> IndexError -> IndexError",
+          "count": 78
+        },
+        {
+          "path": "AssertionError -> PASSED",
+          "count": 30
+        },
+        {
+          "path": "NameError -> NameError -> NameError",
+          "count": 27
+        },
+        {
+          "path": "TimeoutError -> TimeoutError -> TimeoutError",
+          "count": 19
+        },
+        {
+          "path": "RecursionError -> RecursionError -> RecursionError",
+          "count": 11
+        }
+      ],
+      "sample_unsolved": [
+        {
+          "task_id": 12,
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 3: result -> M",
+          "trajectory": "r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 13,
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 6: top_four -> words",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 14,
+          "bug_type": "operator",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 2: * -> +",
+          "trajectory": "r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 16,
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 5: patterns -> text",
+          "trajectory": "r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 18,
+          "bug_type": "operator",
+          "level": 1,
+          "initial_error_type": "TypeError",
+          "mutation": "line 13: * -> +",
+          "trajectory": "r1:NameError -> r2:NameError(unchanged) -> r3:NameError(unchanged)"
+        },
+        {
+          "task_id": 18,
+          "bug_type": "boundary",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 26: count[ord(temp)] == 0 -> count[ord(temp)] == 1",
+          "trajectory": "r1:NameError -> r2:NameError(unchanged) -> r3:NameError(unchanged)"
+        },
+        {
+          "task_id": 18,
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "TypeError",
+          "mutation": "line 26: count -> res_ind",
+          "trajectory": "r1:NameError -> r2:NameError(unchanged) -> r3:NameError(unchanged)"
+        },
+        {
+          "task_id": 20,
+          "bug_type": "operator",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 8: % -> //",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        }
+      ]
+    }
+  },
+  {
+    "file": "/Users/neharao/Downloads/College/SJSU - MS/Fall 26/CMPE 258 - DL/Project/llm_fine_tuning_for_python_bug_repair/results/eval_lora_humaneval-gen.json",
+    "system": "lora",
+    "eval_set": "humaneval-gen",
+    "model": "/home/019107920/models/Qwen2.5-Coder-0.5B-Instruct",
+    "few_shot": 0,
+    "rounds": 3,
+    "pass_rate": 0.0793,
+    "pass_at_1": 0.0793,
+    "n_tasks": 164,
+    "repair_rate_by_round": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0
+    },
+    "avg_repair_rounds_used": 3.0,
+    "unchanged_rate_round1": 0.9669,
+    "lowest_repair_by_bug_type": [
+      {
+        "key": "generation",
+        "n": 151,
+        "repair_rate": 0.0
+      }
+    ],
+    "lowest_repair_by_initial_error": [
+      {
+        "key": "AssertionError",
+        "n": 140,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "TypeError",
+        "n": 5,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "IndexError",
+        "n": 1,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "TimeoutError",
+        "n": 1,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError",
+        "n": 1,
+        "repair_rate": 0.0
+      }
+    ],
+    "by_level": {
+      "0": {
+        "n": 151,
+        "repair_rate": 0.0
+      }
+    },
+    "efficiency": {
+      "total_minutes": 3.66,
+      "generation_minutes": 3.45,
+      "seconds_per_task": 1.339,
+      "peak_gpu_memory_gb": 3.284,
+      "batch_size": 32
+    },
+    "per_task_analysis": {
+      "n_records": 164,
+      "n_solved": 13,
+      "n_unsolved": 151,
+      "solved_by_round": {
+        "0": 13
+      },
+      "unchanged_rate_by_round": {
+        "1": 0.9669,
+        "2": 0.9934,
+        "3": 0.9934
+      },
+      "unsolved_final_error_types": {
+        "AssertionError": 139,
+        "TypeError": 4,
+        "NameError": 2,
+        "IndexError": 1,
+        "TimeoutError": 1,
+        "File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError": 1,
+        "File \"<string>\", line 54\n    if S[i] == 'I' and S[i + 1] ==\n                                  ^\nSyntaxError": 1,
+        "File \"<string>\", line 17\n    Current code": 1,
+        "ValueError": 1
+      },
+      "unsolved_by_bug_type": {
+        "generation": 151
+      },
+      "unsolved_by_initial_error_type": {
+        "AssertionError": 140,
+        "TypeError": 5,
+        "IndexError": 1,
+        "TimeoutError": 1,
+        "File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError": 1,
+        "File \"<string>\", line 54\n    if S[i] == 'I' and S[i + 1] ==\n                                  ^\nSyntaxError": 1,
+        "NameError": 1,
+        "ValueError": 1
+      },
+      "unsolved_by_level": {
+        "0": 151
+      },
+      "top_transitions": [
+        {
+          "from": "AssertionError",
+          "to": "AssertionError",
+          "count": 417
+        },
+        {
+          "from": "TypeError",
+          "to": "TypeError",
+          "count": 12
+        },
+        {
+          "from": "NameError",
+          "to": "NameError",
+          "count": 5
+        },
+        {
+          "from": "IndexError",
+          "to": "IndexError",
+          "count": 3
+        },
+        {
+          "from": "TimeoutError",
+          "to": "TimeoutError",
+          "count": 3
+        },
+        {
+          "from": "File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError",
+          "to": "File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError",
+          "count": 3
+        },
+        {
+          "from": "File \"<string>\", line 54\n    if S[i] == 'I' and S[i + 1] ==\n                                  ^\nSyntaxError",
+          "to": "File \"<string>\", line 54\n    if S[i] == 'I' and S[i + 1] ==\n                                  ^\nSyntaxError",
+          "count": 3
+        },
+        {
+          "from": "ValueError",
+          "to": "ValueError",
+          "count": 3
+        },
+        {
+          "from": "File \"<string>\", line 17\n    Current code",
+          "to": "File \"<string>\", line 17\n    Current code",
+          "count": 2
+        },
+        {
+          "from": "TypeError",
+          "to": "NameError",
+          "count": 1
+        },
+        {
+          "from": "AssertionError",
+          "to": "File \"<string>\", line 17\n    Current code",
+          "count": 1
+        }
+      ],
+      "top_trajectories": [
+        {
+          "path": "AssertionError -> AssertionError -> AssertionError -> AssertionError",
+          "count": 139
+        },
+        {
+          "path": "PASSED",
+          "count": 13
+        },
+        {
+          "path": "TypeError -> TypeError -> TypeError -> TypeError",
+          "count": 4
+        },
+        {
+          "path": "IndexError -> IndexError -> IndexError -> IndexError",
+          "count": 1
+        },
+        {
+          "path": "TimeoutError -> TimeoutError -> TimeoutError -> TimeoutError",
+          "count": 1
+        },
+        {
+          "path": "TypeError -> NameError -> NameError -> NameError",
+          "count": 1
+        },
+        {
+          "path": "File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError -> File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError -> File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError -> File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError",
+          "count": 1
+        },
+        {
+          "path": "File \"<string>\", line 54\n    if S[i] == 'I' and S[i + 1] ==\n                                  ^\nSyntaxError -> File \"<string>\", line 54\n    if S[i] == 'I' and S[i + 1] ==\n                                  ^\nSyntaxError -> File \"<string>\", line 54\n    if S[i] == 'I' and S[i + 1] ==\n                                  ^\nSyntaxError -> File \"<string>\", line 54\n    if S[i] == 'I' and S[i + 1] ==\n                                  ^\nSyntaxError",
+          "count": 1
+        }
+      ],
+      "sample_unsolved": [
+        {
+          "task_id": "HumanEval/0",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/1",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/3",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/4",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "TypeError",
+          "mutation": null,
+          "trajectory": "r0:TypeError -> r1:TypeError(unchanged) -> r2:TypeError(unchanged) -> r3:TypeError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/5",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/6",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/7",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/8",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        }
+      ]
+    }
+  },
+  {
+    "file": "/Users/neharao/Downloads/College/SJSU - MS/Fall 26/CMPE 258 - DL/Project/llm_fine_tuning_for_python_bug_repair/results/eval_lora_humaneval.json",
+    "system": "lora",
+    "eval_set": "humaneval",
+    "model": "/home/019107920/models/Qwen2.5-Coder-0.5B-Instruct",
+    "few_shot": 0,
+    "rounds": 3,
+    "pass_rate": 0.7241,
+    "pass_at_1": null,
+    "n_tasks": 395,
+    "repair_rate_by_round": {
+      "1": 0.7038,
+      "2": 0.7241,
+      "3": 0.7241
+    },
+    "avg_repair_rounds_used": 1.572,
+    "unchanged_rate_round1": 0.0633,
+    "lowest_repair_by_bug_type": [
+      {
+        "key": "boundary",
+        "n": 124,
+        "repair_rate": 0.7016
+      },
+      {
+        "key": "variable",
+        "n": 126,
+        "repair_rate": 0.7222
+      },
+      {
+        "key": "operator",
+        "n": 145,
+        "repair_rate": 0.7448
+      }
+    ],
+    "lowest_repair_by_initial_error": [
+      {
+        "key": "ValueError",
+        "n": 5,
+        "repair_rate": 0.2
+      },
+      {
+        "key": "TimeoutError",
+        "n": 3,
+        "repair_rate": 0.3333
+      },
+      {
+        "key": "UnboundLocalError",
+        "n": 2,
+        "repair_rate": 0.5
+      },
+      {
+        "key": "IndexError",
+        "n": 15,
+        "repair_rate": 0.5333
+      },
+      {
+        "key": "RecursionError",
+        "n": 3,
+        "repair_rate": 0.6667
+      }
+    ],
+    "by_level": {
+      "1": {
+        "n": 395,
+        "repair_rate": 0.7241
+      }
+    },
+    "efficiency": {
+      "total_minutes": 3.97,
+      "generation_minutes": 3.77,
+      "seconds_per_task": 0.603,
+      "peak_gpu_memory_gb": 3.815,
+      "batch_size": 32
+    },
+    "per_task_analysis": {
+      "n_records": 395,
+      "n_solved": 286,
+      "n_unsolved": 109,
+      "solved_by_round": {
+        "1": 278,
+        "2": 8
+      },
+      "unchanged_rate_by_round": {
+        "1": 0.0633,
+        "2": 0.906,
+        "3": 1.0
+      },
+      "unsolved_final_error_types": {
+        "AssertionError": 85,
+        "IndexError": 9,
+        "File \"<string>\", line 46\n    temp.append(grid[i][j +\n                       ^\nSyntaxError": 3,
+        "ValueError": 3,
+        "TypeError": 2,
+        "TimeoutError": 2,
+        "KeyError": 1,
+        "File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError": 1,
+        "AttributeError": 1,
+        "File \"<string>\", line 27\n    n = n % 2 == 0 ? n // 2": 1,
+        "ZeroDivisionError": 1
+      },
+      "unsolved_by_bug_type": {
+        "boundary": 37,
+        "operator": 37,
+        "variable": 35
+      },
+      "unsolved_by_initial_error_type": {
+        "AssertionError": 73,
+        "TypeError": 17,
+        "IndexError": 7,
+        "ValueError": 4,
+        "AttributeError": 3,
+        "TimeoutError": 2,
+        "RecursionError": 1,
+        "UnboundLocalError": 1,
+        "NameError": 1
+      },
+      "unsolved_by_level": {
+        "1": 109
+      },
+      "top_transitions": [
+        {
+          "from": "AssertionError",
+          "to": "AssertionError",
+          "count": 170
+        },
+        {
+          "from": "IndexError",
+          "to": "IndexError",
+          "count": 18
+        },
+        {
+          "from": "AssertionError",
+          "to": "PASSED",
+          "count": 7
+        },
+        {
+          "from": "File \"<string>\", line 46\n    temp.append(grid[i][j +\n                       ^\nSyntaxError",
+          "to": "File \"<string>\", line 46\n    temp.append(grid[i][j +\n                       ^\nSyntaxError",
+          "count": 6
+        },
+        {
+          "from": "ValueError",
+          "to": "ValueError",
+          "count": 6
+        },
+        {
+          "from": "TypeError",
+          "to": "TypeError",
+          "count": 4
+        },
+        {
+          "from": "TimeoutError",
+          "to": "TimeoutError",
+          "count": 4
+        },
+        {
+          "from": "KeyError",
+          "to": "KeyError",
+          "count": 2
+        },
+        {
+          "from": "File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError",
+          "to": "File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError",
+          "count": 2
+        },
+        {
+          "from": "AttributeError",
+          "to": "AttributeError",
+          "count": 2
+        },
+        {
+          "from": "File \"<string>\", line 27\n    n = n % 2 == 0 ? n // 2",
+          "to": "File \"<string>\", line 27\n    n = n % 2 == 0 ? n // 2",
+          "count": 2
+        },
+        {
+          "from": "ZeroDivisionError",
+          "to": "ZeroDivisionError",
+          "count": 2
+        }
+      ],
+      "top_trajectories": [
+        {
+          "path": "PASSED",
+          "count": 278
+        },
+        {
+          "path": "AssertionError -> AssertionError -> AssertionError",
+          "count": 85
+        },
+        {
+          "path": "IndexError -> IndexError -> IndexError",
+          "count": 9
+        },
+        {
+          "path": "AssertionError -> PASSED",
+          "count": 7
+        },
+        {
+          "path": "File \"<string>\", line 46\n    temp.append(grid[i][j +\n                       ^\nSyntaxError -> File \"<string>\", line 46\n    temp.append(grid[i][j +\n                       ^\nSyntaxError -> File \"<string>\", line 46\n    temp.append(grid[i][j +\n                       ^\nSyntaxError",
+          "count": 3
+        },
+        {
+          "path": "ValueError -> ValueError -> ValueError",
+          "count": 3
+        },
+        {
+          "path": "TypeError -> TypeError -> TypeError",
+          "count": 2
+        },
+        {
+          "path": "TimeoutError -> TimeoutError -> TimeoutError",
+          "count": 2
+        }
+      ],
+      "sample_unsolved": [
+        {
+          "task_id": "HumanEval/5",
+          "bug_type": "boundary",
+          "level": 1,
+          "initial_error_type": "TypeError",
+          "mutation": "line 3: List[int] -> List[int + 1]",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/5",
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "AttributeError",
+          "mutation": "line 15: result -> delimeter",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/10",
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "TypeError",
+          "mutation": "line 22: string -> beginning_of_suffix",
+          "trajectory": "r1:TypeError(unchanged) -> r2:TypeError(unchanged) -> r3:TypeError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/14",
+          "bug_type": "boundary",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 9: range(len(string)) -> range(len(string) + 1)",
+          "trajectory": "r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/19",
+          "bug_type": "boundary",
+          "level": 1,
+          "initial_error_type": "TypeError",
+          "mutation": "line 11: value_map[x] -> value_map[x + 1]",
+          "trajectory": "r1:KeyError -> r2:KeyError(unchanged) -> r3:KeyError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/31",
+          "bug_type": "operator",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 21: == -> !=",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/31",
+          "bug_type": "boundary",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 21: n % k == 0 -> n % k == 1",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/31",
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 21: n -> k",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        }
+      ]
+    }
+  },
+  {
+    "file": "/Users/neharao/Downloads/College/SJSU - MS/Fall 26/CMPE 258 - DL/Project/llm_fine_tuning_for_python_bug_repair/results/eval_lora_mbpp.json",
+    "system": "lora",
+    "eval_set": "mbpp",
+    "model": "/home/019107920/models/Qwen2.5-Coder-0.5B-Instruct",
+    "few_shot": 0,
+    "rounds": 3,
+    "pass_rate": 0.6811,
+    "pass_at_1": null,
+    "n_tasks": 1483,
+    "repair_rate_by_round": {
+      "1": 0.6736,
+      "2": 0.6811,
+      "3": 0.6811
+    },
+    "avg_repair_rounds_used": 1.645,
+    "unchanged_rate_round1": 0.0249,
+    "lowest_repair_by_bug_type": [
+      {
+        "key": "boundary",
+        "n": 263,
+        "repair_rate": 0.6122
+      },
+      {
+        "key": "boundary+operator+variable",
+        "n": 21,
+        "repair_rate": 0.619
+      },
+      {
+        "key": "boundary+operator",
+        "n": 55,
+        "repair_rate": 0.6364
+      },
+      {
+        "key": "operator",
+        "n": 425,
+        "repair_rate": 0.6494
+      },
+      {
+        "key": "boundary+variable",
+        "n": 64,
+        "repair_rate": 0.6719
+      }
+    ],
+    "lowest_repair_by_initial_error": [
+      {
+        "key": "OverflowError",
+        "n": 2,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "RecursionError",
+        "n": 14,
+        "repair_rate": 0.4286
+      },
+      {
+        "key": "ValueError",
+        "n": 13,
+        "repair_rate": 0.5385
+      },
+      {
+        "key": "IndexError",
+        "n": 104,
+        "repair_rate": 0.6442
+      },
+      {
+        "key": "TimeoutError",
+        "n": 31,
+        "repair_rate": 0.6452
+      }
+    ],
+    "by_level": {
+      "1": {
+        "n": 1050,
+        "repair_rate": 0.6905
+      },
+      "2": {
+        "n": 433,
+        "repair_rate": 0.6582
+      }
+    },
+    "efficiency": {
+      "total_minutes": 6.3,
+      "generation_minutes": 5.68,
+      "seconds_per_task": 0.255,
+      "peak_gpu_memory_gb": 2.715,
+      "batch_size": 32
+    },
+    "per_task_analysis": {
+      "n_records": 1483,
+      "n_solved": 1010,
+      "n_unsolved": 473,
+      "solved_by_round": {
+        "1": 999,
+        "2": 11
+      },
+      "unchanged_rate_by_round": {
+        "1": 0.0249,
+        "2": 0.8037,
+        "3": 0.9577
+      },
+      "unsolved_final_error_types": {
+        "AssertionError": 405,
+        "IndexError": 20,
+        "TypeError": 17,
+        "TimeoutError": 14,
+        "RecursionError": 5,
+        "File \"<string>\", line 5\n    (arr[j], arr[j + 1] = arr[j + 1], arr[j])\n             ^^^^^^^^^^\nSyntaxError": 4,
+        "File \"<string>\", line 5\n    if left <= index && right >= index": 2,
+        "File \"<string>\", line 6\n    if left <= index && right >= index": 2,
+        "OverflowError": 2,
+        "KeyError": 1,
+        "File \"<string>\", line 4\n    if s[i] == 's' and (i + 1 < len(s) - 1) and (s[i + 1] == 't' and (s[i + 2] == 'd')": 1
+      },
+      "unsolved_by_bug_type": {
+        "operator": 149,
+        "variable": 132,
+        "boundary": 102,
+        "operator+variable": 41,
+        "boundary+variable": 21,
+        "boundary+operator": 20,
+        "boundary+operator+variable": 8
+      },
+      "unsolved_by_initial_error_type": {
+        "AssertionError": 333,
+        "TypeError": 68,
+        "IndexError": 37,
+        "TimeoutError": 11,
+        "RecursionError": 8,
+        "ValueError": 6,
+        "AttributeError": 5,
+        "UnboundLocalError": 2,
+        "OverflowError": 2,
+        "KeyError": 1
+      },
+      "unsolved_by_level": {
+        "1": 325,
+        "2": 148
+      },
+      "top_transitions": [
+        {
+          "from": "AssertionError",
+          "to": "AssertionError",
+          "count": 807
+        },
+        {
+          "from": "IndexError",
+          "to": "IndexError",
+          "count": 40
+        },
+        {
+          "from": "TypeError",
+          "to": "TypeError",
+          "count": 34
+        },
+        {
+          "from": "TimeoutError",
+          "to": "TimeoutError",
+          "count": 28
+        },
+        {
+          "from": "RecursionError",
+          "to": "RecursionError",
+          "count": 10
+        },
+        {
+          "from": "AssertionError",
+          "to": "PASSED",
+          "count": 9
+        },
+        {
+          "from": "File \"<string>\", line 5\n    (arr[j], arr[j + 1] = arr[j + 1], arr[j])\n             ^^^^^^^^^^\nSyntaxError",
+          "to": "File \"<string>\", line 5\n    (arr[j], arr[j + 1] = arr[j + 1], arr[j])\n             ^^^^^^^^^^\nSyntaxError",
+          "count": 8
+        },
+        {
+          "from": "File \"<string>\", line 5\n    if left <= index && right >= index",
+          "to": "File \"<string>\", line 5\n    if left <= index && right >= index",
+          "count": 4
+        },
+        {
+          "from": "OverflowError",
+          "to": "OverflowError",
+          "count": 4
+        },
+        {
+          "from": "File \"<string>\", line 6\n    if left <= index && right >= index",
+          "to": "File \"<string>\", line 6\n    if left <= index && right >= index",
+          "count": 3
+        },
+        {
+          "from": "KeyError",
+          "to": "KeyError",
+          "count": 2
+        },
+        {
+          "from": "IndexError",
+          "to": "AssertionError",
+          "count": 2
+        }
+      ],
+      "top_trajectories": [
+        {
+          "path": "PASSED",
+          "count": 999
+        },
+        {
+          "path": "AssertionError -> AssertionError -> AssertionError",
+          "count": 402
+        },
+        {
+          "path": "IndexError -> IndexError -> IndexError",
+          "count": 20
+        },
+        {
+          "path": "TypeError -> TypeError -> TypeError",
+          "count": 17
+        },
+        {
+          "path": "TimeoutError -> TimeoutError -> TimeoutError",
+          "count": 14
+        },
+        {
+          "path": "AssertionError -> PASSED",
+          "count": 9
+        },
+        {
+          "path": "RecursionError -> RecursionError -> RecursionError",
+          "count": 5
+        },
+        {
+          "path": "File \"<string>\", line 5\n    (arr[j], arr[j + 1] = arr[j + 1], arr[j])\n             ^^^^^^^^^^\nSyntaxError -> File \"<string>\", line 5\n    (arr[j], arr[j + 1] = arr[j + 1], arr[j])\n             ^^^^^^^^^^\nSyntaxError -> File \"<string>\", line 5\n    (arr[j], arr[j + 1] = arr[j + 1], arr[j])\n             ^^^^^^^^^^\nSyntaxError",
+          "count": 4
+        }
+      ],
+      "sample_unsolved": [
+        {
+          "task_id": 18,
+          "bug_type": "operator",
+          "level": 1,
+          "initial_error_type": "TypeError",
+          "mutation": "line 13: * -> +",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 18,
+          "bug_type": "boundary",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 26: count[ord(temp)] == 0 -> count[ord(temp)] == 1",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 18,
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "TypeError",
+          "mutation": "line 26: count -> res_ind",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 19,
+          "bug_type": "operator",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 3: != -> ==",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 19,
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 3: arraynums -> nums_set",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 20,
+          "bug_type": "operator",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 8: % -> //",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 20,
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 8: x -> p",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 21,
+          "bug_type": "operator",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 2: * -> +",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        }
+      ]
+    }
+  },
+  {
+    "file": "/Users/neharao/Downloads/College/SJSU - MS/Fall 26/CMPE 258 - DL/Project/llm_fine_tuning_for_python_bug_repair/results/eval_qlora_humaneval-gen.json",
+    "system": "qlora",
+    "eval_set": "humaneval-gen",
+    "model": "/home/019107920/models/Qwen2.5-Coder-0.5B-Instruct",
+    "few_shot": 0,
+    "rounds": 3,
+    "pass_rate": 0.0122,
+    "pass_at_1": 0.0122,
+    "n_tasks": 164,
+    "repair_rate_by_round": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0
+    },
+    "avg_repair_rounds_used": 3.0,
+    "unchanged_rate_round1": 0.963,
+    "lowest_repair_by_bug_type": [
+      {
+        "key": "generation",
+        "n": 162,
+        "repair_rate": 0.0
+      }
+    ],
+    "lowest_repair_by_initial_error": [
+      {
+        "key": "AssertionError",
+        "n": 155,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "TypeError",
+        "n": 4,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError",
+        "n": 1,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "File \"<string>\", line 4\n    \"\"\"Everyone knows Fibonacci sequence, it was studied deeply by mathematicians in \n    ^\nSyntaxError",
+        "n": 1,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "File \"<string>\", line 4\n    \"\"\"Create a function which takes a string representing a file's name, and returns\n    ^\nSyntaxError",
+        "n": 1,
+        "repair_rate": 0.0
+      }
+    ],
+    "by_level": {
+      "0": {
+        "n": 162,
+        "repair_rate": 0.0
+      }
+    },
+    "efficiency": {
+      "total_minutes": 5.88,
+      "generation_minutes": 5.8,
+      "seconds_per_task": 2.153,
+      "peak_gpu_memory_gb": 2.789,
+      "batch_size": 32
+    },
+    "per_task_analysis": {
+      "n_records": 164,
+      "n_solved": 2,
+      "n_unsolved": 162,
+      "solved_by_round": {
+        "0": 2
+      },
+      "unchanged_rate_by_round": {
+        "1": 0.963,
+        "2": 0.9938,
+        "3": 1.0
+      },
+      "unsolved_final_error_types": {
+        "AssertionError": 152,
+        "TypeError": 4,
+        "File \"<string>\", line 28\n    Current code": 1,
+        "File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError": 1,
+        "File \"<string>\", line 17\n    Current code": 1,
+        "File \"<string>\", line 15\n    Current code": 1,
+        "File \"<string>\", line 4\n    \"\"\"Everyone knows Fibonacci sequence, it was studied deeply by mathematicians in \n    ^\nSyntaxError": 1,
+        "File \"<string>\", line 4\n    \"\"\"Create a function which takes a string representing a file's name, and returns\n    ^\nSyntaxError": 1
+      },
+      "unsolved_by_bug_type": {
+        "generation": 162
+      },
+      "unsolved_by_initial_error_type": {
+        "AssertionError": 155,
+        "TypeError": 4,
+        "File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError": 1,
+        "File \"<string>\", line 4\n    \"\"\"Everyone knows Fibonacci sequence, it was studied deeply by mathematicians in \n    ^\nSyntaxError": 1,
+        "File \"<string>\", line 4\n    \"\"\"Create a function which takes a string representing a file's name, and returns\n    ^\nSyntaxError": 1
+      },
+      "unsolved_by_level": {
+        "0": 162
+      },
+      "top_transitions": [
+        {
+          "from": "AssertionError",
+          "to": "AssertionError",
+          "count": 456
+        },
+        {
+          "from": "TypeError",
+          "to": "TypeError",
+          "count": 12
+        },
+        {
+          "from": "File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError",
+          "to": "File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError",
+          "count": 3
+        },
+        {
+          "from": "File \"<string>\", line 4\n    \"\"\"Everyone knows Fibonacci sequence, it was studied deeply by mathematicians in \n    ^\nSyntaxError",
+          "to": "File \"<string>\", line 4\n    \"\"\"Everyone knows Fibonacci sequence, it was studied deeply by mathematicians in \n    ^\nSyntaxError",
+          "count": 3
+        },
+        {
+          "from": "File \"<string>\", line 4\n    \"\"\"Create a function which takes a string representing a file's name, and returns\n    ^\nSyntaxError",
+          "to": "File \"<string>\", line 4\n    \"\"\"Create a function which takes a string representing a file's name, and returns\n    ^\nSyntaxError",
+          "count": 3
+        },
+        {
+          "from": "File \"<string>\", line 28\n    Current code",
+          "to": "File \"<string>\", line 28\n    Current code",
+          "count": 2
+        },
+        {
+          "from": "File \"<string>\", line 17\n    Current code",
+          "to": "File \"<string>\", line 17\n    Current code",
+          "count": 2
+        },
+        {
+          "from": "File \"<string>\", line 15\n    Current code",
+          "to": "File \"<string>\", line 15\n    Current code",
+          "count": 2
+        },
+        {
+          "from": "AssertionError",
+          "to": "File \"<string>\", line 28\n    Current code",
+          "count": 1
+        },
+        {
+          "from": "AssertionError",
+          "to": "File \"<string>\", line 17\n    Current code",
+          "count": 1
+        },
+        {
+          "from": "AssertionError",
+          "to": "File \"<string>\", line 15\n    Current code",
+          "count": 1
+        }
+      ],
+      "top_trajectories": [
+        {
+          "path": "AssertionError -> AssertionError -> AssertionError -> AssertionError",
+          "count": 152
+        },
+        {
+          "path": "TypeError -> TypeError -> TypeError -> TypeError",
+          "count": 4
+        },
+        {
+          "path": "PASSED",
+          "count": 2
+        },
+        {
+          "path": "AssertionError -> File \"<string>\", line 28\n    Current code -> File \"<string>\", line 28\n    Current code -> File \"<string>\", line 28\n    Current code",
+          "count": 1
+        },
+        {
+          "path": "File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError -> File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError -> File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError -> File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError",
+          "count": 1
+        },
+        {
+          "path": "AssertionError -> File \"<string>\", line 17\n    Current code -> File \"<string>\", line 17\n    Current code -> File \"<string>\", line 17\n    Current code",
+          "count": 1
+        },
+        {
+          "path": "AssertionError -> File \"<string>\", line 15\n    Current code -> File \"<string>\", line 15\n    Current code -> File \"<string>\", line 15\n    Current code",
+          "count": 1
+        },
+        {
+          "path": "File \"<string>\", line 4\n    \"\"\"Everyone knows Fibonacci sequence, it was studied deeply by mathematicians in \n    ^\nSyntaxError -> File \"<string>\", line 4\n    \"\"\"Everyone knows Fibonacci sequence, it was studied deeply by mathematicians in \n    ^\nSyntaxError -> File \"<string>\", line 4\n    \"\"\"Everyone knows Fibonacci sequence, it was studied deeply by mathematicians in \n    ^\nSyntaxError -> File \"<string>\", line 4\n    \"\"\"Everyone knows Fibonacci sequence, it was studied deeply by mathematicians in \n    ^\nSyntaxError",
+          "count": 1
+        }
+      ],
+      "sample_unsolved": [
+        {
+          "task_id": "HumanEval/0",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/1",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/2",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/3",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/5",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/6",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/7",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/8",
+          "bug_type": "generation",
+          "level": 0,
+          "initial_error_type": "AssertionError",
+          "mutation": null,
+          "trajectory": "r0:AssertionError -> r1:AssertionError(unchanged) -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        }
+      ]
+    }
+  },
+  {
+    "file": "/Users/neharao/Downloads/College/SJSU - MS/Fall 26/CMPE 258 - DL/Project/llm_fine_tuning_for_python_bug_repair/results/eval_qlora_humaneval.json",
+    "system": "qlora",
+    "eval_set": "humaneval",
+    "model": "/home/019107920/models/Qwen2.5-Coder-0.5B-Instruct",
+    "few_shot": 0,
+    "rounds": 3,
+    "pass_rate": 0.6456,
+    "pass_at_1": null,
+    "n_tasks": 395,
+    "repair_rate_by_round": {
+      "1": 0.6405,
+      "2": 0.6456,
+      "3": 0.6456
+    },
+    "avg_repair_rounds_used": 1.714,
+    "unchanged_rate_round1": 0.0582,
+    "lowest_repair_by_bug_type": [
+      {
+        "key": "boundary",
+        "n": 124,
+        "repair_rate": 0.6129
+      },
+      {
+        "key": "operator",
+        "n": 145,
+        "repair_rate": 0.6414
+      },
+      {
+        "key": "variable",
+        "n": 126,
+        "repair_rate": 0.6825
+      }
+    ],
+    "lowest_repair_by_initial_error": [
+      {
+        "key": "TimeoutError",
+        "n": 3,
+        "repair_rate": 0.3333
+      },
+      {
+        "key": "UnboundLocalError",
+        "n": 2,
+        "repair_rate": 0.5
+      },
+      {
+        "key": "IndexError",
+        "n": 15,
+        "repair_rate": 0.6
+      },
+      {
+        "key": "ValueError",
+        "n": 5,
+        "repair_rate": 0.6
+      },
+      {
+        "key": "AttributeError",
+        "n": 11,
+        "repair_rate": 0.6364
+      }
+    ],
+    "by_level": {
+      "1": {
+        "n": 395,
+        "repair_rate": 0.6456
+      }
+    },
+    "efficiency": {
+      "total_minutes": 7.35,
+      "generation_minutes": 7.27,
+      "seconds_per_task": 1.116,
+      "peak_gpu_memory_gb": 3.32,
+      "batch_size": 32
+    },
+    "per_task_analysis": {
+      "n_records": 395,
+      "n_solved": 255,
+      "n_unsolved": 140,
+      "solved_by_round": {
+        "1": 253,
+        "2": 2
+      },
+      "unchanged_rate_by_round": {
+        "1": 0.0582,
+        "2": 0.8803,
+        "3": 0.9786
+      },
+      "unsolved_final_error_types": {
+        "AssertionError": 113,
+        "IndexError": 9,
+        "TypeError": 3,
+        "File \"<string>\", line 46\n    temp.append(grid[i][j +\n                       ^\nSyntaxError": 3,
+        "File \"<string>\", line 19\n    \"\"\"python\n       ^^^^^^\nSyntaxError": 3,
+        "File \"<string>\", line 4\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    ^\nSyntaxError": 1,
+        "File \"<string>\", line 17\n    Current code": 1,
+        "File \"<string>\", line 27\n    \"\"\"python\n       ^^^^^^\nSyntaxError": 1,
+        "AttributeError": 1,
+        "ValueError": 1,
+        "NameError": 1,
+        "File \"<string>\", line 17\n    \"\"\"python\n       ^^^^^^\nSyntaxError": 1,
+        "File \"<string>\", line 12\n    \"\"\"python code block, no extra prose.\n       ^^^^^^\nSyntaxError": 1,
+        "File \"<string>\", line 29\n    Current code": 1
+      },
+      "unsolved_by_bug_type": {
+        "operator": 52,
+        "boundary": 48,
+        "variable": 40
+      },
+      "unsolved_by_initial_error_type": {
+        "AssertionError": 103,
+        "TypeError": 21,
+        "IndexError": 6,
+        "AttributeError": 4,
+        "ValueError": 2,
+        "TimeoutError": 2,
+        "RecursionError": 1,
+        "UnboundLocalError": 1
+      },
+      "unsolved_by_level": {
+        "1": 140
+      },
+      "top_transitions": [
+        {
+          "from": "AssertionError",
+          "to": "AssertionError",
+          "count": 222
+        },
+        {
+          "from": "IndexError",
+          "to": "IndexError",
+          "count": 18
+        },
+        {
+          "from": "TypeError",
+          "to": "TypeError",
+          "count": 6
+        },
+        {
+          "from": "File \"<string>\", line 46\n    temp.append(grid[i][j +\n                       ^\nSyntaxError",
+          "to": "File \"<string>\", line 46\n    temp.append(grid[i][j +\n                       ^\nSyntaxError",
+          "count": 6
+        },
+        {
+          "from": "File \"<string>\", line 19\n    \"\"\"python\n       ^^^^^^\nSyntaxError",
+          "to": "File \"<string>\", line 19\n    \"\"\"python\n       ^^^^^^\nSyntaxError",
+          "count": 6
+        },
+        {
+          "from": "File \"<string>\", line 17\n    Current code",
+          "to": "File \"<string>\", line 17\n    Current code",
+          "count": 2
+        },
+        {
+          "from": "File \"<string>\", line 27\n    \"\"\"python\n       ^^^^^^\nSyntaxError",
+          "to": "File \"<string>\", line 27\n    \"\"\"python\n       ^^^^^^\nSyntaxError",
+          "count": 2
+        },
+        {
+          "from": "AssertionError",
+          "to": "PASSED",
+          "count": 2
+        },
+        {
+          "from": "AttributeError",
+          "to": "AttributeError",
+          "count": 2
+        },
+        {
+          "from": "ValueError",
+          "to": "ValueError",
+          "count": 2
+        },
+        {
+          "from": "File \"<string>\", line 15\n    Current code",
+          "to": "File \"<string>\", line 15\n    Current code",
+          "count": 2
+        },
+        {
+          "from": "File \"<string>\", line 15\n    Current code",
+          "to": "AssertionError",
+          "count": 2
+        }
+      ],
+      "top_trajectories": [
+        {
+          "path": "PASSED",
+          "count": 253
+        },
+        {
+          "path": "AssertionError -> AssertionError -> AssertionError",
+          "count": 111
+        },
+        {
+          "path": "IndexError -> IndexError -> IndexError",
+          "count": 9
+        },
+        {
+          "path": "TypeError -> TypeError -> TypeError",
+          "count": 3
+        },
+        {
+          "path": "File \"<string>\", line 46\n    temp.append(grid[i][j +\n                       ^\nSyntaxError -> File \"<string>\", line 46\n    temp.append(grid[i][j +\n                       ^\nSyntaxError -> File \"<string>\", line 46\n    temp.append(grid[i][j +\n                       ^\nSyntaxError",
+          "count": 3
+        },
+        {
+          "path": "File \"<string>\", line 19\n    \"\"\"python\n       ^^^^^^\nSyntaxError -> File \"<string>\", line 19\n    \"\"\"python\n       ^^^^^^\nSyntaxError -> File \"<string>\", line 19\n    \"\"\"python\n       ^^^^^^\nSyntaxError",
+          "count": 3
+        },
+        {
+          "path": "AssertionError -> PASSED",
+          "count": 2
+        },
+        {
+          "path": "File \"<string>\", line 15\n    Current code -> File \"<string>\", line 15\n    Current code -> AssertionError",
+          "count": 2
+        }
+      ],
+      "sample_unsolved": [
+        {
+          "task_id": "HumanEval/3",
+          "bug_type": "boundary",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 15: balance < 0 -> balance < -1",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/5",
+          "bug_type": "boundary",
+          "level": 1,
+          "initial_error_type": "TypeError",
+          "mutation": "line 3: List[int] -> List[int + 1]",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/5",
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "AttributeError",
+          "mutation": "line 15: result -> delimeter",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/10",
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "TypeError",
+          "mutation": "line 22: string -> beginning_of_suffix",
+          "trajectory": "r1:TypeError(unchanged) -> r2:TypeError(unchanged) -> r3:TypeError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/12",
+          "bug_type": "operator",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 17: == -> !=",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/12",
+          "bug_type": "boundary",
+          "level": 1,
+          "initial_error_type": "TypeError",
+          "mutation": "line 3: List[str] -> List[str - 1]",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/12",
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 17: s -> strings",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": "HumanEval/14",
+          "bug_type": "boundary",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 9: range(len(string)) -> range(len(string) + 1)",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        }
+      ]
+    }
+  },
+  {
+    "file": "/Users/neharao/Downloads/College/SJSU - MS/Fall 26/CMPE 258 - DL/Project/llm_fine_tuning_for_python_bug_repair/results/eval_qlora_mbpp.json",
+    "system": "qlora",
+    "eval_set": "mbpp",
+    "model": "/home/019107920/models/Qwen2.5-Coder-0.5B-Instruct",
+    "few_shot": 0,
+    "rounds": 3,
+    "pass_rate": 0.65,
+    "pass_at_1": null,
+    "n_tasks": 1483,
+    "repair_rate_by_round": {
+      "1": 0.6365,
+      "2": 0.65,
+      "3": 0.65
+    },
+    "avg_repair_rounds_used": 1.713,
+    "unchanged_rate_round1": 0.0276,
+    "lowest_repair_by_bug_type": [
+      {
+        "key": "boundary+operator+variable",
+        "n": 21,
+        "repair_rate": 0.4762
+      },
+      {
+        "key": "boundary",
+        "n": 263,
+        "repair_rate": 0.5627
+      },
+      {
+        "key": "boundary+operator",
+        "n": 55,
+        "repair_rate": 0.5636
+      },
+      {
+        "key": "operator",
+        "n": 425,
+        "repair_rate": 0.6141
+      },
+      {
+        "key": "boundary+variable",
+        "n": 64,
+        "repair_rate": 0.625
+      }
+    ],
+    "lowest_repair_by_initial_error": [
+      {
+        "key": "OverflowError",
+        "n": 2,
+        "repair_rate": 0.0
+      },
+      {
+        "key": "UnboundLocalError",
+        "n": 6,
+        "repair_rate": 0.3333
+      },
+      {
+        "key": "RecursionError",
+        "n": 14,
+        "repair_rate": 0.4286
+      },
+      {
+        "key": "IndexError",
+        "n": 104,
+        "repair_rate": 0.5769
+      },
+      {
+        "key": "TimeoutError",
+        "n": 31,
+        "repair_rate": 0.6452
+      }
+    ],
+    "by_level": {
+      "1": {
+        "n": 1050,
+        "repair_rate": 0.659
+      },
+      "2": {
+        "n": 433,
+        "repair_rate": 0.6282
+      }
+    },
+    "efficiency": {
+      "total_minutes": 9.52,
+      "generation_minutes": 8.88,
+      "seconds_per_task": 0.385,
+      "peak_gpu_memory_gb": 2.221,
+      "batch_size": 32
+    },
+    "per_task_analysis": {
+      "n_records": 1483,
+      "n_solved": 964,
+      "n_unsolved": 519,
+      "solved_by_round": {
+        "1": 944,
+        "2": 20
+      },
+      "unchanged_rate_by_round": {
+        "1": 0.0276,
+        "2": 0.833,
+        "3": 0.9653
+      },
+      "unsolved_final_error_types": {
+        "AssertionError": 443,
+        "IndexError": 26,
+        "TypeError": 21,
+        "TimeoutError": 16,
+        "RecursionError": 3,
+        "KeyError": 2,
+        "NameError": 2,
+        "File \"<string>\", line 5\n    if left <= index && right >= index": 2,
+        "OverflowError": 2,
+        "ZeroDivisionError": 1,
+        "ValueError": 1
+      },
+      "unsolved_by_bug_type": {
+        "operator": 164,
+        "variable": 138,
+        "boundary": 115,
+        "operator+variable": 43,
+        "boundary+variable": 24,
+        "boundary+operator": 24,
+        "boundary+operator+variable": 11
+      },
+      "unsolved_by_initial_error_type": {
+        "AssertionError": 372,
+        "TypeError": 70,
+        "IndexError": 44,
+        "TimeoutError": 11,
+        "RecursionError": 8,
+        "ValueError": 4,
+        "UnboundLocalError": 4,
+        "AttributeError": 3,
+        "OverflowError": 2,
+        "KeyError": 1
+      },
+      "unsolved_by_level": {
+        "1": 358,
+        "2": 161
+      },
+      "top_transitions": [
+        {
+          "from": "AssertionError",
+          "to": "AssertionError",
+          "count": 880
+        },
+        {
+          "from": "IndexError",
+          "to": "IndexError",
+          "count": 51
+        },
+        {
+          "from": "TypeError",
+          "to": "TypeError",
+          "count": 41
+        },
+        {
+          "from": "TimeoutError",
+          "to": "TimeoutError",
+          "count": 31
+        },
+        {
+          "from": "AssertionError",
+          "to": "PASSED",
+          "count": 19
+        },
+        {
+          "from": "RecursionError",
+          "to": "RecursionError",
+          "count": 5
+        },
+        {
+          "from": "KeyError",
+          "to": "KeyError",
+          "count": 4
+        },
+        {
+          "from": "File \"<string>\", line 5\n    (arr[j], arr[j + 1] = arr[j + 1], arr[j])\n             ^^^^^^^^^^\nSyntaxError",
+          "to": "AssertionError",
+          "count": 4
+        },
+        {
+          "from": "NameError",
+          "to": "NameError",
+          "count": 4
+        },
+        {
+          "from": "OverflowError",
+          "to": "OverflowError",
+          "count": 4
+        },
+        {
+          "from": "File \"<string>\", line 5\n    if left <= index && right >= index",
+          "to": "File \"<string>\", line 5\n    if left <= index && right >= index",
+          "count": 3
+        },
+        {
+          "from": "ZeroDivisionError",
+          "to": "ZeroDivisionError",
+          "count": 2
+        }
+      ],
+      "top_trajectories": [
+        {
+          "path": "PASSED",
+          "count": 944
+        },
+        {
+          "path": "AssertionError -> AssertionError -> AssertionError",
+          "count": 437
+        },
+        {
+          "path": "IndexError -> IndexError -> IndexError",
+          "count": 25
+        },
+        {
+          "path": "TypeError -> TypeError -> TypeError",
+          "count": 20
+        },
+        {
+          "path": "AssertionError -> PASSED",
+          "count": 19
+        },
+        {
+          "path": "TimeoutError -> TimeoutError -> TimeoutError",
+          "count": 15
+        },
+        {
+          "path": "File \"<string>\", line 5\n    (arr[j], arr[j + 1] = arr[j + 1], arr[j])\n             ^^^^^^^^^^\nSyntaxError -> AssertionError -> AssertionError",
+          "count": 4
+        },
+        {
+          "path": "KeyError -> KeyError -> KeyError",
+          "count": 2
+        }
+      ],
+      "sample_unsolved": [
+        {
+          "task_id": 14,
+          "bug_type": "operator",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 2: * -> +",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 18,
+          "bug_type": "operator",
+          "level": 1,
+          "initial_error_type": "TypeError",
+          "mutation": "line 13: * -> +",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 18,
+          "bug_type": "boundary",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 26: count[ord(temp)] == 0 -> count[ord(temp)] == 1",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 18,
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "TypeError",
+          "mutation": "line 26: count -> res_ind",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 19,
+          "bug_type": "operator",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 3: != -> ==",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 19,
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 3: arraynums -> nums_set",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 20,
+          "bug_type": "operator",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 8: % -> //",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        },
+        {
+          "task_id": 20,
+          "bug_type": "variable",
+          "level": 1,
+          "initial_error_type": "AssertionError",
+          "mutation": "line 8: x -> p",
+          "trajectory": "r1:AssertionError -> r2:AssertionError(unchanged) -> r3:AssertionError(unchanged)"
+        }
+      ]
+    }
+  }
+]
