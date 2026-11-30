@@ -1,0 +1,259 @@
+Loading python 3.12.12 module ....
+=== dora humaneval Thu Dec  3 08:23:59 PM PST 2026
+[lora/humaneval] 395 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 222/290 [00:00<00:00, 2210.11it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2239.99it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 293/395; 293/395 solved so far (344s)
+round 2: fixed 6/102; 299/395 solved so far (123s)
+round 3: fixed 0/96; 299/395 solved so far (110s)
+[lora/humaneval] pass rate 75.7%; repair rate by round {'1': 0.7418, '2': 0.757, '3': 0.757}; 9.6 min; wrote results/closed/eval_dora_humaneval.json
+=== dora humaneval-gen Thu Dec  3 08:33:47 PM PST 2026
+[lora/humaneval-gen] 164 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  80%|████████  | 233/290 [00:00<00:00, 2321.84it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2359.42it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 0: 7/164 pass@1
+round 1: fixed 1/157; 8/164 solved so far (157s)
+round 2: fixed 0/156; 8/164 solved so far (118s)
+round 3: fixed 0/156; 8/164 solved so far (118s)
+[lora/humaneval-gen] pass@1 4.3%, pass rate 4.9%; repair rate by round {'1': 0.0064, '2': 0.0064, '3': 0.0064}; 8.8 min; wrote results/closed/eval_dora_humaneval-gen.json
+=== baseline humaneval Thu Dec  3 08:42:45 PM PST 2026
+[baseline/humaneval] 395 examples, 1-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 230/290 [00:00<00:00, 2284.97it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2301.09it/s]
+round 1: fixed 98/395; 98/395 solved so far (86s)
+round 2: fixed 7/297; 105/395 solved so far (71s)
+round 3: fixed 0/290; 105/395 solved so far (69s)
+[baseline/humaneval] pass rate 26.6%; repair rate by round {'1': 0.2481, '2': 0.2658, '3': 0.2658}; 3.8 min; wrote results/closed/eval_baseline_humaneval.json
+=== baseline humaneval-gen Thu Dec  3 08:46:39 PM PST 2026
+[baseline/humaneval-gen] 164 examples, 1-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 226/290 [00:00<00:00, 2254.71it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2262.41it/s]
+All test cases passed!
+
+cattac
+cataatac
+All test cases passed!
+0
+3
+3
+All test cases passed!
+All test cases passed!
+All test cases passed!
+All test cases passed!
+3
+5
+All test cases passed!
+All test cases passed!
+All test cases passed!
+2
+3
+1
+2
+0
+1
+8
+2
+95
+19
+False
+False
+False
+False
+False
+False
+1
+2
+4
+6
+2
+True
+False
+False
+True
+True
+False
+All test cases passed!
+jk
+cufhijlmn
+ih
+gv
+2
+2
+None
+None
+TtEoSsTt
+tTHhIuSsIuSsAiMmEoSsSsAiGgEo
+All test cases passed!
+All test cases passed successfully.
+All test cases passed!
+('bcd', False)
+('acdef', False)
+('cdedc', True)
+
+
+
+
+24
+0
+1
+0
+['e', 'o', 'w', 'o']
+['e', 'o', 'w', 'o']
+['a', 'c', 'e']
+True
+False
+True
+True
+True
+False
+False
+False
+False
+False
+All test cases passed!
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+True
+False
+False
+34
+5
+All test cases passed!
+All test cases passed!
+1234
+AB
+#A@c
+round 0: 86/164 pass@1
+xx
+cattac
+cataatac
+False
+False
+False
+False
+False
+False
+jk
+cufhijlmn
+ih
+gv
+TtEoSsTt
+tTHhIuSsIuSsAiMmEoSsSsAiGgEo
+
+
+
+
+False
+False
+False
+All test cases passed!
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+1234
+AB
+#A@c
+round 1: fixed 6/78; 92/164 solved so far (29s)
+xx
+cattac
+cataatac
+False
+False
+False
+False
+False
+False
+jk
+cufhijlmn
+ih
+gv
+TtEoSsTt
+tTHhIuSsIuSsAiMmEoSsSsAiGgEo
+False
+False
+False
+All test cases passed!
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+1234
+AB
+#A@c
+round 2: fixed 0/72; 92/164 solved so far (27s)
+xx
+cattac
+cataatac
+False
+False
+False
+False
+False
+False
+jk
+cufhijlmn
+ih
+gv
+TtEoSsTt
+tTHhIuSsIuSsAiMmEoSsSsAiGgEo
+False
+False
+False
+All test cases passed!
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+No
+1234
+AB
+#A@c
+round 3: fixed 0/72; 92/164 solved so far (27s)
+[baseline/humaneval-gen] pass@1 52.4%, pass rate 56.1%; repair rate by round {'1': 0.0769, '2': 0.0769, '3': 0.0769}; 3.1 min; wrote results/closed/eval_baseline_humaneval-gen.json
+ALL_DONE

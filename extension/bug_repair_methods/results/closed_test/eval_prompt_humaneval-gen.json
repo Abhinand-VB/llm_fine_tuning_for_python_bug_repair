@@ -1,0 +1,1120 @@
+{
+  "time": "2026-12-03T20:23:33",
+  "host": "g21.hpc.coe",
+  "system": "lora",
+  "eval_set": "humaneval-gen",
+  "model": "/home/USER/models/Qwen2.5-Coder-0.5B-Instruct",
+  "adapter": "adapters/prompt_lr1e-2",
+  "dtype": "bfloat16",
+  "load_in_4bit": false,
+  "device": "NVIDIA H100 NVL",
+  "few_shot": 0,
+  "close_block": true,
+  "blocked_stops": 15,
+  "rounds": 3,
+  "decoding": "greedy",
+  "max_new_tokens": 512,
+  "metrics": {
+    "n_tasks": 32,
+    "pass_rate": 0.2812,
+    "repair_rate_by_round": {
+      "1": 0.1429,
+      "2": 0.1786,
+      "3": 0.1786
+    },
+    "n_initially_failing": 28,
+    "pass_at_1": 0.125,
+    "pass_rate_by_round": {
+      "0": 0.125,
+      "1": 0.25,
+      "2": 0.2812,
+      "3": 0.2812
+    },
+    "by_bug_type": {
+      "generation": {
+        "n": 28,
+        "repair_rate": 0.1786
+      }
+    },
+    "by_level": {
+      "0": {
+        "n": 28,
+        "repair_rate": 0.1786
+      }
+    },
+    "by_initial_error_type": {
+      "AssertionError": {
+        "n": 23,
+        "repair_rate": 0.1739
+      },
+      "File \"<string>\", line 13\n    import math\n               ^\nIndentationError": {
+        "n": 1,
+        "repair_rate": 0.0
+      },
+      "AttributeError": {
+        "n": 1,
+        "repair_rate": 0.0
+      },
+      "ValueError": {
+        "n": 1,
+        "repair_rate": 0.0
+      },
+      "NameError": {
+        "n": 1,
+        "repair_rate": 1.0
+      },
+      "File \"<string>\", line 14\n    remove_duplicates(numbers) + [numbers.count(number) for number in numbers] = [number for number in numbers if numbers.count(number) == 1] + [number for number in numbers] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError": {
+        "n": 1,
+        "repair_rate": 0.0
+      }
+    },
+    "unchanged_rate_round1": 0.5714,
+    "avg_repair_rounds_used": 2.679
+  },
+  "efficiency": {
+    "total_minutes": 0.82,
+    "generation_minutes": 0.79,
+    "seconds_per_task": 1.529,
+    "peak_gpu_memory_gb": 1.944,
+    "batch_size": 32
+  },
+  "per_task": [
+    {
+      "task_id": "HumanEval/0",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\""
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\""
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\""
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\""
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/1",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n    paren_list = paren_string.split()\n    for i in range(len(paren_list)):\n        if paren_list[i] == '(':\n            paren_list[i] = ')'\n        elif paren_list[i] == ')':\n            paren_list[i] = '('\n    return paren_list"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n    paren_list = paren_string.split()\n    for i in range(len(paren_list)):\n        if paren_list[i] == '(':\n            paren_list[i] = ')'\n        elif paren_list[i] == ')':\n            paren_list[i] = '('\n    return paren_list"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n    paren_list = paren_string.split()\n    for i in range(len(paren_list)):\n        if paren_list[i] == '(':\n            paren_list[i] = ')'\n        elif paren_list[i] == ')':\n            paren_list[i] = '('\n    return paren_list"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n    paren_list = paren_string.split()\n    for i in range(len(paren_list)):\n        if paren_list[i] == '(':\n            paren_list[i] = ')'\n        elif paren_list[i] == ')':\n            paren_list[i] = '('\n    return paren_list"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/2",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "File \"<string>\", line 13\n    import math\n               ^\nIndentationError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "File \"<string>\", line 13\n    import math\n               ^\nIndentationError",
+          "code": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the integer part of the number.\n    >>> truncate_number(3.5)\n    3\n    \"\"\"\n\n  import math\n  number = math.floor(number)\n  return number - 1"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "File \"<string>\", line 13\n    import math\n               ^\nIndentationError",
+          "unchanged": false,
+          "code": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the integer part of the number.\n    >>> truncate_number(3.5)\n    3\n    \"\"\"\n\n  import math\n  number = math.floor(number)\n  return number"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "File \"<string>\", line 13\n    import math\n               ^\nIndentationError",
+          "unchanged": true,
+          "code": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the integer part of the number.\n    >>> truncate_number(3.5)\n    3\n    \"\"\"\n\n  import math\n  number = math.floor(number)\n  return number"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "File \"<string>\", line 13\n    import math\n               ^\nIndentationError",
+          "unchanged": true,
+          "code": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the integer part of the number.\n    >>> truncate_number(3.5)\n    3\n    \"\"\"\n\n  import math\n  number = math.floor(number)\n  return number"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/3",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of account falls below zero, and\n    at that point function should return True. Otherwise it should return False.\n    >>> below_zero([1, 2, 3])\n    False\n    >>> below_zero([1, 2, -4, 5])\n    True\n    \"\"\"\n    for i in range(len(operations)):\n        if operations[i] < 0:\n            return True\n    return False"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of account falls below zero, and\n    at that point function should return True. Otherwise it should return False.\n    >>> below_zero([1, 2, 3])\n    False\n    >>> below_zero([1, 2, -4, 5])\n    True\n    \"\"\"\n    for i in range(len(operations)):\n        if operations[i] < 0:\n            return True\n    return False"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of account falls below zero, and\n    at that point function should return True. Otherwise it should return False.\n    >>> below_zero([1, 2, 3])\n    False\n    >>> below_zero([1, 2, -4, 5])\n    True\n    \"\"\"\n    for i in range(len(operations)):\n        if operations[i] < 0:\n            return True\n    return False"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of account falls below zero, and\n    at that point function should return True. Otherwise it should return False.\n    >>> below_zero([1, 2, 3])\n    False\n    >>> below_zero([1, 2, -4, 5])\n    True\n    \"\"\"\n    for i in range(len(operations)):\n        if operations[i] < 0:\n            return True\n    return False"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/4",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AttributeError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AttributeError",
+          "code": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    sum = 0\n    for i in range(len(numbers)):\n        sum += abs(numbers[i] - numbers[i].mean())\n    return sum / len(numbers)"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AttributeError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    sum = 0\n    for i in range(len(numbers)):\n        sum += abs(numbers[i] - numbers[i].mean())\n    return sum / len(numbers)"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AttributeError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    sum = 0\n    for i in range(len(numbers)):\n        sum += abs(numbers[i] - numbers[i].mean())\n    return sum / len(numbers)"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AttributeError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    sum = 0\n    for i in range(len(numbers)):\n        sum += abs(numbers[i] - numbers[i].mean())\n    return sum / len(numbers)"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/5",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    for i in range(len(numbers)):\n        print([numbers[i], delimeter])"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    for i in range(len(numbers)):\n        print([numbers[i], delimeter])"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    for i in range(len(numbers)):\n        print([numbers[i], delimeter])"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    for i in range(len(numbers)):\n        print([numbers[i], delimeter])"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/6",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "ValueError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "ValueError",
+          "code": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n    # Read input string\n    num_list = paren_string.split()\n    # Initialize list\n    list1 = []\n    # Loop through each number in the list\n    for i in range(len(num_list)):\n        # Convert string to integer\n        num = int(num_list[i])\n        # Initialize max_num\n        max_num = 0\n        # Loop through each number in the current group\n        for j in range(num):\n            # Check if current number is greater than max_num\n            if j > max_num:\n                max_num = j\n        # Append max_num to list1\n        list1.append(max_num)\n    # Print list1\n    print(list1)"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "ValueError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n    # Read input string\n    num_list = paren_string.split()\n    # Initialize list\n    list1 = []\n    # Loop through each number in the list\n    for i in range(len(num_list)):\n        # Convert string to integer\n        num = int(num_list[i])\n        # Initialize max_num\n        max_num = 0\n        # Loop through each number in the current group\n        for j in range(num):\n            # Check if current number is greater than max_num\n            if j > max_num:\n                max_num = j\n        # Append max_num to list1\n        list1.append(max_num)\n    # Print list1\n    print(list1)"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "ValueError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n    # Read input string\n    num_list = paren_string.split()\n    # Initialize list\n    list1 = []\n    # Loop through each number in the list\n    for i in range(len(num_list)):\n        # Convert string to integer\n        num = int(num_list[i])\n        # Initialize max_num\n        max_num = 0\n        # Loop through each number in the current group\n        for j in range(num):\n            # Check if current number is greater than max_num\n            if j > max_num:\n                max_num = j\n        # Append max_num to list1\n        list1.append(max_num)\n    # Print list1\n    print(list1)"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "ValueError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n    # Read input string\n    num_list = paren_string.split()\n    # Initialize list\n    list1 = []\n    # Loop through each number in the list\n    for i in range(len(num_list)):\n        # Convert string to integer\n        num = int(num_list[i])\n        # Initialize max_num\n        max_num = 0\n        # Loop through each number in the current group\n        for j in range(num):\n            # Check if current number is greater than max_num\n            if j > max_num:\n                max_num = j\n        # Append max_num to list1\n        list1.append(max_num)\n    # Print list1\n    print(list1)"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/7",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "NameError",
+      "mutation": null,
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "NameError",
+          "code": "from typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    for i in range(len(strings)):\n        if strings[i].find(substring) != -1:\n            result.append(strings[i])\n    return result"
+        },
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    result = []\n    for i in range(len(strings)):\n        if strings[i].find(substring) != -1:\n            result.append(strings[i])\n    return result"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/8",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": null,
+      "mutation": null,
+      "solved_round": 0,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": true,
+          "error_type": null,
+          "code": "from typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    sum = 0\n    product = 1\n\n    for i in numbers:\n        sum += i\n        product *= i\n\n    return (sum, product)"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/9",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "from typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 2, 3, 3, 4, 4]\n    \"\"\"\n    for i in range(len(numbers)):\n        if numbers[i] > numbers[i - 1]:\n            numbers[i] = numbers[i - 1] + 1\n        else:\n            numbers[i] = numbers[i]\n    return numbers"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "from typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([4, 3, 2, 1]) == [4, 4, 4, 4]\n    \"\"\"\n    for i in range(len(numbers)):\n        if numbers[i] > numbers[i - 1]:\n            numbers[i] = numbers[i - 1] + 1\n        else:\n            numbers[i] = numbers[i]\n    return numbers"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([4, 3, 2, 1]) == [4, 4, 4, 4]\n    \"\"\"\n    for i in range(len(numbers)):\n        if numbers[i] > numbers[i - 1]:\n            numbers[i] = numbers[i - 1] + 1\n        else:\n            numbers[i] = numbers[i]\n    return numbers"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([4, 3, 2, 1]) == [4, 4, 4, 4]\n    \"\"\"\n    for i in range(len(numbers)):\n        if numbers[i] > numbers[i - 1]:\n            numbers[i] = numbers[i - 1] + 1\n        else:\n            numbers[i] = numbers[i]\n    return numbers"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/10",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if len(string) <= 1:\n        print(\"true\")\n    else:\n        for i in range(len(string)):\n            if string[i:] == string[:i][::-1]:\n                print(\"true\")\n                return string + string[:i][::-1]\n        print(\"false\")"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if len(string) <= 1:\n        print(\"true\")\n    else:\n        for i in range(len(string)):\n            if string[i:] == string[:i][::-1]:\n                print(\"true\")\n                return string + string[:i][::-1]\n        print(\"false\")"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if len(string) <= 1:\n        print(\"true\")\n    else:\n        for i in range(len(string)):\n            if string[i:] == string[:i][::-1]:\n                print(\"true\")\n                return string + string[:i][::-1]\n        print(\"false\")"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if len(string) <= 1:\n        print(\"true\")\n    else:\n        for i in range(len(string)):\n            if string[i:] == string[:i][::-1]:\n                print(\"true\")\n                return string + string[:i][::-1]\n        print(\"false\")"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/11",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": null,
+      "mutation": null,
+      "solved_round": 0,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": true,
+          "error_type": null,
+          "code": "from typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    xor = ''\n    for i in range(len(a)):\n        if a[i] == b[i]:\n            xor += '0'\n        else:\n            xor += '1'\n    return xor"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/12",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "from typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'c'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n\n\n    if len(strings) == 0:\n        print(None)\n    else:\n        print(max(strings))"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'c'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n\n\n    if len(strings) == 0:\n        print(None)\n    else:\n        print(max(strings))"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'c'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n\n\n    if len(strings) == 0:\n        print(None)\n    else:\n        print(max(strings))"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'c'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n\n\n    if len(strings) == 0:\n        print(None)\n    else:\n        print(max(strings))"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/13",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "def greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    >>> greatest_common_divisor(3, 5)\n    1\n    >>> greatest_common_divisor(25, 15)\n    5\n    \"\"\""
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "ZeroDivisionError",
+          "unchanged": false,
+          "code": "def greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    >>> greatest_common_divisor(3, 5)\n    1\n    >>> greatest_common_divisor(25, 15)\n    5\n    \"\"\"\n    if a > b:\n        return greatest_common_divisor(b, a)\n    else:\n        return greatest_common_divisor(a, b % a)"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "ZeroDivisionError",
+          "unchanged": false,
+          "code": "def greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    >>> greatest_common_divisor(3, 5)\n    1\n    >>> greatest_common_divisor(25, 15)\n    5\n    \"\"\"\n    if a > b:\n        return greatest_common_divisor(b, a % b)\n    else:\n        return greatest_common_divisor(a, b % a)"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "ZeroDivisionError",
+          "unchanged": true,
+          "code": "def greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    >>> greatest_common_divisor(3, 5)\n    1\n    >>> greatest_common_divisor(25, 15)\n    5\n    \"\"\"\n    if a > b:\n        return greatest_common_divisor(b, a % b)\n    else:\n        return greatest_common_divisor(a, b % a)"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/14",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": null,
+      "mutation": null,
+      "solved_round": 0,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": true,
+          "error_type": null,
+          "code": "from typing import List\n\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    prefixes = []\n    for i in range(len(string)):\n        prefixes.append(string[:i + 1])\n    return prefixes"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/15",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "def string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    for i in range(n + 1):\n        print(i, end=' ')\n    print()"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    for i in range(n + 1):\n        print(i, end=' ')\n    print()"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    for i in range(n + 1):\n        print(i, end=' ')\n    print()"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    for i in range(n + 1):\n        print(i, end=' ')\n    print()"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/16",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": 2,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "def count_distinct_characters(string: str) -> int:\n    \"\"\" Given a string, find out how many distinct characters (regardless of case) does it consist of\n    >>> count_distinct_characters('xyzXYZ')\n    3\n    >>> count_distinct_characters('Jerry')\n    5\n    \"\"\""
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "def count_distinct_characters(string: str) -> int:\n    \"\"\" Given a string, find out how many distinct characters (regardless of case) does it consist of\n    >>> count_distinct_characters('xyzXYZ')\n    3\n    >>> count_distinct_characters('Jerry')\n    5\n    \"\"\"\n    \u5b57\u7b26\u4e32 = string.lower()\n    return len(\u5b57\u7b26\u4e32)"
+        },
+        {
+          "round": 2,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def count_distinct_characters(string: str) -> int:\n    \"\"\" Given a string, find out how many distinct characters (regardless of case) does it consist of\n    >>> count_distinct_characters('xyzXYZ')\n    3\n    >>> count_distinct_characters('Jerry')\n    4\n    \"\"\"\n    \u5b57\u7b26\u4e32 = string.lower()\n    return len(set(\u5b57\u7b26\u4e32))"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/17",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "from typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n    \"\"\" Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    not last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quater note, lasts one beat\n\n    >>> parse_music('o o| .| o| o| .| .| .| .| o o')\n    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\n    \"\"\"\n\n\n    music_list = music_string.split('|')\n\n    for i in range(len(music_list)):\n        if music_list[i] == 'o':\n            music_list[i] = 4\n        elif music_list[i] == 'o|':\n            music_list[i] = 2\n        elif music_list[i] == '.|':\n            music_list[i] = 1\n\n    print(music_list)"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n    \"\"\" Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    not last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quater note, lasts one beat\n\n    >>> parse_music('')\n    []\n    \"\"\"\n\n\n    music_list = music_string.split('|')\n\n    for i in range(len(music_list)):\n        if music_list[i] == 'o':\n            music_list[i] = 4\n        elif music_list[i] == 'o|':\n            music_list[i] = 2\n        elif music_list[i] == '.|':\n            music_list[i] = 1\n\n    print(music_list)"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n    \"\"\" Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    not last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quater note, lasts one beat\n\n    >>> parse_music('o o| .| o| o| .| .| .| .| o o')\n    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\n    \"\"\"\n\n\n    music_list = music_string.split('|')\n\n    for i in range(len(music_list)):\n        if music_list[i] == 'o':\n            music_list[i] = 4\n        elif music_list[i] == 'o|':\n            music_list[i] = 2\n        elif music_list[i] == '.|':\n            music_list[i] = 1\n\n    print(music_list)"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n    \"\"\" Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    not last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quater note, lasts one beat\n\n    >>> parse_music('')\n    []\n    \"\"\"\n\n\n    music_list = music_string.split('|')\n\n    for i in range(len(music_list)):\n        if music_list[i] == 'o':\n            music_list[i] = 4\n        elif music_list[i] == 'o|':\n            music_list[i] = 2\n        elif music_list[i] == '.|':\n            music_list[i] = 1\n\n    print(music_list)"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/18",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "def how_many_times(string: str, substring: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlaping cases.\n    >>> how_many_times('', 'a')\n    0\n    >>> how_many_times('aaa', 'a')\n    3\n    >>> how_many_times('aaaa', 'aa')\n    3\n    \"\"\"\n    if len(substring) == 0:\n        print(0)\n    elif len(substring) > len(string):\n        print(0)\n    else:\n        print(string.count(substring))"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def how_many_times(string: str, substring: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlaping cases.\n    >>> how_many_times('', 'a')\n    0\n    >>> how_many_times('aaa', 'a')\n    3\n    >>> how_many_times('aaaa', 'aa')\n    3\n    \"\"\"\n    if len(substring) == 0:\n        print(0)\n    elif len(substring) > len(string):\n        print(0)\n    else:\n        print(string.count(substring))"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def how_many_times(string: str, substring: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlaping cases.\n    >>> how_many_times('', 'a')\n    0\n    >>> how_many_times('aaa', 'a')\n    3\n    >>> how_many_times('aaaa', 'aa')\n    3\n    \"\"\"\n    if len(substring) == 0:\n        print(0)\n    elif len(substring) > len(string):\n        print(0)\n    else:\n        print(string.count(substring))"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def how_many_times(string: str, substring: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlaping cases.\n    >>> how_many_times('', 'a')\n    0\n    >>> how_many_times('aaa', 'a')\n    3\n    >>> how_many_times('aaaa', 'aa')\n    3\n    \"\"\"\n    if len(substring) == 0:\n        print(0)\n    elif len(substring) > len(string):\n        print(0)\n    else:\n        print(string.count(substring))"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/19",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "from typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    numbers = numbers.split()\n    numbers.sort()\n    return ' '.join(numbers)"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    numbers = numbers.split()\n    numbers.sort()\n    return ' '.join(numbers)"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    numbers = numbers.split()\n    numbers.sort()\n    return ' '.join(numbers)"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    numbers = numbers.split()\n    numbers.sort()\n    return ' '.join(numbers)"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/20",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "from typing import List, Tuple\n\n\ndef find_closest_elements(numbers: List[float]) -> Tuple[float, float]:\n    \"\"\" From a supplied list of numbers (of length at least two) select and return two that are the closest to each\n    other and return them in order (smaller number, larger number).\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2])\n    (2.0, 2.2)\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0])\n    (2.0, 2.0)\n    \"\"\"\n    numbers.sort()\n    return (numbers[0], numbers[-1])"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "from typing import List, Tuple\n\n\ndef find_closest_elements(numbers: List[float]) -> Tuple[float, float]:\n    \"\"\" From a supplied list of numbers (of length at least two) select and return two that are the closest to each\n    other and return them in order (smaller number, larger number).\n    >>> find_closest_elements([1.0, 2.0, 3.9, 4.0, 5.0, 2.2])\n    (3.9, 4.0)\n    >>> find_closest_elements([1.0, 2.0, 3.9, 4.0, 5.0, 2.0])\n    (2.0, 2.0)\n    \"\"\"\n    numbers.sort()\n    return (numbers[0], numbers[-1])"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "from typing import List, Tuple\n\n\ndef find_closest_elements(numbers: List[float]) -> Tuple[float, float]:\n    \"\"\" From a supplied list of numbers (of length at least two) select and return two that are the closest to each\n    other and return them in order (smaller number, larger number).\n    >>> find_closest_elements([1.0, 2.0, 3.9, 4.0, 5.0, 2.2])\n    (2.0, 2.2)\n    >>> find_closest_elements([1.0, 2.0, 3.9, 4.0, 5.0, 2.0])\n    (2.0, 2.0)\n    \"\"\"\n    numbers.sort()\n    return (numbers[0], numbers[-1])"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List, Tuple\n\n\ndef find_closest_elements(numbers: List[float]) -> Tuple[float, float]:\n    \"\"\" From a supplied list of numbers (of length at least two) select and return two that are the closest to each\n    other and return them in order (smaller number, larger number).\n    >>> find_closest_elements([1.0, 2.0, 3.9, 4.0, 5.0, 2.2])\n    (2.0, 2.2)\n    >>> find_closest_elements([1.0, 2.0, 3.9, 4.0, 5.0, 2.0])\n    (2.0, 2.0)\n    \"\"\"\n    numbers.sort()\n    return (numbers[0], numbers[-1])"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/21",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "from typing import List\n\n\ndef rescale_to_unit(numbers: List[float]) -> List[float]:\n    \"\"\" Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    \"\"\""
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef rescale_to_unit(numbers: List[float]) -> List[float]:\n    \"\"\" Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    \"\"\"\n    min_num = min(numbers)\n    max_num = max(numbers)\n    for i in range(len(numbers)):\n        numbers[i] = (numbers[i] - min_num) / (max_num - min_num)"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef rescale_to_unit(numbers: List[float]) -> List[float]:\n    \"\"\" Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    \"\"\"\n    min_num = min(numbers)\n    max_num = max(numbers)\n    for i in range(len(numbers)):\n        numbers[i] = (numbers[i] - min_num) / (max_num - min_num)"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef rescale_to_unit(numbers: List[float]) -> List[float]:\n    \"\"\" Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    \"\"\"\n    min_num = min(numbers)\n    max_num = max(numbers)\n    for i in range(len(numbers)):\n        numbers[i] = (numbers[i] - min_num) / (max_num - min_num)"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/22",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "from typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    \"\"\" Filter given list of any python values only for integers\n    >>> filter_integers(['a', 3.14, 5])\n    [5]\n    >>> filter_integers([1, 2, 3, 'abc', {}, []])\n    [1, 2, 3]\n    \"\"\"\n    for i in range(len(values)):\n        if isinstance(values[i], int):\n            values[i] = int(values[i])\n    return values"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    \"\"\" Filter given list of any python values only for integers\n    >>> filter_integers(['a', 3.14, 5])\n    [5]\n    >>> filter_integers([1, 2, 3, 'abc', {}, []])\n    [1, 2, 3]\n    \"\"\"\n    for i in range(len(values)):\n        if isinstance(values[i], int):\n            values[i] = int(values[i])\n    return values"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    \"\"\" Filter given list of any python values only for integers\n    >>> filter_integers(['a', 3.14, 5])\n    [5]\n    >>> filter_integers([1, 2, 3, 'abc', {}, []])\n    [1, 2, 3]\n    \"\"\"\n    for i in range(len(values)):\n        if isinstance(values[i], int):\n            values[i] = int(values[i])\n    return values"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    \"\"\" Filter given list of any python values only for integers\n    >>> filter_integers(['a', 3.14, 5])\n    [5]\n    >>> filter_integers([1, 2, 3, 'abc', {}, []])\n    [1, 2, 3]\n    \"\"\"\n    for i in range(len(values)):\n        if isinstance(values[i], int):\n            values[i] = int(values[i])\n    return values"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/23",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "def strlen(string: str) -> int:\n    \"\"\" Return length of given string\n    >>> strlen('')\n    0\n    >>> strlen('abc')\n    3\n    \"\"\""
+        },
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def strlen(string: str) -> int:\n    \"\"\" Return length of given string\n    >>> strlen('')\n    0\n    >>> strlen('abc')\n    3\n    \"\"\"\n    return len(string)"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/24",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "def largest_divisor(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n\n    >>> largest_divisor(15)\n    5\n    \"\"\""
+        },
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def largest_divisor(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n\n    >>> largest_divisor(3) == 1\n    \"\"\"\n    for i in range(n // 2, 0, -1):\n        if n % i == 0:\n            return i"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/25",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "from typing import List\n\n\ndef factorize(n: int) -> List[int]:\n    \"\"\" Return list of prime factors of given integer in the order from smallest to largest.\n    Each of the factors should be listed number of times corresponding to how many times it appeares in factorization.\n    Input number should be equal to the product of all factors\n    >>> factorize(8)\n    [2, 2, 2]\n    >>> factorize(25)\n    [5, 5]\n    >>> factorize(70)\n    [2, 5, 7]\n    \"\"\"\n    if n % 2 == 0:\n        print([2] * (n // 2))\n    else:\n        for i in range(3, int(n ** 0.5) + 1, 2):\n            while n % i == 0:\n                print([i] * (n // i))\n                n = n // i\n        if n > 2:\n            print([n])"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef factorize(n: int) -> List[int]:\n    \"\"\" Return list of prime factors of given integer in the order from smallest to largest.\n    Each of the factors should be listed number of times corresponding to how many times it appeares in factorization.\n    Input number should be equal to the product of all factors\n    >>> factorize(8)\n    [2, 2, 2]\n    >>> factorize(25)\n    [5, 5]\n    >>> factorize(70)\n    [2, 5, 7]\n    \"\"\"\n    if n % 2 == 0:\n        print([2] * (n // 2))\n    else:\n        for i in range(3, int(n ** 0.5) + 1, 2):\n            while n % i == 0:\n                print([i] * (n // i))\n                n = n // i\n        if n > 2:\n            print([n])"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef factorize(n: int) -> List[int]:\n    \"\"\" Return list of prime factors of given integer in the order from smallest to largest.\n    Each of the factors should be listed number of times corresponding to how many times it appeares in factorization.\n    Input number should be equal to the product of all factors\n    >>> factorize(8)\n    [2, 2, 2]\n    >>> factorize(25)\n    [5, 5]\n    >>> factorize(70)\n    [2, 5, 7]\n    \"\"\"\n    if n % 2 == 0:\n        print([2] * (n // 2))\n    else:\n        for i in range(3, int(n ** 0.5) + 1, 2):\n            while n % i == 0:\n                print([i] * (n // i))\n                n = n // i\n        if n > 2:\n            print([n])"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef factorize(n: int) -> List[int]:\n    \"\"\" Return list of prime factors of given integer in the order from smallest to largest.\n    Each of the factors should be listed number of times corresponding to how many times it appeares in factorization.\n    Input number should be equal to the product of all factors\n    >>> factorize(8)\n    [2, 2, 2]\n    >>> factorize(25)\n    [5, 5]\n    >>> factorize(70)\n    [2, 5, 7]\n    \"\"\"\n    if n % 2 == 0:\n        print([2] * (n // 2))\n    else:\n        for i in range(3, int(n ** 0.5) + 1, 2):\n            while n % i == 0:\n                print([i] * (n // i))\n                n = n // i\n        if n > 2:\n            print([n])"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/26",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "File \"<string>\", line 14\n    remove_duplicates(numbers) + [numbers.count(number) for number in numbers] = [number for number in numbers if numbers.count(number) == 1] + [number for number in numbers] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "File \"<string>\", line 14\n    remove_duplicates(numbers) + [numbers.count(number) for number in numbers] = [number for number in numbers if numbers.count(number) == 1] + [number for number in numbers] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError",
+          "code": "from typing import List\n\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    \"\"\" From a list of integers, remove all elements that occur more than once.\n    Keep order of elements left the same as in the input.\n    >>> remove_duplicates([1, 2, 3, 4, 5])\n    [1, 2, 3, 4, 5]\n    \"\"\"\n\n\nremove_duplicates(numbers) + [numbers.count(number) for number in numbers] = [number for number in numbers if numbers.count(number) == 1] + [number for number in numbers] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "File \"<string>\", line 14\n    remove_duplicates(numbers) = [number for number in numbers if numbers.count(number) == 1] + [number for number in numbers] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError",
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    \"\"\" From a list of integers, remove all elements that occur more than once.\n    Keep order of elements left the same as in the input.\n    >>> remove_duplicates([1, 2, 3, 2, 4])\n    [1, 3, 4]\n    \"\"\"\n\n\nremove_duplicates(numbers) = [number for number in numbers if numbers.count(number) == 1] + [number for number in numbers] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "File \"<string>\", line 14\n    remove_duplicates(numbers) = [number for number in numbers if numbers.count(number) == 1] + [number for number in numbers] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    \"\"\" From a list of integers, remove all elements that occur more than once.\n    Keep order of elements left the same as in the input.\n    >>> remove_duplicates([1, 2, 3, 2, 4])\n    [1, 3, 4]\n    \"\"\"\n\n\nremove_duplicates(numbers) = [number for number in numbers if numbers.count(number) == 1] + [number for number in numbers] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "File \"<string>\", line 14\n    remove_duplicates(numbers) = [number for number in numbers if numbers.count(number) == 1] + [number for number in numbers] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    \"\"\" From a list of integers, remove all elements that occur more than once.\n    Keep order of elements left the same as in the input.\n    >>> remove_duplicates([1, 2, 3, 2, 4])\n    [1, 3, 4]\n    \"\"\"\n\n\nremove_duplicates(numbers) = [number for number in numbers if numbers.count(number) == 1] + [number for number in numbers] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers else [] if numbers"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/27",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "def flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    print(string.swapcase())"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    print(string.swapcase())"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    print(string.swapcase())"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    print(string.swapcase())"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/28",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": null,
+      "mutation": null,
+      "solved_round": 0,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": true,
+          "error_type": null,
+          "code": "from typing import List\n\n\ndef concatenate(strings: List[str]) -> str:\n    \"\"\" Concatenate list of strings into a single string\n    >>> concatenate([])\n    ''\n    >>> concatenate(['a', 'b', 'c'])\n    'abc'\n    \"\"\"\n    result = ''\n    for i in strings:\n        result += i\n    return result"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/29",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "from typing import List\n\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that start with a given prefix.\n    >>> filter_by_prefix([], 'a')\n    []\n    >>> filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a')\n    ['abc', 'array']\n    \"\"\"\n    for i in range(len(strings)):\n        if strings[i].startswith(prefix):\n            print(strings[i])"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that start with a given prefix.\n    >>> filter_by_prefix([], 'a')\n    []\n    >>> filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a')\n    ['abc', 'array']\n    \"\"\"\n    for i in range(len(strings)):\n        if strings[i].startswith(prefix):\n            print(strings[i])"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that start with a given prefix.\n    >>> filter_by_prefix([], 'a')\n    []\n    >>> filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a')\n    ['abc', 'array']\n    \"\"\"\n    for i in range(len(strings)):\n        if strings[i].startswith(prefix):\n            print(strings[i])"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that start with a given prefix.\n    >>> filter_by_prefix([], 'a')\n    []\n    >>> filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a')\n    ['abc', 'array']\n    \"\"\"\n    for i in range(len(strings)):\n        if strings[i].startswith(prefix):\n            print(strings[i])"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/30",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "def get_positive(l: list):\n    \"\"\"Return only positive numbers in the list.\n    >>> get_positive([-1, 2, -4, 5, 6])\n    [2, 5, 6]\n    >>> get_positive([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    [5, 3, 2, 3, 9, 123, 1]\n    \"\"\"    \n    for i in range(len(l)):\n        if l[i] > 0:\n            print(l[i])"
+        },
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def get_positive(l: list):\n    \"\"\"Return only positive numbers in the list.\n    >>> get_positive([-1, 2, -4, 5, 6])\n    [2, 5, 6]\n    >>> get_positive([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    [5, 3, 2, 3, 9, 123, 1]\n    \"\"\"    \n    for i in range(len(l)):\n        if l[i] > 0:\n            print(l[i])"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def get_positive(l: list):\n    \"\"\"Return only positive numbers in the list.\n    >>> get_positive([-1, 2, -4, 5, 6])\n    [2, 5, 6]\n    >>> get_positive([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    [5, 3, 2, 3, 9, 123, 1]\n    \"\"\"    \n    for i in range(len(l)):\n        if l[i] > 0:\n            print(l[i])"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def get_positive(l: list):\n    \"\"\"Return only positive numbers in the list.\n    >>> get_positive([-1, 2, -4, 5, 6])\n    [2, 5, 6]\n    >>> get_positive([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    [5, 3, 2, 3, 9, 123, 1]\n    \"\"\"    \n    for i in range(len(l)):\n        if l[i] > 0:\n            print(l[i])"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/31",
+      "bug_type": "generation",
+      "level": 0,
+      "initial_error_type": "AssertionError",
+      "mutation": null,
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 0,
+          "passed": false,
+          "error_type": "AssertionError",
+          "code": "def is_prime(n):\n    \"\"\"Return true if a given number is prime, and false otherwise.\n    >>> is_prime(6)\n    False\n    >>> is_prime(101)\n    True\n    >>> is_prime(11)\n    True\n    >>> is_prime(13441)\n    True\n    >>> is_prime(61)\n    True\n    >>> is_prime(4)\n    False\n    >>> is_prime(1)\n    False\n    \"\"\""
+        },
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def is_prime(n):\n    \"\"\"Return true if a given number is prime, and false otherwise.\n    >>> is_prime(6)\n    False\n    >>> is_prime(101)\n    True\n    >>> is_prime(11)\n    True\n    >>> is_prime(13441)\n    True\n    >>> is_prime(61)\n    True\n    >>> is_prime(4)\n    False\n    >>> is_prime(1)\n    False\n    \"\"\"\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5)+1):\n        if n % i == 0:\n            return False\n    return True"
+        }
+      ]
+    }
+  ]
+}

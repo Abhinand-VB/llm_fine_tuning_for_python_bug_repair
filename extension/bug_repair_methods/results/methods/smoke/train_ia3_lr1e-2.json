@@ -1,0 +1,68 @@
+{
+  "time": "2026-12-03T18:52:40",
+  "host": "g20.hpc.coe",
+  "config": {
+    "name": "ia3_lr1e-2",
+    "method": "ia3",
+    "model_id": "/home/USER/models/Qwen2.5-Coder-0.5B-Instruct",
+    "load_in_4bit": false,
+    "base_precision": "bf16",
+    "target_modules": [
+      "k_proj",
+      "v_proj",
+      "down_proj"
+    ],
+    "feedforward_modules": [
+      "down_proj"
+    ],
+    "learning_rate": 0.01,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.03,
+    "num_train_epochs": 1,
+    "max_seq_length": 1024,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "seed": 42
+  },
+  "max_steps": 20,
+  "method": "ia3",
+  "loftq_error_ratio": null,
+  "compute_dtype": "bf16",
+  "trainable_params": 122880,
+  "total_params": 494155648,
+  "trainable_percent": 0.025,
+  "train_minutes": 0.86,
+  "final_train_loss": 0.0458,
+  "peak_gpu_memory_gb": 1.187,
+  "log_history": [
+    {
+      "loss": 0.058917731046676636,
+      "grad_norm": 0.03964723274111748,
+      "learning_rate": 0.006227427435703996,
+      "entropy": 0.09579200911102817,
+      "mean_token_accuracy": 0.9799160409718752,
+      "num_tokens": 50427.0,
+      "epoch": 0.058372856621670924,
+      "step": 10
+    },
+    {
+      "loss": 0.03259023427963257,
+      "grad_norm": 0.0243450365960598,
+      "learning_rate": 6.81934829863884e-05,
+      "entropy": 0.05106995426176582,
+      "mean_token_accuracy": 0.9897197857499123,
+      "num_tokens": 100017.0,
+      "epoch": 0.11674571324334185,
+      "step": 20
+    },
+    {
+      "train_runtime": 51.4949,
+      "train_samples_per_second": 6.214,
+      "train_steps_per_second": 0.388,
+      "total_flos": 214849113341184.0,
+      "train_loss": 0.0457539826631546,
+      "epoch": 0.11674571324334185,
+      "step": 20
+    }
+  ]
+}

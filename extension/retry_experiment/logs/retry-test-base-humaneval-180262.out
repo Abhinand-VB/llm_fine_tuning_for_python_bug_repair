@@ -1,0 +1,160 @@
+Job 180262 on g32.hpc.coe at Fri Dec  4 01:58:32 PM PST 2026
+Loading python 3.12.12 module ....
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 221/290 [00:00<00:00, 2179.14it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2231.93it/s]
+baseline humaneval 395 NVIDIA H100 NVL
+{"system": "baseline", "set": "humaneval", "arm": "1.05:last:0:1", "seed": 0, "n": 395, "by_round": [0.2481, 0.2658, 0.2658], "sec": 138}
+(0, 1)
+(10, 24)
+[5, 6, 7]
+[7, 8, 9, 10, 11]
+(1, 0)
+(4, 0)
+(8, 0)
+(5, 0)
+(0, 0)
+[]
+[1]
+[1, 5, 7, 11, 13, 17]
+[1, 5, 7, 11, 13, 17]
+[1, 5]
+[1, 5, 11, 13, 17, 19, 29]
+[1, 5, 15, 23, 35, 53]
+[1, 5, 11, 13, 17, 19, 25, 29]
+['a', 'b', 'c', 'd', 'e', 'f', '0']
+['a', 'b', 'c']
+['X', 'Y', 'Z']
+<string>:24: SyntaxWarning: invalid escape sequence '\['
+Yes
+No
+Yes
+[1, -1, 11, -11, -12]
+[]
+
+catt
+cataat
+-5.820766091346741e-11
+0.9999999999417923
+-0.5000000000109139
+0.9999999999308784
+14
+-15
+10
+153
+145
+(1, 0)
+(4, 0)
+(8, 0)
+(2, 0)
+(2, 0)
+(3, 0)
+{'a': 1}
+{'a': 1}
+{'a': 1}
+{'b': 1}
+{}
+<string>:34: SyntaxWarning: invalid escape sequence '\.'
+Yes
+No
+{"system": "baseline", "set": "humaneval", "arm": "1.05:orig:1.0:5", "seed": 0, "n": 395, "by_round": [0.2481, 0.5468, 0.6785], "sec": 209}
+['()', '(())', '(()())']
+['(()())', '((()))', '()', '((())()())']
+1
+2
+4
+6
+2
+[(0, 5), (0, 4), (0, 3), (0, 2), (0, 1), (1, 5), (1, 3), (1, 2), (1, 1), (2, 4), (2, 3), (2, 2), (2, 1)]
+[]
+[(1, 0), (2, 1), (2, 0)]
+tgst
+Thks ks c mgsscgg
+0b11
+-1
+0b1111
+0b11010
+(1, 2)
+(0, 6)
+(0, 13)
+False
+(None, 0)
+(None, None)
+(None, 0)
+(-1, 0)
+ab
+racecar
+
+a
+2
+6
+12
+True
+False
+True
+False
+False
+False
+True
+False
+False
+True
+False
+True
+True
+{"system": "baseline", "set": "humaneval", "arm": "1.05:orig:1.0:5", "seed": 1, "n": 395, "by_round": [0.2481, 0.5873, 0.6911], "sec": 217}
+0
+4
+24
+All tests passed!
+0b100
+-1
+0b10001
+0b11101
+u
+U
+i
+
+(None, [2, 4, 1, 3, 5, 7, 0])
+(None, None)
+(None, [0])
+Yes
+No
+No
+['Mercury', 'Venus']
+['Mercury', 'Venus']
+[]
+['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus']
+['Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn']
+()
+[(1, 2), (1, 2), (1, 1), (1, 1), (1, 0)]
+[]
+[(3, 2)]
+14
+14
+5
+3
+1
+1
+15.0
+-1
+-1
+
+
+
+
+['abcdef']
+['hello', 'world!']
+True
+True
+True
+True
+True
+True
+True
+True
+<string>:19: SyntaxWarning: invalid escape sequence '\.'
+(0, 1)
+(1, 61)
+(0, 4938)
+(0, 0)
+{"system": "baseline", "set": "humaneval", "arm": "1.05:orig:1.0:5", "seed": 2, "n": 395, "by_round": [0.2481, 0.5823, 0.6734], "sec": 207}
+Finished at Fri Dec  4 02:12:58 PM PST 2026

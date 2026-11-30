@@ -1,0 +1,38 @@
+Job 180602 on g32.hpc.coe at Sat Dec  5 02:13:08 AM PST 2026
+Loading python 3.12.12 module ....
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 221/290 [00:00<00:00, 2179.46it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2242.83it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+lora mbpp 1483 NVIDIA H100 NVL
+<string>:6: SyntaxWarning: invalid escape sequence '\d'
+<string>:10: SyntaxWarning: 'bool' object is not callable; perhaps you missed a comma?
+<string>:4: SyntaxWarning: invalid escape sequence '\('
+<string>:4: SyntaxWarning: invalid decimal literal
+<string>:7: SyntaxWarning: invalid escape sequence '\s'
+<string>:4: SyntaxWarning: invalid escape sequence '\,'
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+{"system": "lora", "set": "mbpp", "arm": "1.0:orig:1.6:10", "seed": 0, "n": 1483, "by_round": [0.6743, 0.8496, 0.88], "strict_fail_round1": [7, 982], "strict_fail_retry": [25, 299], "sec": 509}
+<string>:2: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+True
+True
+True
+True
+True
+<string>:4: SyntaxWarning: invalid escape sequence '\ '
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+{"system": "lora", "set": "mbpp", "arm": "1.0:orig:1.6:10", "seed": 1, "n": 1483, "by_round": [0.6743, 0.8395, 0.8753], "strict_fail_round1": [7, 982], "strict_fail_retry": [28, 294], "sec": 540}
+<string>:4: SyntaxWarning: invalid decimal literal
+<string>:8: SyntaxWarning: invalid escape sequence '\A'
+Mers<string>:4: SyntaxWarning: invalid escape sequence '\.'
+<string>:6: SyntaxWarning: invalid escape sequence '\d'
+<string>:7: SyntaxWarning: invalid escape sequence '\.'
+<string>:7: SyntaxWarning: 'generator' object is not subscriptable; perhaps you missed a comma?
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+{"system": "lora", "set": "mbpp", "arm": "1.0:orig:1.6:10", "seed": 2, "n": 1483, "by_round": [0.6743, 0.8429, 0.8833], "strict_fail_round1": [7, 982], "strict_fail_retry": [39, 308], "sec": 529}
+Finished at Sat Dec  5 02:42:19 AM PST 2026

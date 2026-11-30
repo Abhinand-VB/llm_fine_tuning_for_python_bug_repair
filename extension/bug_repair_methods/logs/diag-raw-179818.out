@@ -1,0 +1,57 @@
+Loading python 3.12.12 module ....
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:08,  4.21it/s]Loading weights:  13%|█▎        | 39/290 [00:00<00:01, 142.74it/s]Loading weights:  29%|██▊       | 83/290 [00:00<00:00, 243.34it/s]Loading weights:  43%|████▎     | 124/290 [00:00<00:00, 295.18it/s]Loading weights:  60%|█████▉    | 173/290 [00:00<00:00, 346.74it/s]Loading weights:  76%|███████▌  | 219/290 [00:00<00:00, 375.73it/s]Loading weights:  90%|████████▉ | 260/290 [00:00<00:00, 380.21it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 312.40it/s]
+=== full_1e-5 #0 HumanEval/0 tokens=122 fences=1 body_in_extract=False
+'ef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    """ Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    """<|im_end|>'
+=== full_1e-5 #1 HumanEval/2 tokens=83 fences=1 body_in_extract=False
+'cate_number(number: float) -> float:\n    """ Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    """<|im_end|>'
+=== full_1e-5 #2 HumanEval/4 tokens=115 fences=1 body_in_extract=False
+'t of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    """<|im_end|>'
+=== full_1e-5 #3 HumanEval/7 tokens=91 fences=1 body_in_extract=False
+'ng import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    """ Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], \'a\')\n    []\n    >>> filter_by_substring([\'abc\', \'bacd\', \'cde\', \'array\'], \'a\')\n    [\'abc\', \'bacd\', \'array\']\n    """<|im_end|>'
+=== full_1e-5 #4 HumanEval/9 tokens=98 fences=1 body_in_extract=False
+'```python\nfrom typing import List, Tuple\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    """ From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    """<|im_end|>'
+=== full_1e-5 #5 HumanEval/11 tokens=80 fences=1 body_in_extract=False
+'```python\nfrom typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    """ Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor(\'010\', \'110\')\n    \'100\'\n    """<|im_end|>'
+=== full_1e-5 #6 HumanEval/13 tokens=70 fences=1 body_in_extract=False
+'```python\ndef greatest_common_divisor(a: int, b: int) -> int:\n    """ Return a greatest common divisor of two integers a and b\n    >>> greatest_common_divisor(3, 5)\n    1\n    >>> greatest_common_divisor(25, 15)\n    5\n    """<|im_end|>'
+=== full_1e-5 #7 HumanEval/17 tokens=170 fences=1 body_in_extract=False
+'d return list of integers corresponding to how many beats does each\n    not last.\n\n    Here is a legend:\n    \'o\' - whole note, lasts four beats\n    \'o|\' - half note, lasts two beats\n    \'.|\' - quater note, lasts one beat\n\n    >>> parse_music(\'o o| .| o| o| .| .| .| .| o o\')\n    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\n    """<|im_end|>'
+=== full_1e-5 #8 HumanEval/19 tokens=103 fences=1 body_in_extract=False
+'r:\n    """ Input is a space-delimited string of numberals from \'zero\' to \'nine\'.\n    Valid choices are \'zero\', \'one\', \'two\', \'three\', \'four\', \'five\', \'six\', \'seven\', \'eight\' and \'nine\'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers(\'three one five\')\n    \'one three five\'\n    """<|im_end|>'
+=== full_1e-5 #9 HumanEval/21 tokens=123 fences=1 body_in_extract=False
+' rescale_to_unit(numbers: List[float]) -> List[float]:\n    """ Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    """<|im_end|>'
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 75/290 [00:00<00:00, 737.25it/s]Loading weights:  72%|███████▏  | 208/290 [00:00<00:00, 1074.01it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1104.71it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+=== qlora_s42 #0 HumanEval/0 tokens=122 fences=1 body_in_extract=False
+'ef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    """ Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    """<|im_end|>'
+=== qlora_s42 #1 HumanEval/2 tokens=83 fences=1 body_in_extract=False
+'cate_number(number: float) -> float:\n    """ Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    """<|im_end|>'
+=== qlora_s42 #2 HumanEval/4 tokens=115 fences=1 body_in_extract=False
+'t of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    """<|im_end|>'
+=== qlora_s42 #3 HumanEval/7 tokens=94 fences=2 body_in_extract=True
+'ist\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    """ Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([\'abc\', \'bacd\', \'cde\', \'array\'], \'a\')\n    [\'abc\', \'bacd\', \'array\']\n    """ \n    return [x for x in strings if substring in x]\n```<|im_end|>'
+=== qlora_s42 #4 HumanEval/9 tokens=253 fences=3 body_in_extract=False
+'ence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    """\n    running_max = None\n    result = []\n    for n in numbers:\n        if running_max is None:\n            running_max = n\n        else:\n            running_max = max(running_max, n)\n        result.append(running_max)\n    return result\n```<|im_end|>'
+=== qlora_s42 #5 HumanEval/11 tokens=128 fences=2 body_in_extract=True
+=== qlora_s42 #6 HumanEval/13 tokens=91 fences=2 body_in_extract=True
+=== qlora_s42 #7 HumanEval/17 tokens=169 fences=1 body_in_extract=False
+'ng and return list of integers corresponding to how many beats each\n    not last.\n\n    Here is a legend:\n    \'o\' - whole note, lasts four beats\n    \'o|\' - half note, lasts two beats\n    \'.|\' - quater note, lasts one beat\n\n    >>> parse_music(\'o o| .| o| o| .| .| .| .| o o\')\n    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\n    """<|im_end|>'
+=== qlora_s42 #8 HumanEval/19 tokens=198 fences=2 body_in_extract=True
+=== qlora_s42 #9 HumanEval/21 tokens=123 fences=1 body_in_extract=False
+' rescale_to_unit(numbers: List[float]) -> List[float]:\n    """ Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    """<|im_end|>'
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  59%|█████▊    | 170/290 [00:00<00:00, 1691.63it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1868.36it/s]
+=== lora_s43 #0 HumanEval/0 tokens=173 fences=2 body_in_extract=True
+'se_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    """\n    for idx, elem in enumerate(numbers):\n        for idx2, elem2 in enumerate(numbers):\n            if idx != idx2:\n                distance = abs(elem - elem2)\n                if distance < threshold:\n                    return True\n    return False\n```<|im_end|>'
+=== lora_s43 #1 HumanEval/2 tokens=94 fences=2 body_in_extract=True
+=== lora_s43 #2 HumanEval/4 tokens=143 fences=2 body_in_extract=True
+=== lora_s43 #3 HumanEval/7 tokens=105 fences=2 body_in_extract=True
+'[str], substring: str) -> List[str]:\n    """ Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], \'a\')\n    []\n    >>> filter_by_substring([\'abc\', \'bacd\', \'cde\', \'array\'], \'a\')\n    [\'abc\', \'bacd\', \'array\']\n    """\n    return [x for x in strings if substring in x]\n```<|im_end|>'
+=== lora_s43 #4 HumanEval/9 tokens=153 fences=2 body_in_extract=True
+=== lora_s43 #5 HumanEval/11 tokens=128 fences=2 body_in_extract=True
+=== lora_s43 #6 HumanEval/13 tokens=91 fences=2 body_in_extract=True
+=== lora_s43 #7 HumanEval/17 tokens=216 fences=2 body_in_extract=True
+=== lora_s43 #8 HumanEval/19 tokens=197 fences=2 body_in_extract=True
+=== lora_s43 #9 HumanEval/21 tokens=123 fences=1 body_in_extract=False
+' rescale_to_unit(numbers: List[float]) -> List[float]:\n    """ Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    """<|im_end|>'
+DIAG_DONE

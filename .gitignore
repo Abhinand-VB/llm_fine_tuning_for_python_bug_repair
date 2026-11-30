@@ -1,5 +1,4 @@
 data/raw/
-data/processed/
 __pycache__/
 *.pyc
 .venv/
@@ -17,3 +16,12 @@ PROJECT_PLAN.md
 explore_mbpp.py
 
 EOF
+.DS_Store
+# the datasets are kept once, in data/processed at the root
+extension/*/data/
+# LaTeX build files
+final_report/*.aux
+final_report/*.log
+final_report/*.out
+final_report/*.fls
+final_report/*.fdb_latexmk

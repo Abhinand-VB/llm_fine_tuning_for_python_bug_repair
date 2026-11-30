@@ -1,0 +1,74 @@
+{
+  "time": "2026-12-04T01:54:50",
+  "host": "cs003.hpc.coe",
+  "config": {
+    "name": "full_s42",
+    "method": "full",
+    "model_id": "/home/USER/models/Qwen2.5-Coder-0.5B-Instruct",
+    "load_in_4bit": false,
+    "base_precision": "bf16",
+    "learning_rate": 1e-05,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.03,
+    "num_train_epochs": 3,
+    "max_seq_length": 1024,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "seed": 42,
+    "save_each_epoch": true
+  },
+  "max_steps": -1,
+  "method": "full",
+  "loftq_error_ratio": null,
+  "compute_dtype": "bf16",
+  "trainable_params": 494032768,
+  "total_params": 494032768,
+  "trainable_percent": 100.0,
+  "train_minutes": 0.47,
+  "final_train_loss": 0.0312,
+  "peak_gpu_memory_gb": 9.24,
+  "log_history": [
+    {
+      "eval_loss": 0.04604253172874451,
+      "eval_runtime": 0.2939,
+      "eval_samples_per_second": 163.34,
+      "eval_steps_per_second": 20.417,
+      "eval_entropy": 0.05482605223854383,
+      "eval_mean_token_accuracy": 0.9867085715134939,
+      "eval_num_tokens": 16707.0,
+      "epoch": 1.0,
+      "step": 3
+    },
+    {
+      "eval_loss": 0.03887554630637169,
+      "eval_runtime": 0.3056,
+      "eval_samples_per_second": 157.081,
+      "eval_steps_per_second": 19.635,
+      "eval_entropy": 0.04528879560530186,
+      "eval_mean_token_accuracy": 0.9888671139876047,
+      "eval_num_tokens": 33414.0,
+      "epoch": 2.0,
+      "step": 6
+    },
+    {
+      "eval_loss": 0.03714136406779289,
+      "eval_runtime": 0.3118,
+      "eval_samples_per_second": 153.957,
+      "eval_steps_per_second": 19.245,
+      "eval_entropy": 0.03355274007966121,
+      "eval_mean_token_accuracy": 0.9895252088705698,
+      "eval_num_tokens": 50121.0,
+      "epoch": 3.0,
+      "step": 9
+    },
+    {
+      "train_runtime": 27.8812,
+      "train_samples_per_second": 5.165,
+      "train_steps_per_second": 0.323,
+      "total_flos": 107629267629312.0,
+      "train_loss": 0.031199670500225492,
+      "epoch": 3.0,
+      "step": 9
+    }
+  ]
+}

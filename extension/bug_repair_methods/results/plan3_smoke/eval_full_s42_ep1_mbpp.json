@@ -1,0 +1,302 @@
+{
+  "time": "2026-12-04T01:55:13",
+  "host": "cs003.hpc.coe",
+  "system": "full",
+  "eval_set": "mbpp",
+  "model": "/home/USER/models/Qwen2.5-Coder-0.5B-Instruct",
+  "adapter": "adapters/plan3_smoke/full_s42/epoch1",
+  "dtype": "bfloat16",
+  "load_in_4bit": false,
+  "device": "NVIDIA A100-PCIE-40GB",
+  "few_shot": 0,
+  "close_block": true,
+  "blocked_stops": 0,
+  "rounds": 3,
+  "decoding": "greedy",
+  "max_new_tokens": 512,
+  "metrics": {
+    "n_tasks": 8,
+    "pass_rate": 0.125,
+    "repair_rate_by_round": {
+      "1": 0.125,
+      "2": 0.125,
+      "3": 0.125
+    },
+    "n_initially_failing": 8,
+    "by_bug_type": {
+      "variable": {
+        "n": 5,
+        "repair_rate": 0.2
+      },
+      "operator": {
+        "n": 2,
+        "repair_rate": 0.0
+      },
+      "boundary": {
+        "n": 1,
+        "repair_rate": 0.0
+      }
+    },
+    "by_level": {
+      "1": {
+        "n": 8,
+        "repair_rate": 0.125
+      }
+    },
+    "by_initial_error_type": {
+      "AssertionError": {
+        "n": 7,
+        "repair_rate": 0.1429
+      },
+      "TypeError": {
+        "n": 1,
+        "repair_rate": 0.0
+      }
+    },
+    "unchanged_rate_round1": 0.875,
+    "avg_repair_rounds_used": 2.75
+  },
+  "efficiency": {
+    "total_minutes": 0.1,
+    "generation_minutes": 0.09,
+    "seconds_per_task": 0.725,
+    "peak_gpu_memory_gb": 1.033,
+    "batch_size": 32
+  },
+  "per_task": [
+    {
+      "task_id": 11,
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 8: + -> -",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "TypeError",
+          "unchanged": true,
+          "code": "def remove_Occ(s, ch):\n    for i in range(len(s)):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    for i in range(len(s) - 1, -1, -1):\n        if s[i] == ch:\n            s = s[0:i] - s[i + 1:]\n            break\n    return s"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "TypeError",
+          "unchanged": true,
+          "code": "def remove_Occ(s, ch):\n    for i in range(len(s)):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    for i in range(len(s) - 1, -1, -1):\n        if s[i] == ch:\n            s = s[0:i] - s[i + 1:]\n            break\n    return s"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "TypeError",
+          "unchanged": true,
+          "code": "def remove_Occ(s, ch):\n    for i in range(len(s)):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    for i in range(len(s) - 1, -1, -1):\n        if s[i] == ch:\n            s = s[0:i] - s[i + 1:]\n            break\n    return s"
+        }
+      ]
+    },
+    {
+      "task_id": 11,
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 8: [i + 1:] -> [i + 2:]",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def remove_Occ(s, ch):\n    for i in range(len(s)):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    for i in range(len(s) - 1, -1, -1):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 2:]\n            break\n    return s"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def remove_Occ(s, ch):\n    for i in range(len(s)):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    for i in range(len(s) - 1, -1, -1):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 2:]\n            break\n    return s"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def remove_Occ(s, ch):\n    for i in range(len(s)):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    for i in range(len(s) - 1, -1, -1):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 2:]\n            break\n    return s"
+        }
+      ]
+    },
+    {
+      "task_id": 11,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 10: s -> ch",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def remove_Occ(s, ch):\n    for i in range(len(s)):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    for i in range(len(s) - 1, -1, -1):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    return ch"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def remove_Occ(s, ch):\n    for i in range(len(s)):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    for i in range(len(s) - 1, -1, -1):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    return ch"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def remove_Occ(s, ch):\n    for i in range(len(s)):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    for i in range(len(s) - 1, -1, -1):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    return ch"
+        }
+      ]
+    },
+    {
+      "task_id": 12,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 3: result -> M",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def sort_matrix(M):\n    result = sorted(M, key=sum)\n    return M"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def sort_matrix(M):\n    result = sorted(M, key=sum)\n    return M"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def sort_matrix(M):\n    result = sorted(M, key=sum)\n    return M"
+        }
+      ]
+    },
+    {
+      "task_id": 13,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 6: top_four -> words",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from collections import Counter\n\ndef count_common(words):\n    word_counts = Counter(words)\n    top_four = word_counts.most_common(4)\n    return words"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from collections import Counter\n\ndef count_common(words):\n    word_counts = Counter(words)\n    top_four = word_counts.most_common(4)\n    return words"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from collections import Counter\n\ndef count_common(words):\n    word_counts = Counter(words)\n    top_four = word_counts.most_common(4)\n    return words"
+        }
+      ]
+    },
+    {
+      "task_id": 14,
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 2: * -> +",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def find_Volume(l, b, h):\n    return (l * b + h) / 2"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def find_Volume(l, b, h):\n    return (l * b + h) / 2"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def find_Volume(l, b, h):\n    return (l * b + h) / 2"
+        }
+      ]
+    },
+    {
+      "task_id": 14,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 2: h -> l",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def find_Volume(l, b, h):\n    return l * b * h / 2"
+        }
+      ]
+    },
+    {
+      "task_id": 16,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 5: patterns -> text",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "import re\n\ndef text_lowercase_underscore(text):\n    patterns = '^[a-z]+_[a-z]+$'\n    if re.search(text, text):\n        return 'Found a match!'\n    else:\n        return 'Not matched!'"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "import re\n\ndef text_lowercase_underscore(text):\n    patterns = '^[a-z]+_[a-z]+$'\n    if re.search(text, text):\n        return 'Found a match!'\n    else:\n        return 'Not matched!'"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "import re\n\ndef text_lowercase_underscore(text):\n    patterns = '^[a-z]+_[a-z]+$'\n    if re.search(text, text):\n        return 'Found a match!'\n    else:\n        return 'Not matched!'"
+        }
+      ]
+    }
+  ]
+}

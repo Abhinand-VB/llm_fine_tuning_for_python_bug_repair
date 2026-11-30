@@ -1,0 +1,800 @@
+{
+  "time": "2026-12-03T18:53:06",
+  "host": "g26.hpc.coe",
+  "system": "full",
+  "eval_set": "mbpp",
+  "model": "/home/USER/models/Qwen2.5-Coder-0.5B-Instruct",
+  "adapter": "adapters/smoke_full_lr2e-5",
+  "dtype": "bfloat16",
+  "load_in_4bit": false,
+  "device": "NVIDIA H100 NVL",
+  "few_shot": 0,
+  "rounds": 3,
+  "decoding": "greedy",
+  "max_new_tokens": 512,
+  "metrics": {
+    "n_tasks": 32,
+    "pass_rate": 0.5938,
+    "repair_rate_by_round": {
+      "1": 0.5938,
+      "2": 0.5938,
+      "3": 0.5938
+    },
+    "n_initially_failing": 32,
+    "by_bug_type": {
+      "variable": {
+        "n": 14,
+        "repair_rate": 0.6429
+      },
+      "operator": {
+        "n": 11,
+        "repair_rate": 0.6364
+      },
+      "boundary": {
+        "n": 7,
+        "repair_rate": 0.4286
+      }
+    },
+    "by_level": {
+      "1": {
+        "n": 32,
+        "repair_rate": 0.5938
+      }
+    },
+    "by_initial_error_type": {
+      "AssertionError": {
+        "n": 25,
+        "repair_rate": 0.56
+      },
+      "TypeError": {
+        "n": 5,
+        "repair_rate": 0.8
+      },
+      "TimeoutError": {
+        "n": 1,
+        "repair_rate": 1.0
+      },
+      "IndexError": {
+        "n": 1,
+        "repair_rate": 0.0
+      }
+    },
+    "unchanged_rate_round1": 0.0938,
+    "avg_repair_rounds_used": 1.812
+  },
+  "efficiency": {
+    "total_minutes": 0.24,
+    "generation_minutes": 0.23,
+    "seconds_per_task": 0.454,
+    "peak_gpu_memory_gb": 1.545,
+    "batch_size": 32
+  },
+  "per_task": [
+    {
+      "task_id": 11,
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 8: + -> -",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def remove_Occ(s, ch):\n    for i in range(len(s)):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    for i in range(len(s) - 1, -1, -1):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    return s"
+        }
+      ]
+    },
+    {
+      "task_id": 11,
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 8: [i + 1:] -> [i + 2:]",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def remove_Occ(s, ch):\n    for i in range(len(s)):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    for i in range(len(s) - 1, -1, -1):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    return s"
+        }
+      ]
+    },
+    {
+      "task_id": 11,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 10: s -> ch",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def remove_Occ(s, ch):\n    for i in range(len(s)):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    for i in range(len(s) - 1, -1, -1):\n        if s[i] == ch:\n            s = s[0:i] + s[i + 1:]\n            break\n    return s"
+        }
+      ]
+    },
+    {
+      "task_id": 12,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 3: result -> M",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def sort_matrix(M):\n    result = sorted(M, key=sum)\n    return result"
+        }
+      ]
+    },
+    {
+      "task_id": 13,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 6: top_four -> words",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from collections import Counter\n\ndef count_common(words):\n    word_counts = Counter(words)\n    top_four = word_counts.most_common(4)\n    return top_four"
+        }
+      ]
+    },
+    {
+      "task_id": 14,
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 2: * -> +",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def find_Volume(l, b, h):\n    return (l * b * h) / 2"
+        }
+      ]
+    },
+    {
+      "task_id": 14,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 2: h -> l",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def find_Volume(l, b, h):\n    return l * b * h / 2"
+        }
+      ]
+    },
+    {
+      "task_id": 16,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 5: patterns -> text",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "import re\n\ndef text_lowercase_underscore(text):\n    patterns = '^[a-z]+_[a-z]+$'\n    if re.search(patterns, text):\n        return 'Found a match!'\n    else:\n        return 'Not matched!'"
+        }
+      ]
+    },
+    {
+      "task_id": 17,
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 2: * -> +",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def square_perimeter(a):\n    perimeter = 4 * a\n    return perimeter"
+        }
+      ]
+    },
+    {
+      "task_id": 17,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 3: perimeter -> a",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def square_perimeter(a):\n    perimeter = 4 * a\n    return perimeter"
+        }
+      ]
+    },
+    {
+      "task_id": 18,
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 13: * -> +",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "NO_OF_CHARS = 256\n\ndef str_to_list(string):\n    temp = []\n    for x in string:\n        temp.append(x)\n    return temp\n\ndef lst_to_string(List):\n    return ''.join(List)\n\ndef get_char_count_array(string):\n    count = [0] * NO_OF_CHARS\n    for i in string:\n        count[ord(i)] += 1\n    return count\n\ndef remove_dirty_chars(string, second_string):\n    count = get_char_count_array(second_string)\n    ip_ind = 0\n    res_ind = 0\n    temp = ''\n    str_list = str_to_list(string)\n    while ip_ind != len(str_list):\n        temp = str_list[ip_ind]\n        if count[ord(temp)] == 0:\n            str_list[res_ind] = temp\n            res_ind += 1\n        ip_ind += 1\n    return lst_to_string(str_list[0:res_ind])"
+        }
+      ]
+    },
+    {
+      "task_id": 18,
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 26: count[ord(temp)] == 0 -> count[ord(temp)] == 1",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "NO_OF_CHARS = 256\n\ndef str_to_list(string):\n    temp = []\n    for x in string:\n        temp.append(x)\n    return temp\n\ndef lst_to_string(List):\n    return ''.join(List)\n\ndef get_char_count_array(string):\n    count = [0] * NO_OF_CHARS\n    for i in string:\n        count[ord(i)] += 1\n    return count\n\ndef remove_dirty_chars(string, second_string):\n    count = get_char_count_array(second_string)\n    ip_ind = 0\n    res_ind = 0\n    temp = ''\n    str_list = str_to_list(string)\n    while ip_ind != len(str_list):\n        temp = str_list[ip_ind]\n        if count[ord(temp)] == 1:\n            str_list[res_ind] = temp\n            res_ind += 1\n        ip_ind += 1\n    return lst_to_string(str_list[0:res_ind])"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "NO_OF_CHARS = 256\n\ndef str_to_list(string):\n    temp = []\n    for x in string:\n        temp.append(x)\n    return temp\n\ndef lst_to_string(List):\n    return ''.join(List)\n\ndef get_char_count_array(string):\n    count = [0] * NO_OF_CHARS\n    for i in string:\n        count[ord(i)] += 1\n    return count\n\ndef remove_dirty_chars(string, second_string):\n    count = get_char_count_array(second_string)\n    ip_ind = 0\n    res_ind = 0\n    temp = ''\n    str_list = str_to_list(string)\n    while ip_ind != len(str_list):\n        temp = str_list[ip_ind]\n        if count[ord(temp)] == 1:\n            str_list[res_ind] = temp\n            res_ind += 1\n        ip_ind += 1\n    return lst_to_string(str_list[0:res_ind])"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "NO_OF_CHARS = 256\n\ndef str_to_list(string):\n    temp = []\n    for x in string:\n        temp.append(x)\n    return temp\n\ndef lst_to_string(List):\n    return ''.join(List)\n\ndef get_char_count_array(string):\n    count = [0] * NO_OF_CHARS\n    for i in string:\n        count[ord(i)] += 1\n    return count\n\ndef remove_dirty_chars(string, second_string):\n    count = get_char_count_array(second_string)\n    ip_ind = 0\n    res_ind = 0\n    temp = ''\n    str_list = str_to_list(string)\n    while ip_ind != len(str_list):\n        temp = str_list[ip_ind]\n        if count[ord(temp)] == 1:\n            str_list[res_ind] = temp\n            res_ind += 1\n        ip_ind += 1\n    return lst_to_string(str_list[0:res_ind])"
+        }
+      ]
+    },
+    {
+      "task_id": 18,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 26: count -> res_ind",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "NO_OF_CHARS = 256\n\ndef str_to_list(string):\n    temp = []\n    for x in string:\n        temp.append(x)\n    return temp\n\ndef lst_to_string(List):\n    return ''.join(List)\n\ndef get_char_count_array(string):\n    count = [0] * NO_OF_CHARS\n    for i in string:\n        count[ord(i)] += 1\n    return count\n\ndef remove_dirty_chars(string, second_string):\n    count = get_char_count_array(second_string)\n    ip_ind = 0\n    res_ind = 0\n    temp = ''\n    str_list = str_to_list(string)\n    while ip_ind != len(str_list):\n        temp = str_list[ip_ind]\n        if count[ord(temp)] == 0:\n            str_list[res_ind] = temp\n            res_ind += 1\n        ip_ind += 1\n    return lst_to_string(str_list[0:res_ind])"
+        }
+      ]
+    },
+    {
+      "task_id": 19,
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 3: != -> ==",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "def test_duplicate(arraynums):\n    nums_set = set(arraynums)\n    return len(nums_set) == len(arraynums)"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def test_duplicate(arraynums):\n    nums_set = set(arraynums)\n    return len(nums_set) == len(arraynums)"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def test_duplicate(arraynums):\n    nums_set = set(arraynums)\n    return len(nums_set) == len(arraynums)"
+        }
+      ]
+    },
+    {
+      "task_id": 19,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 3: arraynums -> nums_set",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def test_duplicate(arraynums):\n    nums_set = set(arraynums)\n    return len(nums_set) != len(nums_set)"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def test_duplicate(arraynums):\n    nums_set = set(arraynums)\n    return len(nums_set) != len(nums_set)"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def test_duplicate(arraynums):\n    nums_set = set(arraynums)\n    return len(nums_set) != len(nums_set)"
+        }
+      ]
+    },
+    {
+      "task_id": 20,
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 8: % -> //",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def is_woodall(x):\n    if x % 2 == 0:\n        return False\n    if x == 1:\n        return True\n    x = x + 1\n    p = 0\n    while x % 2 == 0:\n        x = x // 2\n        p = p + 1\n        if p == x:\n            return True\n    return False"
+        }
+      ]
+    },
+    {
+      "task_id": 20,
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 8: x % 2 == 0 -> x % 2 == -1",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def is_woodall(x):\n    if x % 2 == 0:\n        return False\n    if x == 1:\n        return True\n    x = x + 1\n    p = 0\n    while x % 2 == 0:\n        x = x / 2\n        p = p + 1\n        if p == x:\n            return True\n    return False"
+        }
+      ]
+    },
+    {
+      "task_id": 20,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 8: x -> p",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def is_woodall(x):\n    if x % 2 == 0:\n        return False\n    if x == 1:\n        return True\n    x = x + 1\n    p = 0\n    while p % 2 == 0:\n        x = x / 2\n        p = p + 1\n        if p == x:\n            return True\n    return False"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def is_woodall(x):\n    if x % 2 == 0:\n        return False\n    if x == 1:\n        return True\n    x = x + 1\n    p = 0\n    while p % 2 == 0:\n        x = x / 2\n        p = p + 1\n        if p == x:\n            return True\n    return False"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def is_woodall(x):\n    if x % 2 == 0:\n        return False\n    if x == 1:\n        return True\n    x = x + 1\n    p = 0\n    while p % 2 == 0:\n        x = x / 2\n        p = p + 1\n        if p == x:\n            return True\n    return False"
+        }
+      ]
+    },
+    {
+      "task_id": 21,
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 2: * -> +",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "def multiples_of_num(m, n):\n    multiples_of_num = list(range(m, m * n + 1, m))\n    return list(multiples_of_num)"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def multiples_of_num(m, n):\n    multiples_of_num = list(range(m, m * n + 1, m))\n    return list(multiples_of_num)"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def multiples_of_num(m, n):\n    multiples_of_num = list(range(m, m * n + 1, m))\n    return list(multiples_of_num)"
+        }
+      ]
+    },
+    {
+      "task_id": 21,
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 2: range(n, (m + 1) * n, n) -> range(n, (m + 1) * n + 1, n)",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "def multiples_of_num(m, n):\n    multiples_of_num = list(range(m, (n + 1) * m + 1, n + 1))\n    return list(multiples_of_num)"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def multiples_of_num(m, n):\n    multiples_of_num = list(range(m, (n + 1) * m + 1, n + 1))\n    return list(multiples_of_num)"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def multiples_of_num(m, n):\n    multiples_of_num = list(range(m, (n + 1) * m + 1, n + 1))\n    return list(multiples_of_num)"
+        }
+      ]
+    },
+    {
+      "task_id": 21,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 2: n -> m",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "def multiples_of_num(m, n):\n    multiples_of_num = list(range(m, (n + 1) * m, m))\n    return multiples_of_num"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def multiples_of_num(m, n):\n    multiples_of_num = list(range(m, (n + 1) * m, m))\n    return multiples_of_num"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def multiples_of_num(m, n):\n    multiples_of_num = list(range(m, (n + 1) * m, m))\n    return multiples_of_num"
+        }
+      ]
+    },
+    {
+      "task_id": 22,
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 5: in -> not in",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "def find_first_duplicate(nums):\n    num_set = set()\n    no_duplicate = -1\n    for i in range(len(nums)):\n        if nums[i] not in num_set:\n            num_set.add(nums[i])\n        else:\n            no_duplicate = i\n    return no_duplicate"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def find_first_duplicate(nums):\n    num_set = set()\n    no_duplicate = -1\n    for i in range(len(nums)):\n        if nums[i] not in num_set:\n            num_set.add(nums[i])\n        else:\n            no_duplicate = i\n    return no_duplicate"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def find_first_duplicate(nums):\n    num_set = set()\n    no_duplicate = -1\n    for i in range(len(nums)):\n        if nums[i] not in num_set:\n            num_set.add(nums[i])\n        else:\n            no_duplicate = i\n    return no_duplicate"
+        }
+      ]
+    },
+    {
+      "task_id": 22,
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 8: nums[i] -> nums[i + 1]",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "def find_first_duplicate(nums):\n    num_set = set()\n    no_duplicate = -1\n    for i in range(len(nums)):\n        if nums[i] not in num_set:\n            num_set.add(nums[i])\n        else:\n            no_duplicate = nums[i]\n    return no_duplicate"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def find_first_duplicate(nums):\n    num_set = set()\n    no_duplicate = -1\n    for i in range(len(nums)):\n        if nums[i] not in num_set:\n            num_set.add(nums[i])\n        else:\n            no_duplicate = nums[i]\n    return no_duplicate"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def find_first_duplicate(nums):\n    num_set = set()\n    no_duplicate = -1\n    for i in range(len(nums)):\n        if nums[i] not in num_set:\n            num_set.add(nums[i])\n        else:\n            no_duplicate = nums[i]\n    return no_duplicate"
+        }
+      ]
+    },
+    {
+      "task_id": 22,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 5: num_set -> i",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def find_first_duplicate(nums):\n    num_set = set()\n    no_duplicate = -1\n    for i in range(len(nums)):\n        if nums[i] in num_set:\n            return nums[i]\n        else:\n            num_set.add(nums[i])\n    return no_duplicate"
+        }
+      ]
+    },
+    {
+      "task_id": 23,
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 6: + -> -",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def maximum_Sum(list1):\n    maxi = -100000\n    for x in list1:\n        sum = 0\n        for y in x:\n            sum += y\n        maxi = max(sum, maxi)\n    return maxi"
+        }
+      ]
+    },
+    {
+      "task_id": 23,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 8: maxi -> x",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def maximum_Sum(list1):\n    maxi = -100000\n    for x in list1:\n        sum = 0\n        for y in x:\n            sum += y\n        maxi = max(sum, maxi)\n    return maxi"
+        }
+      ]
+    },
+    {
+      "task_id": 24,
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 6: * -> +",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def binary_to_decimal(binary):\n    binary1 = binary\n    decimal, i, n = (0, 0, 0)\n    while binary != 0:\n        dec = binary % 10\n        decimal = decimal + (dec * pow(2, i))\n        binary = binary // 10\n        i += 1\n    return decimal"
+        }
+      ]
+    },
+    {
+      "task_id": 24,
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "TimeoutError",
+      "mutation": "line 4: binary != 0 -> binary != -1",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def binary_to_decimal(binary):\n    binary1 = binary\n    decimal, i, n = (0, 0, 0)\n    while binary != 0:\n        dec = binary % 10\n        decimal = decimal + dec * pow(2, i)\n        binary = binary // 10\n        i += 1\n    return decimal"
+        }
+      ]
+    },
+    {
+      "task_id": 24,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 6: dec -> n",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def binary_to_decimal(binary):\n    binary1 = binary\n    decimal, i, n = (0, 0, 0)\n    while binary != 0:\n        dec = binary % 10\n        decimal = decimal + n * pow(2, i)\n        binary = binary // 10\n        i += 1\n    return decimal"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def binary_to_decimal(binary):\n    binary1 = binary\n    decimal, i, n = (0, 0, 0)\n    while binary != 0:\n        dec = binary % 10\n        decimal = decimal + n * pow(2, i)\n        binary = binary // 10\n        i += 1\n    return decimal"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def binary_to_decimal(binary):\n    binary1 = binary\n    decimal, i, n = (0, 0, 0)\n    while binary != 0:\n        dec = binary % 10\n        decimal = decimal + n * pow(2, i)\n        binary = binary // 10\n        i += 1\n    return decimal"
+        }
+      ]
+    },
+    {
+      "task_id": 25,
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 5: != -> ==",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "IndexError",
+          "unchanged": false,
+          "code": "def find_Product(arr, n):\n    arr.sort()\n    prod = 1\n    for i in range(0, n, 1):\n        if arr[i] != arr[i + 1]:\n            prod = prod * arr[i]\n    return prod"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "def find_Product(arr, n):\n    arr.sort()\n    prod = 1\n    for i in range(0, n - 1, 1):\n        if arr[i] != arr[i + 1]:\n            prod = prod * arr[i]\n    return prod"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def find_Product(arr, n):\n    arr.sort()\n    prod = 1\n    for i in range(0, n - 1, 1):\n        if arr[i] != arr[i + 1]:\n            prod = prod * arr[i]\n    return prod"
+        }
+      ]
+    },
+    {
+      "task_id": 25,
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "IndexError",
+      "mutation": "line 6: arr[i] -> arr[i + 1]",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "IndexError",
+          "unchanged": false,
+          "code": "def find_Product(arr, n):\n    arr.sort()\n    prod = 1\n    for i in range(0, n, 1):\n        if arr[i] != arr[i + 1]:\n            prod = prod * arr[i]\n    return prod"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "def find_Product(arr, n):\n    arr.sort()\n    prod = 1\n    for i in range(0, n - 1, 1):\n        if arr[i] != arr[i + 1]:\n            prod = prod * arr[i]\n    return prod"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def find_Product(arr, n):\n    arr.sort()\n    prod = 1\n    for i in range(0, n - 1, 1):\n        if arr[i] != arr[i + 1]:\n            prod = prod * arr[i]\n    return prod"
+        }
+      ]
+    },
+    {
+      "task_id": 25,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 5: arr -> i",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "def find_Product(arr, n):\n    arr.sort()\n    prod = 1\n    for i in range(0, n, 1):\n        if i != n - 1 and arr[i] != arr[i + 1]:\n            prod = prod * arr[i]\n    return prod"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def find_Product(arr, n):\n    arr.sort()\n    prod = 1\n    for i in range(0, n, 1):\n        if i != n - 1 and arr[i] != arr[i + 1]:\n            prod = prod * arr[i]\n    return prod"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def find_Product(arr, n):\n    arr.sort()\n    prod = 1\n    for i in range(0, n, 1):\n        if i != n - 1 and arr[i] != arr[i + 1]:\n            prod = prod * arr[i]\n    return prod"
+        }
+      ]
+    }
+  ]
+}

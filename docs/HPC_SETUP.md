@@ -127,7 +127,7 @@ builds `data/processed/humaneval_mutants.jsonl` on first use. When the jobs fini
 source .venv/bin/activate && python src/analyze.py    # results/summary.md, figures/, examples.md
 ```
 
-Notes from the first full run (Nov 16, account `019107920`):
+Notes from the first full run (Nov 16, account `USER`):
 - Wheels downloaded on coe-hpc1 with `module load python3/3.11.5` (its default `python3` is 3.6,
   too old for pip to target Python 3.12) and `pip download ... --python-version 3.12`, adding
   `--platform manylinux_2_24_x86_64`; without it pip silently picks bitsandbytes 0.42, too old

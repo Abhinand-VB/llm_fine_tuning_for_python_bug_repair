@@ -1,0 +1,690 @@
+{
+  "time": "2026-12-03T20:20:15",
+  "host": "g21.hpc.coe",
+  "system": "full",
+  "eval_set": "humaneval",
+  "model": "/home/USER/models/Qwen2.5-Coder-0.5B-Instruct",
+  "adapter": "adapters/full_lr1e-5",
+  "dtype": "bfloat16",
+  "load_in_4bit": false,
+  "device": "NVIDIA H100 NVL",
+  "few_shot": 0,
+  "close_block": true,
+  "blocked_stops": 29,
+  "rounds": 3,
+  "decoding": "greedy",
+  "max_new_tokens": 512,
+  "metrics": {
+    "n_tasks": 32,
+    "pass_rate": 0.8438,
+    "repair_rate_by_round": {
+      "1": 0.8438,
+      "2": 0.8438,
+      "3": 0.8438
+    },
+    "n_initially_failing": 32,
+    "by_bug_type": {
+      "operator": {
+        "n": 11,
+        "repair_rate": 0.9091
+      },
+      "variable": {
+        "n": 11,
+        "repair_rate": 0.8182
+      },
+      "boundary": {
+        "n": 10,
+        "repair_rate": 0.8
+      }
+    },
+    "by_level": {
+      "1": {
+        "n": 32,
+        "repair_rate": 0.8438
+      }
+    },
+    "by_initial_error_type": {
+      "AssertionError": {
+        "n": 18,
+        "repair_rate": 0.8889
+      },
+      "TypeError": {
+        "n": 12,
+        "repair_rate": 0.8333
+      },
+      "AttributeError": {
+        "n": 1,
+        "repair_rate": 0.0
+      },
+      "TimeoutError": {
+        "n": 1,
+        "repair_rate": 1.0
+      }
+    },
+    "unchanged_rate_round1": 0.0312,
+    "avg_repair_rounds_used": 1.312
+  },
+  "efficiency": {
+    "total_minutes": 0.24,
+    "generation_minutes": 0.24,
+    "seconds_per_task": 0.459,
+    "peak_gpu_memory_gb": 1.691,
+    "batch_size": 32
+  },
+  "per_task": [
+    {
+      "task_id": "HumanEval/0",
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 14: - -> +",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    for idx, elem in enumerate(numbers):\n        for idx2, elem2 in enumerate(numbers):\n            if idx != idx2:\n                distance = abs(elem - elem2)\n                if distance < threshold:\n                    return True\n    return False"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/0",
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 3: List[float] -> List[float - 1]",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    for idx, elem in enumerate(numbers):\n        for idx2, elem2 in enumerate(numbers):\n            if idx != idx2:\n                distance = abs(elem - elem2)\n                if distance < threshold:\n                    return True\n    return False"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/0",
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 14: elem -> idx2",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    for idx, elem in enumerate(numbers):\n        for idx2, elem2 in enumerate(numbers):\n            if idx != idx2:\n                distance = abs(elem2 - elem)\n                if distance < threshold:\n                    return True\n    return False"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/1",
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 19: - -> +",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "File \"<string>\", line 13\n    \"\"\"_CURRENT_CODE\n       ^^^^^^^^^^^^^\nSyntaxError",
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"_CURRENT_CODE"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "File \"<string>\", line 13\n    \"\"\"_CURRENT_CODE\n       ^^^^^^^^^^^^^\nSyntaxError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"_CURRENT_CODE"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "File \"<string>\", line 13\n    \"\"\"_CURRENT_CODE\n       ^^^^^^^^^^^^^\nSyntaxError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"_CURRENT_CODE"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/1",
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 3: List[str] -> List[str + 1]",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"    \n    result = []\n    current_string = []\n    current_depth = 0\n    for c in paren_string:\n        if c == '(':\n            current_depth += 1\n            current_string.append(c)\n        elif c == ')':\n            current_depth -= 1\n            current_string.append(c)\n            if current_depth == 0:\n                result.append(''.join(current_string))\n                current_string.clear()\n    return result"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/1",
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 17: c -> paren_string",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"    \n    result = []\n    current_string = []\n    current_depth = 0\n    for c in paren_string:\n        if c == '(':\n            current_depth += 1\n            current_string.append(c)\n        elif c == ')':\n            current_depth -= 1\n            current_string.append(c)\n            if current_depth == 0:\n                result.append(''.join(current_string))\n                current_string.clear()\n    return result"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/2",
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 10: % -> //",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    return number % 1.0"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/3",
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 15: < -> <=",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of account falls below zero, and\n    at that point function should return True. Otherwise it should return False.\n    >>> below_zero([1, 2, 3])\n    False\n    >>> below_zero([1, 2, -4, 5])\n    True\n    \"\"\"\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/3",
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 15: balance < 0 -> balance < -1",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of account falls below zero, and\n    at that point function should return True. Otherwise it should return False.\n    >>> below_zero([1, 2, 3])\n    False\n    >>> below_zero([1, 2, -4, 5])\n    True\n    \"\"\"\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/3",
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 15: balance -> op",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of account falls below zero, and\n    at that point function should return True. Otherwise it should return False.\n    >>> below_zero([1, 2, 3])\n    False\n    >>> below_zero([1, 2, -4, 5])\n    True\n    \"\"\"\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/4",
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 13: / -> *",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean) for x in numbers) / len(numbers)"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/4",
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 3: List[float] -> List[float + 1]",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean) for x in numbers) / len(numbers)"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/4",
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 13: mean -> numbers",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean) for x in numbers) / len(numbers)"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/5",
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 3: List[int] -> List[int + 1]",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"    \n    if not numbers:\n        return []\n    result = []\n    for n in numbers:\n        result.append(n)\n        result.append(delimeter)\n    result.append(numbers[-1])\n    return result"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"    \n    if not numbers:\n        return []\n    result = []\n    for n in numbers:\n        result.append(n)\n        result.append(delimeter)\n    result.append(numbers[-1])\n    return result"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"    \n    if not numbers:\n        return []\n    result = []\n    for n in numbers:\n        result.append(n)\n        result.append(delimeter)\n    result.append(numbers[-1])\n    return result"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/5",
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AttributeError",
+      "mutation": "line 15: result -> delimeter",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"    \n    if not numbers:\n        return []\n    result = []\n    for n in numbers:\n        result.append(n)\n        result.append(delimeter)\n    result.append(numbers[-1])\n    return result"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"    \n    if not numbers:\n        return []\n    result = []\n    for n in numbers:\n        result.append(n)\n        result.append(delimeter)\n    result.append(numbers[-1])\n    return result"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"    \n    if not numbers:\n        return []\n    result = []\n    for n in numbers:\n        result.append(n)\n        result.append(delimeter)\n    result.append(numbers[-1])\n    return result"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/6",
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 17: + -> -",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n\n\n    def parse_paren_group(s):\n        depth = 0\n        max_depth = 0\n        for c in s:\n            if c == '(':\n                depth += 1\n                max_depth = max(depth, max_depth)\n            else:\n                depth -= 1\n        return max_depth\n    return [parse_paren_group(x) for x in paren_string.split(' ') if x]"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/6",
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 3: List[int] -> List[int + 1]",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n\n\n    def parse_paren_group(s):\n        depth = 0\n        max_depth = 0\n        for c in s:\n            if c == '(':\n                depth += 1\n                max_depth = max(depth, max_depth)\n            else:\n                depth -= 1\n        return max_depth\n    return [parse_paren_group(x) for x in paren_string.split(' ') if x]"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/6",
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 16: c -> max_depth",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n\n\n    def parse_paren_group(s):\n        depth = 0\n        max_depth = 0\n        for c in s:\n            if c == '(':\n                depth += 1\n                max_depth = max(depth, max_depth)\n            else:\n                depth -= 1\n        return max_depth\n    return [parse_paren_group(x) for x in paren_string.split(' ') if x]"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/7",
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 10: in -> not in",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"    \n    return [x for x in strings if substring in x]"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/7",
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 3: List[str] -> List[str - 1]",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [x for x in strings if substring in x]"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/7",
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 10: strings -> substring",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"    \n    return [x for x in strings if substring in x]"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/8",
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 15: * -> +",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List, Tuple\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    sum_value = 0\n    prod_value = 1\n    for n in numbers:\n        sum_value += n\n        prod_value *= n\n    return (sum_value, prod_value)"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/8",
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 3: List[int] -> List[int - 1]",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List, Tuple\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    sum_value = 0\n    prod_value = 1\n    for n in numbers:\n        sum_value += n\n        prod_value *= n\n    return (sum_value, prod_value)"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/8",
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 16: prod_value -> numbers",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List, Tuple\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    sum_value = 0\n    prod_value = 1\n    for n in numbers:\n        sum_value += n\n        prod_value *= n\n    return (sum_value, prod_value)"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/9",
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 12: is -> is not",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List, Tuple\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    running_max = None\n    result = []\n    for n in numbers:\n        if running_max is None:\n            running_max = n\n        else:\n            running_max = max(running_max, n)\n        result.append(running_max)\n    return result"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/9",
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 3: List[int] -> List[int + 1]",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    running_max = None\n    result = []\n    for n in numbers:\n        if running_max is None:\n            running_max = n\n        else:\n            running_max = max(running_max, n)\n        result.append(running_max)\n    return result"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/9",
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 12: running_max -> result",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    running_max = None\n    result = []\n    for n in numbers:\n        if running_max is None:\n            running_max = n\n        else:\n            running_max = max(running_max, n)\n        result.append(running_max)\n    return result"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/10",
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "TimeoutError",
+      "mutation": "line 3: == -> !=",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if not string:\n        return ''\n    beginning_of_suffix = 0\n    while not is_palindrome(string[beginning_of_suffix:]):\n        beginning_of_suffix += 1\n    return string + string[:beginning_of_suffix][::-1]"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/10",
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 22: [:beginning_of_suffix] -> [:beginning_of_suffix + 1]",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if not string:\n        return ''\n    beginning_of_suffix = 0\n    while not is_palindrome(string[beginning_of_suffix:]):\n        beginning_of_suffix += 1\n    return string + string[:beginning_of_suffix + 1][::-1]"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if not string:\n        return ''\n    beginning_of_suffix = 0\n    while not is_palindrome(string[beginning_of_suffix:]):\n        beginning_of_suffix += 1\n    return string + string[:beginning_of_suffix + 1][::-1]"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if not string:\n        return ''\n    beginning_of_suffix = 0\n    while not is_palindrome(string[beginning_of_suffix:]):\n        beginning_of_suffix += 1\n    return string + string[:beginning_of_suffix + 1][::-1]"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/10",
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "TypeError",
+      "mutation": "line 22: string -> beginning_of_suffix",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if not string:\n        return ''\n    beginning_of_suffix = 0\n    while not is_palindrome(string[beginning_of_suffix:]):\n        beginning_of_suffix += 1\n    return string + string[beginning_of_suffix:][::-1]"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if not string:\n        return ''\n    beginning_of_suffix = 0\n    while not is_palindrome(string[beginning_of_suffix:]):\n        beginning_of_suffix += 1\n    return string + string[beginning_of_suffix:][::-1]"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if not string:\n        return ''\n    beginning_of_suffix = 0\n    while not is_palindrome(string[beginning_of_suffix:]):\n        beginning_of_suffix += 1\n    return string + string[beginning_of_suffix:][::-1]"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/11",
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 11: == -> !=",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n\n\n    def xor(i, j):\n        if i == j:\n            return '0'\n        else:\n            return '1'\n    return ''.join((xor(x, y) for x, y in zip(a, b)))"
+        }
+      ]
+    },
+    {
+      "task_id": "HumanEval/11",
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 11: i -> j",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "from typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n\n\n    def xor(i, j):\n        if i == j:\n            return '0'\n        else:\n            return '1'\n    return ''.join((xor(x, y) for x, y in zip(a, b)))"
+        }
+      ]
+    }
+  ]
+}

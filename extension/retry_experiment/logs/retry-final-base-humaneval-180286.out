@@ -1,0 +1,283 @@
+Job 180286 on g30.hpc.coe at Fri Dec  4 04:17:03 PM PST 2026
+Loading python 3.12.12 module ....
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:09,  4.18it/s]Loading weights:  13%|█▎        | 39/290 [00:00<00:01, 143.63it/s]Loading weights:  28%|██▊       | 82/290 [00:00<00:00, 242.69it/s]Loading weights:  43%|████▎     | 124/290 [00:00<00:00, 298.57it/s]Loading weights:  55%|█████▌    | 160/290 [00:00<00:00, 316.53it/s]Loading weights:  70%|███████   | 203/290 [00:00<00:00, 351.51it/s]Loading weights:  84%|████████▍ | 244/290 [00:00<00:00, 366.57it/s]Loading weights:  98%|█████████▊| 283/290 [00:00<00:00, 366.70it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 302.47it/s]
+baseline humaneval 395 NVIDIA H100 NVL
+010010
+1111
+111010
+[0.0, 2294.41]
+-1.0
+0.9999999999417923
+21
+21
+9
+0
+01
+False
+False
+True
+True
+False
+False
+False
+0
+usage: retry_eval.py [-h] [-v] [-q] [--locals] [--durations N] [-f] [-c] [-b]
+                     [-k TESTNAMEPATTERNS]
+                     [tests ...]
+retry_eval.py: error: unrecognized arguments: --seeds --out results/final_base-humaneval.json --eval-set humaneval --system baseline --arms 1.05:orig:1.0:10
+Error: Digit '1' not found in dictionary.
+Error: Digit '2' not found in dictionary.
+Error: Digit '3' not found in dictionary.
+Error: Digit '4' not found in dictionary.
+Error: Digit '5' not found in dictionary.
+Error: Digit '6' not found in dictionary.
+Error: Digit '7' not found in dictionary.
+Error: Digit '8' not found in dictionary.
+Error: Digit '9' not found in dictionary.
+('', False)
+('a', False)
+('', False)
+u
+U
+i
+
+Yes
+No
+[1, 5, 7, 11, 13, 14, 17]
+False
+<string>:22: SyntaxWarning: invalid escape sequence '\d'
+41
+5
+85
+0
+(1, 1)
+(1, 2)
+(1, 0)
+(0, 2)
+(0, 3)
+[-3, 0]
+[12, 1]
+[11, 0]
+[-3, 0]
+[11, 4]
+[12, 1]
+[11, 0]
+[2, 5]
+[3, 3, 3, 3]
+-1.0
+21
+12
+19
+3
+100
+120
+[3, 0]
+[1, 0]
+[]
+[3, 1]
+[1, 4, 2, 3]
+[5, 5, 5, 5]
+[]
+10
+15
+14
+-14
+15
+0b1
+-1
+0b10
+0b10
+(0, 13)
+
+
+
+
+[1, 3]
+False This prints if this assert fails 2 (good for debugging!)
+False This prints if this assert fails 2 (good for debugging!)
+False This prints if this assert fails 2 (good for debugging!)
+False This prints if this assert fails 2 (good for debugging!)
+()
+()
+()
+()
+()
+()
+()
+{"system": "baseline", "set": "humaneval", "arm": "1.05:orig:1.0:10", "seed": 0, "n": 395, "by_round": [0.2481, 0.6532, 0.7646], "sec": 260}
+['()(())(()())']
+[2, 3, 1, 3]
+[0, 0, 0, 0]
+False
+18
+180
+1800
+18000
+[]
+[5]
+[5, 4, 3, 2, 1, 0]
+[6, 5, 4, 3, 2, 1, 0]
+1
+2
+r
+L
+c
+
+No
+No
+[1, 3, 2.0]
+[1, 3, 2.0, 8.0]
+[1, 3, 2.0, 8.0]
+[1, 3, 2.0, 8.0, 3.0, 15.0]
+<string>:17: SyntaxWarning: invalid escape sequence '\s'
+(2, None)
+(None, None)
+(0, None)
+<string>:5: SyntaxWarning: invalid escape sequence '\l'
+Mudasir Hanif Mudasir
+Example 1 Example
+Example 2 Example
+Example 3 Example
+
+False
+True
+True
+True
+EEEEEEEE
+EEEEEEExE
+E      E 
+E      -ample   3 
+3.0
+120.0
+TGST
+-1
+-1
+0b1111
+0b11010
+0b1
+-1
+0b10
+0b10
+Error encountered for 1. Ignoring.
+Error encountered for 1. Ignoring.
+(1, 0)
+(4, 0)
+{'a': 1, 'b': 1, 'c': 1, 'd': 1, 'g': 1}
+{'a': 2, 'b': 2}
+{'a': 2, 'b': 2}
+{'b': 4}
+{}
+{' ': 3, 'a': 2, 'b': 2}
+{' ': 4, 'b': 3, 'a': 2}
+{' ': 4, 'a': 2, 'b': 2, 'c': 1}
+{'b': 4, ' ': 4, 'a': 1}
+{}
+(('c', 'd', 'e', 'd', 'c'), 'cdedc')
+(('o', 'e', 'h'), 'heo')
+(('f', 'e', 'd', 'c', 'a'), 'acdef')
+(('r', 'a', 'c', 'c', 'a', 'r'), 'raccar')
+
+
+
+
+<string>:20: SyntaxWarning: invalid escape sequence '\d'
+<string>:32: SyntaxWarning: invalid escape sequence '\d'
+<string>:32: SyntaxWarning: invalid escape sequence '\.'
+-12
+0
+('Mercury', 'Venus')
+('Mars', 'Jupiter', 'Saturn')
+('Saturn', 'Uranus')
+()
+()
+()
+()
+('Mercury', 'Venus', 'Mercury', 'Venus')
+('Mars', 'Jupiter', 'Saturn')
+()
+('Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus')
+('Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus')
+()
+[]
+[]
+ASdF
+aB
+#A@c
+{"system": "baseline", "set": "humaneval", "arm": "1.05:orig:1.0:10", "seed": 1, "n": 395, "by_round": [0.2481, 0.6658, 0.7797], "sec": 267}
+010101
+True
+[]
+[5]
+[0, 1, 2, 3, 4, 5]
+[0, 1, 2, 3, 4, 5, 6]
+0
+0
+0
+0
+0
+[5, 5, 5, 5, 5]
+[]
+[3, 3, 3]
+[10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+(0, 2)
+(0, 6)
+(0, 3)
+(0, 5)
+(0, 13)
+(0, 1)
+(0, 2)
+(0, 6)
+(0, 10)
+(0, 5)
+(0, 13)
+(0, 13)
+('cdedc', False)
+('acdef', False)
+('cdedc', False)
+u
+U
+i
+a
+u
+U
+
+
+NO
+NO
+NO
+2
+2
+2
+2
+NO
+NO
+NO
+Mudasir Hanif
+Example 1
+ Example 2
+-Example   3
+Mudasir_Hanif_
+Example_1
+_Example_2
+_Example_3
+of
+name
+cc
+<string>:36: RuntimeWarning: overflow encountered in scalar multiply
+<string>:20: RuntimeWarning: overflow encountered in scalar multiply
+-1
+-1
+0b1111
+0b11010
+NO
+None
+None
+None
+1
+This is is a test
+lets lets go go for swimming
+['Saturn', 'Uranus']
+['Venus']
+['Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn']
+{"system": "baseline", "set": "humaneval", "arm": "1.05:orig:1.0:10", "seed": 2, "n": 395, "by_round": [0.2481, 0.6835, 0.7595], "sec": 247}
+Finished at Fri Dec  4 04:31:34 PM PST 2026

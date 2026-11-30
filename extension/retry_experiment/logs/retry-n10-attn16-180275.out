@@ -1,0 +1,15 @@
+Job 180275 on g27.hpc.coe at Fri Dec  4 03:33:45 PM PST 2026
+Loading python 3.12.12 module ....
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 209/290 [00:00<00:00, 2083.94it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2150.20it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+lora mbpp-val 693 NVIDIA H100 NVL
+<string>:5: SyntaxWarning: invalid escape sequence '\w'
+<string>:6: SyntaxWarning: invalid escape sequence '\ '
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:5", "seed": 0, "n": 693, "by_round": [0.671, 0.8268, 0.8831], "strict_fail_round1": [8, 459], "strict_fail_retry": [13, 147], "sec": 216}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:5", "seed": 1, "n": 693, "by_round": [0.671, 0.8254, 0.8773], "strict_fail_round1": [8, 459], "strict_fail_retry": [11, 143], "sec": 244}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:5", "seed": 2, "n": 693, "by_round": [0.671, 0.8341, 0.8889], "strict_fail_round1": [8, 459], "strict_fail_retry": [7, 151], "sec": 242}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:10", "seed": 0, "n": 693, "by_round": [0.671, 0.8672, 0.9221], "strict_fail_round1": [8, 459], "strict_fail_retry": [13, 174], "sec": 262}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:10", "seed": 1, "n": 693, "by_round": [0.671, 0.8615, 0.9134], "strict_fail_round1": [8, 459], "strict_fail_retry": [10, 168], "sec": 284}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:10", "seed": 2, "n": 693, "by_round": [0.671, 0.8644, 0.9019], "strict_fail_round1": [8, 459], "strict_fail_retry": [10, 160], "sec": 267}
+Finished at Fri Dec  4 04:00:56 PM PST 2026

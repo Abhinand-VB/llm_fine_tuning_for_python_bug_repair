@@ -1,0 +1,4 @@
+Job 179968 on cs001.hpc.coe at Fri Dec  4 01:40:42 AM PST 2026
+Loading python 3.12.12 module ....
+=== train orig_ep8 (lora) Fri Dec  4 01:40:42 AM PST 2026
+slurmstepd-cs001: error: *** JOB 179968 ON cs001 CANCELLED AT 2026-12-04T01:41:46 ***

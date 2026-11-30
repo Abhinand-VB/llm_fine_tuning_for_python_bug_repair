@@ -1,0 +1,8 @@
+dora_s43 train=180564 val=180565
+dora_s44 train=180566 val=180567
+ia3_lr05_s43 train=180568 val=180569
+ia3_lr05_s44 train=180570 val=180571
+lora_attn_r16_s43 train=180572 val=180573
+lora_attn_r16_s44 train=180574 val=180575
+lora_attn_r64_s43 train=180576 val=180577
+lora_attn_r64_s44 train=180578 val=180579

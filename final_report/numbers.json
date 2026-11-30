@@ -1,0 +1,230 @@
+{
+ "tries": {
+  "ia3_n10": [
+   70.3,
+   87.3,
+   91.7
+  ],
+  "ia3_n5": [
+   70.3,
+   82.9,
+   88.2
+  ],
+  "base_n10": [
+   33.5,
+   68.6,
+   77.9
+  ],
+  "lora_greedy": [
+   69.0,
+   71.3,
+   71.3
+  ]
+ },
+ "retry_design": [
+  [
+   "Greedy, from last fix (first design)",
+   71.3,
+   false
+  ],
+  [
+   "1 sample, from last fix",
+   72.0,
+   false
+  ],
+  [
+   "1 sample, from original bug",
+   72.3,
+   false
+  ],
+  [
+   "5 samples, full history",
+   72.3,
+   false
+  ],
+  [
+   "5 samples, from last fix",
+   72.7,
+   false
+  ],
+  [
+   "5 samples, from original, T=0.7",
+   73.2,
+   false
+  ],
+  [
+   "5 samples, from original, T=1.0",
+   75.6,
+   true
+  ],
+  [
+   "5 samples, from original, T=1.6",
+   78.9,
+   true
+  ],
+  [
+   "5 samples, from original, T=2.0",
+   80.8,
+   true
+  ]
+ ],
+ "methods": [
+  [
+   "IA3",
+   70.3,
+   91.7
+  ],
+  [
+   "Attn. LoRA r64",
+   69.1,
+   91.4
+  ],
+  [
+   "Attn. LoRA r16",
+   67.1,
+   91.2
+  ],
+  [
+   "DoRA",
+   70.4,
+   90.7
+  ],
+  [
+   "LoRA, all layers",
+   70.4,
+   90.4
+  ],
+  [
+   "LoftQ",
+   65.7,
+   90.2
+  ],
+  [
+   "Full fine-tuning",
+   69.8,
+   89.9
+  ],
+  [
+   "MLP LoRA r16",
+   69.4,
+   89.6
+  ],
+  [
+   "QLoRA (16-bit inference)",
+   66.1,
+   88.9
+  ],
+  [
+   "Prompt tuning",
+   56.0,
+   81.8
+  ],
+  [
+   "Base model",
+   33.5,
+   77.9
+  ]
+ ],
+ "seeds": {
+  "IA3": {
+   "retry": [
+    91.68,
+    91.4,
+    91.6
+   ],
+   "first": [
+    70.3,
+    70.0,
+    70.3
+   ],
+   "sd": 0.1,
+   "first_sd": 0.2
+  },
+  "Attn. LoRA r16": {
+   "retry": [
+    91.2,
+    91.6,
+    91.1
+   ],
+   "first": [
+    67.1,
+    68.4,
+    65.4
+   ],
+   "sd": 0.3,
+   "first_sd": 1.5
+  },
+  "DoRA": {
+   "retry": [
+    90.7,
+    90.2,
+    90.7
+   ],
+   "first": [
+    70.4,
+    67.2,
+    69.4
+   ],
+   "sd": 0.3,
+   "first_sd": 1.6
+  },
+  "Attn. LoRA r64": {
+   "retry": [
+    91.4,
+    89.0,
+    89.7
+   ],
+   "first": [
+    69.1,
+    66.2,
+    68.8
+   ],
+   "sd": 1.2,
+   "first_sd": 1.6
+  }
+ },
+ "journey": [
+  [
+   "Base\ngreedy",
+   35.7
+  ],
+  [
+   "Base\n+ retries",
+   73.4
+  ],
+  [
+   "Fine-tuned\ngreedy",
+   68.8
+  ],
+  [
+   "IA3\n+ retries",
+   88.5
+  ],
+  [
+   "Ensemble\n+ retries",
+   90.6
+  ]
+ ],
+ "journey_report": [
+  [
+   "Base\nfirst try",
+   33.2
+  ],
+  [
+   "Base\n+ retries",
+   73.4
+  ],
+  [
+   "IA3\nfirst try",
+   67.3
+  ],
+  [
+   "IA3\n+ retries",
+   88.5
+  ],
+  [
+   "Ensemble\n+ retries",
+   90.6
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+Job 180284 on g22.hpc.coe at Fri Dec  4 04:17:03 PM PST 2026
+Loading python 3.12.12 module ....
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 244/290 [00:00<00:00, 2428.01it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2424.91it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+lora humaneval 395 NVIDIA H100 NVL
+{"system": "lora", "set": "humaneval", "arm": "1.05:last:0:1", "seed": 0, "n": 395, "by_round": [0.7139, 0.7139, 0.7139], "sec": 69}
+{"system": "lora", "set": "humaneval", "arm": "1.0:orig:1.6:5", "seed": 0, "n": 395, "by_round": [0.6911, 0.8405, 0.8911], "sec": 108}
+<string>:20: SyntaxWarning: invalid escape sequence '\ '
+{"system": "lora", "set": "humaneval", "arm": "1.0:orig:1.6:5", "seed": 1, "n": 395, "by_round": [0.6911, 0.8506, 0.8937], "sec": 97}
+{"system": "lora", "set": "humaneval", "arm": "1.0:orig:1.6:5", "seed": 2, "n": 395, "by_round": [0.6911, 0.8278, 0.8785], "sec": 113}
+<string>:7: SyntaxWarning: invalid escape sequence '\ '
+<string>:16: SyntaxWarning: invalid escape sequence '\/'
+{"system": "lora", "set": "humaneval", "arm": "1.0:orig:1.6:10", "seed": 0, "n": 395, "by_round": [0.6911, 0.8759, 0.9038], "sec": 120}
+<string>:17: SyntaxWarning: invalid escape sequence '\s'
+<string>:21: SyntaxWarning: invalid decimal literal
+<string>:7: SyntaxWarning: invalid escape sequence '\('
+<string>:14: SyntaxWarning: invalid escape sequence '\F'
+{"system": "lora", "set": "humaneval", "arm": "1.0:orig:1.6:10", "seed": 1, "n": 395, "by_round": [0.6911, 0.8684, 0.9038], "sec": 124}
+{"system": "lora", "set": "humaneval", "arm": "1.0:orig:1.6:10", "seed": 2, "n": 395, "by_round": [0.6911, 0.8911, 0.9215], "sec": 120}
+Finished at Fri Dec  4 04:32:54 PM PST 2026

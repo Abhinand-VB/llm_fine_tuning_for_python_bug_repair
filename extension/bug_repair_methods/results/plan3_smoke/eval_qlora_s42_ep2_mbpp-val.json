@@ -1,0 +1,222 @@
+{
+  "time": "2026-12-04T01:58:19",
+  "host": "cs001.hpc.coe",
+  "system": "qlora",
+  "eval_set": "mbpp-val",
+  "model": "/home/USER/models/Qwen2.5-Coder-0.5B-Instruct",
+  "adapter": "adapters/plan3_smoke/qlora_s42/epoch2",
+  "dtype": "bfloat16",
+  "load_in_4bit": true,
+  "device": "NVIDIA A100-PCIE-40GB",
+  "few_shot": 0,
+  "close_block": true,
+  "blocked_stops": 0,
+  "rounds": 3,
+  "decoding": "greedy",
+  "max_new_tokens": 512,
+  "metrics": {
+    "n_tasks": 8,
+    "pass_rate": 0.875,
+    "repair_rate_by_round": {
+      "1": 0.875,
+      "2": 0.875,
+      "3": 0.875
+    },
+    "n_initially_failing": 8,
+    "by_bug_type": {
+      "operator": {
+        "n": 3,
+        "repair_rate": 1.0
+      },
+      "variable": {
+        "n": 3,
+        "repair_rate": 0.6667
+      },
+      "boundary": {
+        "n": 2,
+        "repair_rate": 1.0
+      }
+    },
+    "by_level": {
+      "1": {
+        "n": 8,
+        "repair_rate": 0.875
+      }
+    },
+    "by_initial_error_type": {
+      "AssertionError": {
+        "n": 5,
+        "repair_rate": 0.8
+      },
+      "TimeoutError": {
+        "n": 2,
+        "repair_rate": 1.0
+      },
+      "ZeroDivisionError": {
+        "n": 1,
+        "repair_rate": 1.0
+      }
+    },
+    "unchanged_rate_round1": 0.0,
+    "avg_repair_rounds_used": 1.25
+  },
+  "efficiency": {
+    "total_minutes": 0.18,
+    "generation_minutes": 0.17,
+    "seconds_per_task": 1.333,
+    "peak_gpu_memory_gb": 0.606,
+    "batch_size": 32
+  },
+  "per_task": [
+    {
+      "task_id": 511,
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "TimeoutError",
+      "mutation": "line 7: / -> *",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def find_Min_Sum(num):\n    sum = 0\n    i = 2\n    while i * i <= num:\n        while num % i == 0:\n            sum += i\n            num //= i\n        i += 1\n    sum += num\n    return sum"
+        }
+      ]
+    },
+    {
+      "task_id": 511,
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 5: == -> !=",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def find_Min_Sum(num):\n    sum = 0\n    i = 2\n    while i * i <= num:\n        while num % i == 0:\n            sum += i\n            num //= i\n        i += 1\n    sum += num\n    return sum"
+        }
+      ]
+    },
+    {
+      "task_id": 511,
+      "bug_type": "operator",
+      "level": 1,
+      "initial_error_type": "TimeoutError",
+      "mutation": "line 8: + -> -",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def find_Min_Sum(num):\n    sum = 0\n    i = 2\n    while i * i <= num:\n        while num % i == 0:\n            sum += i\n            num //= i\n        i += 1\n    sum += num\n    return sum"
+        }
+      ]
+    },
+    {
+      "task_id": 511,
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 5: num % i == 0 -> num % i == 1",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def find_Min_Sum(num):\n    sum = 0\n    i = 2\n    while i * i <= num:\n        while num % i == 0:\n            sum += i\n            num //= i\n        i += 1\n    sum += num\n    return sum"
+        }
+      ]
+    },
+    {
+      "task_id": 511,
+      "bug_type": "boundary",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 5: num % i == 0 -> num % i == -1",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def find_Min_Sum(num):\n    sum = 0\n    i = 2\n    while i * i <= num:\n        while num % i == 0:\n            sum += i\n            num //= i\n        i += 1\n    sum += num\n    return sum"
+        }
+      ]
+    },
+    {
+      "task_id": 511,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 4: i -> num",
+      "solved_round": null,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": false,
+          "code": "def find_Min_Sum(num):\n    sum = 0\n    i = 2\n    while num * i <= num:\n        while num % i == 0:\n            sum += i\n            num //= i\n        i += 1\n    sum += num\n    return sum"
+        },
+        {
+          "round": 2,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def find_Min_Sum(num):\n    sum = 0\n    i = 2\n    while num * i <= num:\n        while num % i == 0:\n            sum += i\n            num //= i\n        i += 1\n    sum += num\n    return sum"
+        },
+        {
+          "round": 3,
+          "passed": false,
+          "error_type": "AssertionError",
+          "unchanged": true,
+          "code": "def find_Min_Sum(num):\n    sum = 0\n    i = 2\n    while num * i <= num:\n        while num % i == 0:\n            sum += i\n            num //= i\n        i += 1\n    sum += num\n    return sum"
+        }
+      ]
+    },
+    {
+      "task_id": 511,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "AssertionError",
+      "mutation": "line 9: num -> i",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def find_Min_Sum(num):\n    sum = 0\n    i = 2\n    while i * i <= num:\n        while num % i == 0:\n            sum += i\n            num //= i\n        i += 1\n    sum += num\n    return sum"
+        }
+      ]
+    },
+    {
+      "task_id": 511,
+      "bug_type": "variable",
+      "level": 1,
+      "initial_error_type": "ZeroDivisionError",
+      "mutation": "line 5: i -> num",
+      "solved_round": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "passed": true,
+          "error_type": null,
+          "unchanged": false,
+          "code": "def find_Min_Sum(num):\n    sum = 0\n    i = 2\n    while i * i <= num:\n        while num % i == 0:\n            sum += i\n            num //= i\n        i += 1\n    sum += num\n    return sum"
+        }
+      ]
+    }
+  ]
+}

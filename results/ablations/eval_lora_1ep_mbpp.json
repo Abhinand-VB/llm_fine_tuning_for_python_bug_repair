@@ -3,7 +3,7 @@
   "host": "cs001.hpc.coe",
   "system": "lora",
   "eval_set": "mbpp",
-  "model": "/home/019107920/models/Qwen2.5-Coder-0.5B-Instruct",
+  "model": "/home/USER/models/Qwen2.5-Coder-0.5B-Instruct",
   "adapter": "results/ablations/lora_1ep",
   "dtype": "bfloat16",
   "load_in_4bit": false,

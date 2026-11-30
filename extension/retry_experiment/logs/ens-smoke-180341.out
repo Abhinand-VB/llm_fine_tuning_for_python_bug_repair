@@ -1,0 +1,11 @@
+Job 180341 on g30.hpc.coe at Fri Dec  4 06:54:06 PM PST 2026
+Loading python 3.12.12 module ....
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 244/290 [00:00<00:00, 2381.46it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2415.75it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 179/290 [00:00<00:00, 1783.58it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1948.91it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  60%|█████▉    | 173/290 [00:00<00:00, 1728.75it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1927.45it/s]
+ensemble mbpp-val 40 NVIDIA H100 NVL
+{"set": "mbpp-val", "mix": "ia3=5,attn=5", "seed": 0, "n": 40, "by_round": [0.9, 0.975, 1.0], "strict_fail_retry": [1, 4], "sec": 30}
+{"set": "mbpp-val", "mix": "ia3=4,attn=3,dora=3", "seed": 0, "n": 40, "by_round": [0.9, 0.925, 0.975], "strict_fail_retry": [1, 3], "sec": 68}
+Finished at Fri Dec  4 06:56:06 PM PST 2026

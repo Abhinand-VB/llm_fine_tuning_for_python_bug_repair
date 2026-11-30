@@ -1,0 +1,11 @@
+Job 180312 on g29.hpc.coe at Fri Dec  4 05:59:07 PM PST 2026
+Loading python 3.12.12 module ....
+=== dora
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 245/290 [00:00<00:00, 2442.08it/s]Loading weights:  84%|████████▍ | 245/290 [00:11<00:00, 2442.08it/s]Loading weights:  91%|█████████▏| 265/290 [00:11<00:01, 16.39it/s]  Loading weights: 100%|██████████| 290/290 [00:11<00:00, 24.75it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+lora mbpp-val 693 NVIDIA H100 NVL
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:10", "seed": 0, "n": 693, "by_round": [0.7042, 0.8788, 0.9062], "strict_fail_round1": [6, 482], "strict_fail_retry": [7, 140], "sec": 443}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:10", "seed": 1, "n": 693, "by_round": [0.7042, 0.8817, 0.9062], "strict_fail_round1": [6, 482], "strict_fail_retry": [10, 140], "sec": 474}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:10", "seed": 2, "n": 693, "by_round": [0.7042, 0.8701, 0.9076], "strict_fail_round1": [6, 482], "strict_fail_retry": [13, 141], "sec": 420}
+Finished at Fri Dec  4 06:25:56 PM PST 2026

@@ -1,0 +1,59 @@
+Loading python 3.12.12 module ....
+=== ia3f_s42 humaneval Sat Dec  5 03:52:16 AM PST 2026
+[lora/humaneval] 395 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 222/290 [00:00<00:00, 2208.28it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2253.43it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 282/395; 282/395 solved so far (98s)
+round 2: fixed 0/113; 282/395 solved so far (36s)
+round 3: fixed 0/113; 282/395 solved so far (36s)
+[lora/humaneval] pass rate 71.4%; repair rate by round {'1': 0.7139, '2': 0.7139, '3': 0.7139}; 2.8 min; wrote results/closed_final/eval_ia3f_s42_humaneval.json
+=== ia3f_s42 humaneval-gen Sat Dec  5 03:55:17 AM PST 2026
+[lora/humaneval-gen] 164 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 220/290 [00:00<00:00, 2173.09it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2201.31it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 0: 86/164 pass@1
+round 1: fixed 2/78; 88/164 solved so far (30s)
+round 2: fixed 0/76; 88/164 solved so far (30s)
+round 3: fixed 0/76; 88/164 solved so far (30s)
+[lora/humaneval-gen] pass@1 52.4%, pass rate 53.7%; repair rate by round {'1': 0.0256, '2': 0.0256, '3': 0.0256}; 2.5 min; wrote results/closed_final/eval_ia3f_s42_humaneval-gen.json
+=== ia3f_s43 humaneval Sat Dec  5 03:57:56 AM PST 2026
+[lora/humaneval] 395 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 221/290 [00:00<00:00, 2182.65it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2221.23it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 285/395; 285/395 solved so far (99s)
+round 2: fixed 1/110; 286/395 solved so far (36s)
+round 3: fixed 0/109; 286/395 solved so far (36s)
+[lora/humaneval] pass rate 72.4%; repair rate by round {'1': 0.7215, '2': 0.7241, '3': 0.7241}; 2.9 min; wrote results/closed_final/eval_ia3f_s43_humaneval.json
+=== ia3f_s43 humaneval-gen Sat Dec  5 04:00:57 AM PST 2026
+[lora/humaneval-gen] 164 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 218/290 [00:00<00:00, 2177.86it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2173.48it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 0: 85/164 pass@1
+round 1: fixed 2/79; 87/164 solved so far (30s)
+round 2: fixed 0/77; 87/164 solved so far (30s)
+round 3: fixed 0/77; 87/164 solved so far (30s)
+[lora/humaneval-gen] pass@1 51.8%, pass rate 53.0%; repair rate by round {'1': 0.0253, '2': 0.0253, '3': 0.0253}; 2.5 min; wrote results/closed_final/eval_ia3f_s43_humaneval-gen.json
+=== ia3f_s44 humaneval Sat Dec  5 04:03:35 AM PST 2026
+[lora/humaneval] 395 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 221/290 [00:00<00:00, 2195.05it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2213.57it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 282/395; 282/395 solved so far (99s)
+round 2: fixed 1/113; 283/395 solved so far (36s)
+round 3: fixed 1/112; 284/395 solved so far (36s)
+[lora/humaneval] pass rate 71.9%; repair rate by round {'1': 0.7139, '2': 0.7165, '3': 0.719}; 2.9 min; wrote results/closed_final/eval_ia3f_s44_humaneval.json
+=== ia3f_s44 humaneval-gen Sat Dec  5 04:06:36 AM PST 2026
+[lora/humaneval-gen] 164 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 219/290 [00:00<00:00, 2156.09it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2252.34it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 0: 89/164 pass@1
+round 1: fixed 1/75; 90/164 solved so far (31s)
+round 2: fixed 0/74; 90/164 solved so far (31s)
+round 3: fixed 0/74; 90/164 solved so far (31s)
+[lora/humaneval-gen] pass@1 54.3%, pass rate 54.9%; repair rate by round {'1': 0.0133, '2': 0.0133, '3': 0.0133}; 2.5 min; wrote results/closed_final/eval_ia3f_s44_humaneval-gen.json
+ALL_DONE

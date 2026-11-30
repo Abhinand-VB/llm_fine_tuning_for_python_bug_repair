@@ -1,0 +1,25 @@
+Job 179784 on g24.hpc.coe at Thu Dec  3 07:19:28 PM PST 2026
+Loading python 3.12.12 module ....
+=== eval full_lr1e-5 (full) on mbpp Thu Dec  3 07:19:28 PM PST 2026
+[full/mbpp] 1483 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:10,  4.09it/s]Loading weights:  14%|█▍        | 40/290 [00:00<00:01, 143.21it/s]Loading weights:  28%|██▊       | 81/290 [00:00<00:00, 232.96it/s]Loading weights:  42%|████▏     | 122/290 [00:00<00:00, 287.26it/s]Loading weights:  55%|█████▌    | 160/290 [00:00<00:00, 315.53it/s]Loading weights:  71%|███████▏  | 207/290 [00:00<00:00, 342.66it/s]Loading weights:  88%|████████▊ | 256/290 [00:00<00:00, 384.21it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 305.73it/s]
+round 1: fixed 960/1483; 960/1483 solved so far (134s)
+round 2: fixed 20/523; 980/1483 solved so far (57s)
+round 3: fixed 1/503; 981/1483 solved so far (55s)
+[full/mbpp] pass rate 66.1%; repair rate by round {'1': 0.6473, '2': 0.6608, '3': 0.6615}; 4.1 min; wrote results/methods/eval_full_lr1e-5_mbpp.json
+=== eval full_lr1e-5 (full) on humaneval Thu Dec  3 07:23:43 PM PST 2026
+[full/humaneval] 395 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  75%|███████▍  | 217/290 [00:00<00:00, 2168.24it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2208.88it/s]
+round 1: fixed 85/395; 85/395 solved so far (79s)
+round 2: fixed 3/310; 88/395 solved so far (63s)
+round 3: fixed 0/307; 88/395 solved so far (58s)
+[full/humaneval] pass rate 22.3%; repair rate by round {'1': 0.2152, '2': 0.2228, '3': 0.2228}; 3.3 min; wrote results/methods/eval_full_lr1e-5_humaneval.json
+=== eval full_lr1e-5 (full) on humaneval-gen Thu Dec  3 07:27:10 PM PST 2026
+[full/humaneval-gen] 164 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 209/290 [00:00<00:00, 2070.09it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2156.04it/s]
+round 0: 0/164 pass@1
+round 1: fixed 0/164; 0/164 solved so far (30s)
+round 2: fixed 0/164; 0/164 solved so far (30s)
+round 3: fixed 0/164; 0/164 solved so far (30s)
+[full/humaneval-gen] pass@1 0.0%, pass rate 0.0%; repair rate by round {'1': 0.0, '2': 0.0, '3': 0.0}; 2.1 min; wrote results/methods/eval_full_lr1e-5_humaneval-gen.json
+Finished at Thu Dec  3 07:29:22 PM PST 2026

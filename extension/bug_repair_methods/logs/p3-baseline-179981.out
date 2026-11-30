@@ -1,0 +1,33 @@
+Job 179981 on cs001.hpc.coe at Fri Dec  4 02:02:50 AM PST 2026
+Loading python 3.12.12 module ....
+=== eval baseline on mbpp-val Fri Dec  4 02:02:50 AM PST 2026
+[baseline/mbpp-val] 693 examples, 1-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 208/290 [00:00<00:00, 2040.86it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2146.68it/s]
+round 1: fixed 233/693; 233/693 solved so far (59s)
+round 2: fixed 15/460; 248/693 solved so far (40s)
+round 3: fixed 0/445; 248/693 solved so far (39s)
+[baseline/mbpp-val] pass rate 35.8%; repair rate by round {'1': 0.3362, '2': 0.3579, '3': 0.3579}; 2.3 min; wrote results/plan3/eval_baseline_mbpp-val.json
+=== eval baseline on mbpp Fri Dec  4 02:05:14 AM PST 2026
+[baseline/mbpp] 1483 examples, 1-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 244/290 [00:00<00:00, 2399.54it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2475.37it/s]
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+round 1: fixed 497/1483; 497/1483 solved so far (127s)
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+round 2: fixed 39/986; 536/1483 solved so far (94s)
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+round 3: fixed 2/947; 538/1483 solved so far (89s)
+[baseline/mbpp] pass rate 36.3%; repair rate by round {'1': 0.3351, '2': 0.3614, '3': 0.3628}; 5.2 min; wrote results/plan3/eval_baseline_mbpp.json
+=== eval baseline on humaneval Fri Dec  4 02:10:30 AM PST 2026
+[baseline/humaneval] 395 examples, 1-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  89%|████████▊ | 257/290 [00:00<00:00, 2556.94it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2617.91it/s]
+round 1: fixed 98/395; 98/395 solved so far (76s)
+round 2: fixed 6/297; 104/395 solved so far (62s)
+round 3: fixed 1/291; 105/395 solved so far (62s)
+[baseline/humaneval] pass rate 26.6%; repair rate by round {'1': 0.2481, '2': 0.2633, '3': 0.2658}; 3.3 min; wrote results/plan3/eval_baseline_humaneval.json
+Finished at Fri Dec  4 02:13:56 AM PST 2026

@@ -3,7 +3,7 @@
   "host": "cs001.hpc.coe",
   "config": {
     "name": "lora",
-    "model_id": "/home/019107920/models/Qwen2.5-Coder-0.5B-Instruct",
+    "model_id": "/home/USER/models/Qwen2.5-Coder-0.5B-Instruct",
     "load_in_4bit": false,
     "base_precision": "bf16",
     "lora_r": 16,

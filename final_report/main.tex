@@ -1,0 +1,968 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bbm}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+
+% ---- numbers that come from the final test runs ----
+\input{final_numbers.tex}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\begin{document}
+
+\title{Teaching a Half-Billion-Parameter Code Model to Repair Python Bugs:\\
+Fine-Tuning Methods, Sampled Retries, and Results Across Seeds%
+\thanks{All three authors were enrolled in CMPE 258 (Deep Learning), Fall 2026, at San Jos\'e State
+University. No one outside the class contributed to this work, and it has not been submitted to a
+conference or journal.}}
+
+\author{
+\IEEEauthorblockN{Neha Rao}
+\IEEEauthorblockA{Dept. of Computer Engineering\\
+San Jos\'e State University\\
+San Jose, CA, USA\\
+neha.rao@sjsu.edu}
+\and
+\IEEEauthorblockN{Abhinand Vijayakumar Binsu}
+\IEEEauthorblockA{Dept. of Computer Engineering\\
+San Jos\'e State University\\
+San Jose, CA, USA\\
+abhinandvijayakumar.binsu@sjsu.edu}
+\and
+\IEEEauthorblockN{Sai Bhavana Aluri}
+\IEEEauthorblockA{Dept. of Computer Engineering\\
+San Jos\'e State University\\
+San Jose, CA, USA\\
+saibhavana.aluri@sjsu.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+Small code models often cannot use the error message of a failing test. Given a buggy Python function
+and the test it fails, Qwen2.5-Coder-0.5B-Instruct hands back the same buggy code about a third of the
+time and fixes only 33\% of bugs on its first try. We build a training set by injecting small bugs (a
+wrong operator, an off-by-one boundary, a wrong variable) into correct MBPP solutions, keeping only bugs
+that a test catches, and fine-tune the model to turn \emph{(problem, buggy code, test feedback)} into
+fixed code. Fine-tuning roughly doubles first-try repair, as one would expect, so this paper focuses on
+three less obvious findings. First, retries are useless when the model is shown its own failed fix and
+decodes greedily: it repeats the same edit 80\% of the time, and two extra rounds lift repair only from
+67.4\% to 68.1\%. Sampling ten candidate fixes from the \emph{original} bug in each retry round removes this stall
+and lifts validation repair from 70\% to 92\%. Second, across ten fine-tuning methods (LoRA variants,
+DoRA, IA3, QLoRA, LoftQ, full fine-tuning and prompt tuning) and three training seeds, IA3 is the most
+accurate and the most stable on validation ($91.6\pm0.1$\%). It trains only 122,880 parameters (a 0.5\,MB adapter),
+uses the same memory as the other adapters and has one of the fastest retry passes. On held-out tests it repairs \IAmbpp\% of MBPP and \IAhe\% of
+HumanEval bugs. Third, because the same tests choose a candidate and grade it, we re-check accepted
+fixes against the reference solution on new inputs: about one retry fix in ten passes the tests without
+being correct, so we report first-try accuracy next to every with-retries number.
+\end{abstract}
+
+\begin{IEEEkeywords}
+automated program repair, parameter-efficient fine-tuning, LoRA, IA3, QLoRA, best-of-$N$ sampling,
+small language models
+\end{IEEEkeywords}
+
+% ============================================================
+\section{Introduction}
+Code models make small mistakes: an off-by-one range, a wrong comparison, the wrong variable
+returned. A developer fixes these by reading the failing test and changing a token or two. Prior
+work asks large models to do the same through prompting
+alone~\cite{chen2024selfdebug,madaan2023selfrefine,shinn2023reflexion}; the gains depend on the quality
+of the feedback and can be small once the extra sampling is counted~\cite{olausson2024selfrepair}.
+At 0.5B parameters the problem is sharper: the model often hands back the input unchanged, because a
+prompt changes what the model sees, not how it maps a failing assertion to the token that caused it.
+
+\textbf{Why a small model.} A 0.5B model runs on a laptop GPU, answers in a fraction of a second and
+can be fine-tuned many times over on one GPU, which is what a study of ten training methods and three
+seeds needs. It is also where self-repair fails most visibly, so there is room to measure what
+training adds. We use Qwen2.5-Coder-0.5B-Instruct~\cite{hui2024qwen}, a strong open code model of this
+size.
+
+\textbf{Approach.} We turn MBPP~\cite{austin2021mbpp} into a repair dataset by injecting bugs into
+correct solutions and keeping only the ones a test catches, so every training example comes with real
+test feedback and a known fix. We fine-tune the model to produce the fixed program, wrap it in a repair
+loop that can retry, and evaluate on held-out MBPP tasks and on HumanEval~\cite{chen2021codex}, a
+benchmark we never train on. Every choice in the final protocol is made on a validation split, and no test result is used to pick a
+model.
+
+\textbf{How the project unfolded.} Fine-tuning worked as expected: LoRA~\cite{hu2022lora} doubled
+first-try repair (33\% to 67--68\% on MBPP). The surprise was that our three-round repair loop added
+almost nothing (67.4\% to 68.1\%), which led us to study why retries stall. Fixing the retry design turned
+the extra rounds into the largest gain of the project. With the final protocol in place, we compared ten
+fine-tuning methods, retrained the four best with three seeds, measured what each costs, and checked
+how many retry fixes only pass because the tests are weak.
+
+\textbf{Main findings.}
+\begin{enumerate}
+\item \textbf{Retries need sampling from the original bug.} Greedy retries that show the model its own
+failed fix reach a fixed point and repeat it; sampling $N$ candidates per round from the original bug
+removes the stall (Section~\ref{sec:retries}).
+\item \textbf{IA3 is the method to pick.} Nine of ten methods land between 88.9\% and 91.7\%, so we
+decide on stability and cost: IA3 is the most accurate and the steadiest across seeds, trains 70 times
+fewer weights than LoRA and is cheap to serve
+(Sections~\ref{sec:methods}--\ref{sec:cost}).
+\item \textbf{About one retry fix in ten is a lucky fix.} Tests that select a fix cannot also certify
+it; a strict check against the reference solution measures how often they are fooled
+(Section~\ref{sec:lucky}).
+\end{enumerate}
+
+\textbf{Contributions.} (i) A mutation pipeline that turns MBPP into a repair dataset with real test
+feedback, including programs with two or three simultaneous bugs. (ii) A diagnosis of why multi-round
+repair stalls under greedy decoding, and a retry design validated one change at a time. (iii) A
+controlled comparison of ten fine-tuning methods on accuracy, seed stability and cost. (iv) A strict
+check for fixes that pass the tests without being correct. (v) Analyses of ensembling, of QLoRA's
+accuracy gap, of the remaining failures and of the cost of specialization, plus code and instructions to
+reproduce every number (Appendix~\ref{app:repro}).
+
+% ============================================================
+\section{Related Work}
+\textbf{Benchmarks and models.} HumanEval has 164 hand-written Python problems with unit
+tests~\cite{chen2021codex}; MBPP has 974 short problems with three assert-tests each~\cite{austin2021mbpp}.
+Qwen2.5-Coder provides a strong 0.5B instruction-tuned model~\cite{hui2024qwen}.
+
+\textbf{Self-repair.} Self-Debugging feeds execution results back to the model~\cite{chen2024selfdebug};
+Self-Refine and Reflexion add self-critique and written memory~\cite{madaan2023selfrefine,shinn2023reflexion}.
+Olausson et al.\ show that self-repair is bottlenecked by feedback quality and that sampling more
+initial programs is often a better use of compute~\cite{olausson2024selfrepair}, which matches what we
+see in Section~\ref{sec:retries}.
+
+\textbf{Learning to repair.} DeepFix~\cite{gupta2017deepfix}, neural machine translation of
+commits~\cite{tufano2019nmt}, Break-It-Fix-It~\cite{yasunaga2021bifi} and studies of code language
+models for repair~\cite{jiang2023impact} learn fixes from data; GenProg searches a patch space against
+tests~\cite{legoues2012genprog}. Our data comes from mutation testing~\cite{jia2011mutation}, whose
+mutants are a reasonable stand-in for real faults~\cite{just2014mutants}.
+
+\textbf{Sampling and selection.} Pass@$k$ estimates the chance that one of $k$ samples is
+correct~\cite{chen2021codex}; AlphaCode~\cite{li2022alphacode} and CodeT~\cite{chen2023codet} sample many
+programs and filter them with tests. Our retry rounds are a small, feedback-conditioned version of this idea.
+
+\textbf{Parameter-efficient fine-tuning.} LoRA trains low-rank updates to frozen
+weights~\cite{hu2022lora}; QLoRA keeps the base in 4-bit NF4~\cite{dettmers2023qlora}; LoftQ initializes
+LoRA to offset quantization error~\cite{li2024loftq}; DoRA splits each weight into magnitude and
+direction~\cite{liu2024dora}; IA3 learns per-channel scaling vectors~\cite{liu2022ia3}; prompt tuning
+learns soft input tokens~\cite{lester2021prompt}.
+
+% ============================================================
+\section{Data and Bug-Mutation Pipeline}
+\label{sec:data}
+\subsection{Splits and normalization}
+MBPP task IDs were split in order: 601--974 for training (374 tasks), 511--600 for validation (90),
+11--510 for testing (500), and 1--10 held back for the baseline's one-shot example. HumanEval (164 tasks)
+is an out-of-distribution test set. MBPP solutions are short (median five lines) and inconsistently
+formatted, so every solution was normalized with \code{ast.unparse}; a buggy and a correct program
+therefore differ only by the injected bug.
+
+\subsection{Sandbox}
+Code and tests run in an isolated process with a 3-second timeout (\code{sandbox.py}), which returns
+pass/fail and the Python error. Hangs are killed and reported as timeouts.
+
+\subsection{Mutations}
+From a correct program $P^\star$ with tests $T$, an AST mutator creates a buggy program $P=\mu(P^\star)$
+of one of three types (Table~\ref{tab:bugtypes}): \emph{operator} (e.g.\ $+\leftrightarrow-$,
+$<\leftrightarrow\le$, \code{and}$\leftrightarrow$\code{or}), \emph{boundary} ($\pm1$ on a range, index,
+slice or compared constant) and \emph{variable} (another in-scope name). A mutant is kept only if it
+fails at least one test; mutants that pass every test may be behaviorally identical to the original and
+would be mislabeled. \emph{Level-2} programs compose two or three individually failing mutations.
+Of 6,898 sampled training mutants, 92\% failed a test. A cap of three per task and bug type keeps a few
+tasks or one bug type from dominating, leaving 2,741 training examples (Table~\ref{tab:data}).
+
+\begin{table}[t]
+\centering
+\caption{One example of each bug type (original $\rightarrow$ buggy).}
+\label{tab:bugtypes}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Type & Change \\ \midrule
+Operator & \code{l * b * h} $\rightarrow$ \code{l * b + h} \\
+Boundary & \code{range(1, n + 1)} $\rightarrow$ \code{range(1, n)} \\
+Variable & \code{return result} $\rightarrow$ \code{return M} \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Repair dataset. Level 2 means two or three simultaneous bugs.}
+\label{tab:data}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Split & Tasks & Level 1 & Level 2 & Total \\ \midrule
+Train & 338 & 1,876 & 865 & 2,741 \\
+Validation & 84 & 482 & 211 & 693 \\
+MBPP test & 479 & 1,050 & 433 & 1,483 \\
+HumanEval test & 156 & 395 & -- & 395 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Feedback}
+The feedback string is the failing assertion plus the error and up to three stack frames, capped at
+500 characters (median 88). For example, a mutation of MBPP task 625 yields
+\emph{Failed test: \code{assert swap\_List([1,2,3])==[3,2,1]}, IndexError: list index out of range}.
+In the training data, 66\% of bugs first fail with \code{AssertionError} (a wrong answer with no
+traceback), so the model usually has to infer the location of the bug from the expected value.
+HumanEval's \code{check} functions were rewritten as \code{assert} statements so that both benchmarks
+share one sandbox and one feedback format. All prompts and targets fit within the 1,024-token training
+limit.
+
+% ============================================================
+\section{Technical Approach}
+\label{sec:method}
+\subsection{Repair loop with sampled retries}
+Let $\pi_\theta$ be the model, $x$ the problem statement and $\phi(P,T)$ the sandbox, which returns the
+feedback for program $P$. Round 1 is a single greedy fix,
+\begin{equation}
+P_1=\operatorname{extract}\big(\pi_\theta^{\text{greedy}}(x,P_0,f_0)\big),\quad f_0=\phi(P_0,T).
+\end{equation}
+If $P_1$ fails, rounds $k=2,3$ each draw $N$ samples with temperature $\tau$ and nucleus $p=0.95$,
+\emph{always conditioned on the original bug and its feedback}:
+\begin{equation}
+P_k^{(j)}\sim \pi_\theta^{\tau}(x,P_0,f_0),\qquad j=1,\dots,N.
+\end{equation}
+Candidates are deduplicated and run in the sandbox; the first one that passes all tests is accepted.
+A bug therefore gets at most $1+2N$ attempts. Fig.~\ref{fig:loop} and Algorithm~\ref{alg:loop}
+show the loop.
+Our first design (Section~\ref{sec:retries}) instead fed the \emph{latest} failed fix back into a greedy
+model; we keep that design as a reference point.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize, node distance=3mm and 4mm,
+  box/.style={draw=black!45, rounded corners=2pt, align=center, inner sep=3pt, minimum height=7mm, fill=white},
+  hl/.style={box, draw=blue!60!black, fill=blue!6},
+  arr/.style={-{Latex[length=1.6mm]}, black!60, semithick}]
+\node[box] (bug) {Buggy code $P_0$\\+ failing test $f_0$};
+\node[hl, right=of bug] (g) {Round 1\\greedy fix};
+\node[box, right=of g] (s) {Sandbox\\run tests};
+\node[box, right=of s, fill=green!6, draw=green!40!black] (ok) {Accept};
+\node[hl, below=6mm of g] (r) {Rounds 2--3\\$N$ samples from $P_0$};
+\draw[arr] (bug) -- (g);
+\draw[arr] (g) -- (s);
+\draw[arr] (s) -- node[above]{pass} (ok);
+\draw[arr] ([xshift=2mm]s.south) |- node[pos=0.3, right]{fail} ([yshift=1.5mm]r.east);
+\draw[arr] ([yshift=-1.5mm]r.east) -| ([xshift=-2mm]s.south);
+\draw[arr, dashed] (bug.south) |- (r.west);
+\end{tikzpicture}
+\caption{Repair loop. Round 1 is one greedy fix. Each retry round samples $N$ candidates from the
+original bug and its feedback (dashed), not from the last failed fix; the first candidate that passes
+all tests is accepted.}
+\label{fig:loop}
+\end{figure}
+
+\begin{algorithm}[t]
+\caption{Repair with sampled retries}
+\label{alg:loop}
+\small
+\begin{algorithmic}[1]
+\Require problem $x$, buggy program $P_0$, tests $T$, model $\pi_\theta$, $N$, $\tau$, rounds $K{=}3$
+\State $f_0 \gets \phi(P_0,T)$ \Comment{failing assertion and error}
+\State $P_1 \gets \operatorname{extract}(\pi_\theta^{\text{greedy}}(x,P_0,f_0))$
+\If{$\phi(P_1,T)=\text{pass}$} \Return $(P_1, 1)$ \EndIf
+\State $S \gets \{P_1\}$ \Comment{programs already tried}
+\For{$k=2,\dots,K$}
+  \For{$j=1,\dots,N$}
+    \State $P \gets \operatorname{extract}(\pi_\theta^{\tau,\,p=0.95}(x,P_0,f_0))$ \Comment{original bug}
+    \If{$P\notin S$}
+      \State $S\gets S\cup\{P\}$
+      \If{$\phi(P,T)=\text{pass}$} \Return $(P, k)$ \EndIf
+    \EndIf
+  \EndFor
+\EndFor
+\State \Return $(P_1, \infty)$ \Comment{not repaired}
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Training objective}
+Each example is $(x,P,f,P^\star)$. The loss is cross-entropy on the tokens $y_{1..m}$ of the fixed code
+only; the prompt tokens are masked:
+\begin{equation}
+\mathcal{L}(\theta)=-\frac{1}{|D|}\sum_{(x,P,f,P^\star)\in D}\frac{1}{m}\sum_{t=1}^{m}
+\log p_\theta\!\left(y_t\mid x,P,f,y_{<t}\right).
+\end{equation}
+
+\subsection{Methods compared}
+\label{sec:methodsdef}
+All methods start from the same model, data, prompts and loss, and differ only in which parameters are
+trained. Write a frozen linear layer as $h=W_0x$ with $W_0\in\mathbb{R}^{d\times k}$.
+
+\textbf{LoRA}~\cite{hu2022lora} learns a low-rank update,
+\begin{equation}
+h=W_0x+\tfrac{\alpha}{r}BAx,\qquad B\in\mathbb{R}^{d\times r},\;A\in\mathbb{R}^{r\times k},
+\end{equation}
+with $B$ initialized to zero so training starts from the base model. We use $r{=}16$, $\alpha{=}32$
+and dropout 0.05 on all seven projections (8.80M parameters), on the attention projections q, k, v, o
+only ($r{=}16$, 2.16M, or $r{=}64$, 8.65M, which matches the all-layer budget), or on the MLP only
+(6.64M). \textbf{DoRA}~\cite{liu2024dora} splits each weight into a magnitude and a direction and
+applies LoRA to the direction only,
+\begin{equation}
+W=m\odot\frac{W_0+BA}{\lVert W_0+BA\rVert_c},
+\end{equation}
+where $\lVert\cdot\rVert_c$ is the column-wise norm and $m$ is a learned vector (9.10M).
+\textbf{QLoRA}~\cite{dettmers2023qlora} stores $W_0$ as 4-bit NF4, $h=\operatorname{deq}(Q(W_0))x+\frac{\alpha}{r}BAx$,
+and \textbf{LoftQ}~\cite{li2024loftq} initializes $A,B$ to reduce the quantization error,
+$\min_{A,B}\lVert W_0-Q(W_0)-BA\rVert_F$.
+
+\textbf{IA3}~\cite{liu2022ia3} learns one scaling vector per adapted activation instead of a matrix:
+\begin{equation}
+k'=l_k\odot k,\qquad v'=l_v\odot v,\qquad h'=W_{\text{down}}\big(l_{f}\odot a\big),
+\end{equation}
+where $k,v$ are the key and value projections and $a$ is the input of the MLP down-projection. The
+vectors start at one, so training again starts from the base model. In Qwen2.5-0.5B, with 24 layers,
+key and value outputs of size 128 each and an MLP width of 4,864, this is $24\times(128+128+4864)=122{,}880$
+parameters, 0.025\% of the model. Because IA3 can only rescale features the base model already computes,
+it is a strongly restricted update.
+
+\textbf{Full fine-tuning} updates all 494M weights. \textbf{Prompt tuning}~\cite{lester2021prompt}
+prepends 20 learned embeddings $E\in\mathbb{R}^{20\times896}$ to the input (17,920 parameters) and
+leaves the model untouched.
+
+Learning rates were swept on validation for IA3 ($10^{-3}$ to $3\times10^{-2}$), full fine-tuning
+($5\times10^{-6}$ to $5\times10^{-5}$) and prompt tuning ($3\times10^{-3}$ to $3\times10^{-2}$); the
+LoRA-family methods use $2\times10^{-4}$, the usual setting. The final IA3 model uses
+$1.5\times10^{-3}$ for three epochs (Section~\ref{sec:epochs}).
+
+\subsection{Metrics}
+Let $r_i\in\{1,2,3,\infty\}$ be the round in which bug $i$ is fixed. We report the \textbf{first-try
+rate} $R_1$ and the \textbf{with-retries rate} $R_3$, where $R_k=\frac{1}{n}\sum_i\mathbbm{1}[r_i\le k]$.
+Every program in our test sets is buggy and every system always answers, so precision, recall and
+accuracy coincide; the repair rate is the natural metric and is a feedback-conditioned form of
+pass@$k$~\cite{chen2021codex}. Because the tests that select a candidate are the same tests that grade it,
+we also run a \textbf{strict check}. Let $\hat P_i$ be the accepted fix for bug $i$, $P_i^\star$ the
+reference solution and $U_i$ a set of new inputs made by perturbing the arguments in the task's test
+calls. The fix is a \emph{lucky fix} if it disagrees with the reference on any of them, and the lucky
+rate of a system is the share of its accepted retry fixes that are lucky:
+\begin{equation}
+\begin{aligned}
+\operatorname{lucky}_i&=\mathbbm{1}\big[\exists\,u\in U_i:\hat P_i(u)\neq P_i^\star(u)\big],\\
+L&=\frac{\sum_{i:\,1<r_i\le3}\operatorname{lucky}_i}{\big|\{i:1<r_i\le3\}\big|}.
+\end{aligned}
+\end{equation}
+Sampled results are averaged over three sampling seeds; finalists are also retrained with three
+training seeds (42, 43, 44).
+
+\subsection{Protocol}
+All choices in the final protocol (method, learning rate, retry design, temperature, $N$, final model)
+were made on the 693 validation bugs. The MBPP and HumanEval test sets had been used earlier: our first
+study reported its greedy results on them, the one-epoch default comes from that study, and an early
+sampled-retry setting was run on them once. The final-protocol test numbers were not used to choose
+anything. Training used batch size 1 with 16 gradient-accumulation steps, a cosine schedule with
+3\% warm-up, maximum length 1,024 and answer-only loss. Models are served in bf16 with up to 512 new tokens. Fine-tuned models use no repetition penalty; the
+base model uses 1.05, which suited it better on validation.
+Experiments ran on NVIDIA H100 NVL and A100 GPUs at the SJSU College of Engineering HPC through SLURM,
+with packages and weights staged offline; the timing numbers in Table~\ref{tab:cost} are from H100 runs.
+
+\subsection{Why we made these choices}
+\label{sec:why}
+\textbf{Injected bugs rather than collected ones.} Mutating correct programs gives, for every example,
+the exact fix, executable tests and a known bug type, at any scale we need. Mutants are a reasonable
+stand-in for real faults~\cite{just2014mutants}, though real bugs can be larger
+(Section~\ref{sec:discussion}).
+\textbf{Keeping only failing mutants.} A mutant that passes every test may behave exactly like the
+original; training on it would teach the model to ``fix'' correct code. Filtering costs 8\% of the
+samples.
+\textbf{Splitting by task.} The splits are by MBPP task, not by mutant, so the model never sees another
+bug in a test function during training.
+\textbf{Answer-only loss.} The prompt contains the buggy program, which differs from the answer by one
+or two tokens. Training on prompt tokens would mostly teach the model to reproduce its input, the
+failure we are trying to remove.
+\textbf{Sampling from the original bug.} Training pairs always start from a buggy program and its test
+feedback; a failed fix in the prompt is outside that distribution, while the original bug is exactly
+what the model was trained on (Section~\ref{sec:retries}).
+\textbf{$N{=}10$ and $\tau{=}1.6$.} Both were picked on validation: ten candidates per round beat five
+(91.7\% vs.\ 88.2\% for IA3) at about the same time per bug, because most bugs stop early, and the
+higher temperature gives more diverse candidates.
+\textbf{One epoch by default.} In our first study one epoch matched three for LoRA (68.3\% vs.\ 68.1\% on the
+MBPP test set) in 39\% of the time; IA3 is the exception, for the reason given in Section~\ref{sec:epochs}.
+\textbf{Three training seeds.} The top methods were less than 1\% apart (91.2\% to 91.7\%), about
+the size of seed noise, so a single run could not rank them.
+\textbf{Selection on validation only.} The method, the retry design, $\tau$, $N$ and the final model were
+all chosen on validation, so the final test numbers played no part in selection.
+
+% ============================================================
+\section{Results}
+
+\subsection{Starting point: fine-tuning}
+Our first study trained LoRA and QLoRA for three epochs and ran a three-round greedy loop that fed
+the latest attempt back to the model. As expected from prior work on learned repair, fine-tuning helps
+a great deal: LoRA raised MBPP repair from 36.3\% to 68.1\% and HumanEval-mutant repair from 26.6\% to
+72.4\% (paired McNemar $p<10^{-90}$ on MBPP), and the share of programs returned unchanged in round 1
+fell from 32.4\% to 2.5\%. The final IA3 model shows the same doubling on the held-out first try
+(Table~\ref{tab:test}). We treat this as the starting point rather than a finding; the rest of this
+section is about what happened next.
+
+\subsection{Why retries stalled, and how we fixed them}
+\label{sec:retries}
+In that loop, rounds 2 and 3 lifted LoRA only from 67.4\% to 68.1\%: of 484 programs still failing after round 1,
+round 2 fixed 11 and round 3 fixed none. Two effects explain this. First, with greedy decoding an
+unchanged prompt gives an unchanged answer, so once the model repeats its code the loop is at a fixed
+point; LoRA returned the same code for 80\% of round-2 failures. Second, the training pairs always go
+from a buggy program to a correct one, so a failed fix in the prompt is out of distribution, and the
+model tends to copy it back.
+
+We changed one thing at a time on validation (Fig.~\ref{fig:retrydesign}). Sampling a single candidate
+instead of decoding greedily helps a little (71.3\% to 72.0\%). Sampling five candidates from the
+latest fix or from the full history helps little more (72.3--72.7\%), but sampling five from the
+\emph{original} bug reaches 75.6\%: the original bug and its feedback are in-distribution, and a failed
+fix is a poor starting point. Raising the temperature then lifts the rate steadily (73.2\% at $\tau{=}0.7$
+to 80.8\% at $\tau{=}2.0$) because more diverse candidates cover more possible fixes. We stopped at
+$\tau{=}1.6$ because the pass at $\tau{=}2.0$ took 2.6 times as long (389\,s against 150\,s) for a gain
+from 78.9\% to 80.8\%. We then compared $\tau{=}1.0$ and $1.6$ for every trained model; $1.6$ was better for every
+trained model in Fig.~\ref{fig:methods} except prompt tuning, so trained models use $\tau{=}1.6$, and prompt
+tuning and the base model use $1.0$.
+Fig.~\ref{fig:tries} shows the outcome: with sampled retries, accuracy keeps rising as attempts are
+added, from 70.3\% with one attempt to 91.7\% with 21 for IA3, whereas the greedy loop gains only on its
+second attempt (69.0\% to 71.3\%) and is flat after that.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/retry_design.pdf}
+\caption{Retry design on validation (LoRA, one sampling seed). Blue bars sample five candidates per
+round from the original bug at $\tau\ge1.0$; the temperature is the main lever after that.}
+\label{fig:retrydesign}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/tries.pdf}
+\caption{Validation repair rate against the number of attempts allowed. Greedy retries stall after the
+second attempt; sampled retries keep adding fixes. The base model gains too, but ends at 77.9\% against 91.7\% for IA3.}
+\label{fig:tries}
+\end{figure}
+
+\subsection{Which fine-tuning method?}
+\label{sec:methods}
+Fig.~\ref{fig:methods} compares all methods under the final protocol ($N{=}10$, three sampling seeds).
+Three results stand out. (i) Every trained method except prompt tuning lands in a narrow band of
+88.9--91.7\% with retries and 65.7--70.4\% on the first try, so accuracy alone cannot
+pick a winner from one training run. (ii) Methods that train very few parameters do not lose accuracy:
+IA3 (0.12M) and attention-only LoRA (2.16M) are at the top, ahead of full fine-tuning (494M) and
+all-layer LoRA (8.8M). (iii) Prompt tuning, which only adds input tokens, closes about 60\% of the
+first-try gap between the base model and LoRA but reaches only 81.8\% with retries, against 90.4\% for
+LoRA. Retries narrow the differences: the base model is at 33.5\% against 70.3\% for IA3 on the first
+try, and at 77.9\% against 91.7\% with retries.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/methods.pdf}
+\caption{All methods on validation, first try (greedy) and with retries ($N{=}10$), averaged over three
+sampling seeds. One training seed per method.}
+\label{fig:methods}
+\end{figure}
+
+\subsection{Learning rate and number of epochs}
+\label{sec:epochs}
+The methods do not learn at the same speed (Fig.~\ref{fig:loss}). Attention LoRA reaches a training
+loss of about 0.01 within one epoch, and DoRA and full fine-tuning go down to about 0.005; IA3, which can
+only rescale existing features, falls more slowly and needs three epochs to reach 0.01. More epochs help
+IA3 but not LoRA or DoRA. In the
+greedy three-round loop on validation, LoRA peaks after the first epoch (69.3\%, then 66.8\% and 67.8\%)
+and DoRA declines the same way (70.7\%, 68.7\%, 68.4\%), a sign of overfitting to the 2,741 training
+pairs. IA3 at $1.5\times10^{-3}$ keeps improving (70.7\%, 72.7\%, 72.9\%), and with sampled retries
+($N{=}5$, $\tau{=}1.6$, one sampling seed) its third epoch reaches 88.5\% against 83.8\% for the first.
+Full fine-tuning gains from a second epoch in the greedy loop (64.7\% to 69.0\%) but loses with
+sampled retries (84.0\% to 79.7\% at $N{=}5$). We therefore train IA3 for three epochs and every other
+method for one. A lower training loss does not
+mean a better repairer here: DoRA and full fine-tuning fit the training set most closely but repair
+fewer validation bugs than IA3 and attention LoRA (Table~\ref{tab:cost}), which suggests that the more
+restricted updates act as a regularizer.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/loss.pdf}
+\caption{Training loss on the answer tokens, from the training logs (one point per 10 optimizer steps).
+Light lines are additional seeds. IA3 learns more slowly and is trained for three epochs; the other
+methods are trained for one.}
+\label{fig:loss}
+\end{figure}
+
+\subsection{Three training seeds}
+\label{sec:seeds}
+The top methods are less than 1\% apart, which is about the size of seed noise, so we
+retrained the four best with seeds 43 and 44 (Fig.~\ref{fig:seeds}, Table~\ref{tab:seeds}). IA3 has
+the highest mean and by far the smallest spread ($91.6\pm0.1$\% with retries, $70.2\pm0.2$\% first try).
+Attention-only LoRA r64, which ranked second with seed 42, drops to fourth ($90.0\pm1.2$\%): its
+seed-42 result was partly luck. Attention LoRA r16 comes close in mean (91.3\%) but varies far
+more on the first try ($\pm1.5$ vs.\ $\pm0.2$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/seeds.pdf}
+\caption{With-retries validation accuracy for each training seed (dots) and the mean (bar).
+IA3's three seeds lie between 91.4\% and 91.7\%.}
+\label{fig:seeds}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Finalists across three training seeds (validation, mean $\pm$ s.d.). Lucky: share of MBPP
+retry fixes that fail the strict check.}
+\label{tab:seeds}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & First try (\%) & With retries (\%) & Lucky (\%) \\ \midrule
+\textbf{IA3} & \textbf{70.2 $\pm$ 0.2} & \textbf{91.6 $\pm$ 0.1} & 9.7 \\
+Attention LoRA r16 & 67.0 $\pm$ 1.5 & 91.3 $\pm$ 0.3 & 8.6 \\
+DoRA & 69.0 $\pm$ 1.6 & 90.5 $\pm$ 0.3 & 9.6 \\
+Attention LoRA r64 & 68.0 $\pm$ 1.6 & 90.0 $\pm$ 1.2 & 9.2 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What each method costs, and why we chose IA3}
+\label{sec:cost}
+With accuracies this close, cost and stability decide. Table~\ref{tab:cost} lists, for every method,
+the trained parameters, the training time and peak memory on one H100, and the time of one
+with-retries pass over the validation set. Four points favor IA3. (i) \emph{Size}: it trains 70 times
+fewer weights than LoRA; the saved adapter is a 0.5\,MB file, so many task-specific adapters could be
+kept next to one base model. (ii) \emph{Memory}: training needs 1.30\,GB, the same as the other
+adapters, while full fine-tuning needs 9.29\,GB, seven times more, because it keeps gradients and
+optimizer state for every weight. (iii) \emph{Serving}: the retry pass, the part a user waits for,
+takes 231\,s, among the fastest of the adapters; DoRA and LoftQ take almost twice as long, because of
+DoRA's per-column normalization and LoftQ's 4-bit base. (iv) \emph{Stability}: its spread across seeds
+is the smallest (Section~\ref{sec:seeds}). IA3 is not the cheapest to \emph{train}: three epochs take
+20 minutes, twice as long as one epoch of attention LoRA. Training happens once and serving happens for
+every bug, so we accept that cost. Taken together, IA3 is our final single model.
+
+\begin{table}[t]
+\centering
+\caption{Cost and accuracy of each training method on one H100 NVL (one epoch unless noted). Retry
+time is seconds per validation pass (693 bugs, $N{=}10$); Val.\ is validation repair with retries
+(training seed 42).}
+\label{tab:cost}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & Trained & Train & Peak & Retry & Val. \\
+ & params & (min) & mem.\,(GB) & time (s) & (\%) \\ \midrule
+LoRA, all layers, r16 & 8.80M & 13.3 & 1.34 & 235 & 90.4 \\
+Attention LoRA, r16 & 2.16M & 10.1 & 1.22 & 271 & 91.2 \\
+Attention LoRA, r64 & 8.65M & 10.1 & 1.31 & 232 & 91.4 \\
+MLP LoRA, r16 & 6.64M & 9.0 & 1.31 & 236 & 89.6 \\
+DoRA, r16 & 9.10M & 22.5 & 1.61 & 446 & 90.7 \\
+\textbf{IA3 (3 epochs)} & \textbf{0.12M} & 20.0 & 1.30 & 231 & \textbf{91.7} \\
+QLoRA, r16 & 8.80M & 17.4 & 1.19 & 300$^\dagger$ & 88.9 \\
+LoftQ, r16 & 8.80M & 17.4 & 1.19 & 431 & 90.2 \\
+Full fine-tuning & 494.0M & 7.2 & 9.29 & 164 & 89.9 \\
+Prompt tuning & 0.02M & 5.8 & 1.19 & 141 & 81.8 \\ \bottomrule
+\multicolumn{6}{@{}l}{\footnotesize $^\dagger$QLoRA adapter served on the 16-bit base (Section~\ref{sec:qlora}).}
+\end{tabular}
+\end{table}
+
+\subsection{Lucky fixes}
+\label{sec:lucky}
+Retries pick the first candidate that passes the visible tests. With three asserts per MBPP task, a
+candidate can pass by special-casing them, for example by returning the right value for the tested
+inputs only. To measure this, the strict check (Section~\ref{sec:method}) builds new inputs from each
+task's test calls by changing one argument at a time: numbers are shifted by $+1$, $-1$ and $+2$,
+booleans are negated, and strings, lists and tuples are shortened at either end or reversed (at most
+30 inputs per task). Inputs on which the reference raises an exception are skipped, as are tasks whose
+test calls cannot be parsed, and a timeout is not counted against the fix. A fix that disagrees with the
+reference on any remaining input counts as lucky.
+
+Under this check, 9.7\% of IA3's retry fixes on validation and \IAmbpplucky\% on the MBPP test are lucky,
+against 15.6\% for the base model. The other finalists are similar (8.6--9.6\%, Table~\ref{tab:seeds}).
+Round-1 greedy fixes are far cleaner: only about 1\% fail the strict check. Lucky fixes therefore come
+from the selection step, not from the model's usual behavior: the more candidates are tried, the more
+likely it is that one of them fits the tests without fitting the task. Counting lucky fixes as failures
+lowers IA3's MBPP with-retries rate from \IAmbpp\% to about 86.5\% and changes no ranking. Because of
+this effect we report the first-try rate, which involves no selection, next to every with-retries
+number, and we read with-retries numbers as an upper bound for a user who has only the visible tests.
+
+\subsection{Confirming the choice on held-out tests}
+\label{sec:test}
+Table~\ref{tab:test} reports the final protocol on the test sets. These runs were made after the retry
+design, $\tau$ and $N$ were fixed on validation, and they serve as a check on the choices above rather
+than as a separate finding. IA3 is averaged over
+three training seeds and three sampling seeds each. On MBPP, IA3 raises first-try repair from 33.2\% to
+\IAmbppfirst\% and with-retries repair from 73.4\% to \IAmbpp\%; on HumanEval, whose problems differ in
+style from the training data, from 24.8\% to \IAhefirst\% and from 76.8\% to \IAhe\%. Attention-only LoRA
+(seed 42 only) scores higher on both sets. Against IA3's own seed-42 run the difference is small on MBPP
+(89.8\% against 89.0\%) and larger on HumanEval (92.7\% against 91.0\%), so on the test sets IA3 is close
+to attention LoRA but not ahead of it. We keep IA3 because it leads on validation in accuracy and
+stability (Section~\ref{sec:seeds}) and needs 18 times fewer trainable parameters; switching to the test
+winner would be selecting on the test set. Fig.~\ref{fig:journey} summarizes how each step contributes on MBPP.
+
+\begin{table}[t]
+\centering
+\caption{Held-out test results (\%). $N{=}10$; mean over three sampling seeds. IA3 is also averaged
+over three training seeds. The ensemble shares $N{=}10$ samples across three adapters.}
+\label{tab:test}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{MBPP (1,483)} & \multicolumn{2}{c}{HumanEval (395)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+System & First & Retries & First & Retries \\ \midrule
+Base model & 33.2 & 73.4 & 24.8 & 76.8 \\
+Attention LoRA r16 & 67.5 & 89.8 & 70.6 & 92.7 \\
+\textbf{IA3} (3 seeds) & \IAmbppfirst & \IAmbpp{} \small$\pm$\IAmbppsd & \IAhefirst & \IAhe{} \small$\pm$\IAhesd \\
+Ensemble (3 seeds) & \IAmbppfirst & \ENSmbpp & \IAhefirst & \ENShe \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/journey.pdf}
+\caption{MBPP test repair at each step (values from Table~\ref{tab:test}). Fine-tuning and sampled retries each help on their own and
+add up when combined; ensembling adds a little more.}
+\label{fig:journey}
+\end{figure}
+
+% ============================================================
+\section{Further Analyses}
+\subsection{Ensembling adapters}
+Because the finalists are adapters on one frozen base, they can share a retry budget: round 1 uses IA3's
+greedy fix, and each retry round draws four samples from IA3, three from attention LoRA and three from
+DoRA. The ensemble reaches 92.8\% on validation and \ENSmbpp\% / \ENShe\% on the MBPP / HumanEval tests
+(three training seeds), against 91.7\% and \IAmbpp\% / \IAhe\% for IA3 alone. The ensemble costs about
+2.4 times the inference time of one model. A control separates diversity from extra attempts: pooling
+two independent $N{=}10$ sampling runs of IA3 \emph{alone}, which costs twice the time of one run,
+repairs 94.0\% on validation, more than the three-model ensemble. Trying more candidates from one model
+therefore helps more than model diversity does.
+
+\subsection{Where the model still fails}
+Table~\ref{tab:breakdown} breaks down IA3 on validation. Bugs whose test fails with a wrong answer
+(\code{AssertionError}) are the hardest, because the feedback names the expected value but not the
+location; crashes such as \code{IndexError} and \code{TypeError} point at the faulty line and are fixed
+95--99\% of the time. Programs with two or three bugs are harder on the first try (58--65\% vs.\ 74\%),
+but retries recover most of the gap. Length matters less than in our first study: the hardest bucket is
+four to six lines, not the longest programs. About three quarters of the remaining
+failures are wrong-answer bugs, which suggests better use of the expected value, rather than line-level patching, as the next step.
+
+\begin{table}[t]
+\centering
+\caption{IA3 on validation by bug property (\%, $N{=}10$, three sampling seeds).}
+\label{tab:breakdown}
+\begin{tabular}{@{}lrcc@{}}
+\toprule
+Group & Bugs & First try & With retries \\ \midrule
+\multicolumn{4}{@{}l}{\emph{Error raised by the bug}} \\
+\quad AssertionError (wrong answer) & 448 & 66.1 & 90.0 \\
+\quad TypeError & 118 & 82.2 & 94.6 \\
+\quad IndexError & 61 & 73.8 & 99.5 \\
+\quad Timeout (infinite loop) & 20 & 45.0 & 83.3 \\
+\multicolumn{4}{@{}l}{\emph{Number of mutations}} \\
+\quad One & 482 & 73.7 & 93.8 \\
+\quad Two & 139 & 64.7 & 86.1 \\
+\quad Three & 72 & 58.3 & 88.4 \\
+\multicolumn{4}{@{}l}{\emph{Function body length}} \\
+\quad 1--3 lines & 166 & 72.9 & 91.8 \\
+\quad 4--6 lines & 216 & 64.8 & 86.3 \\
+\quad 7--9 lines & 96 & 72.9 & 98.6 \\
+\quad 10+ lines & 215 & 72.6 & 94.0 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{QLoRA revisited}
+\label{sec:qlora}
+In the first study QLoRA trailed LoRA on MBPP (65.0\% against 68.1\%, $p=0.003$, one seed). With three
+seeds at one epoch the gap shrinks ($66.3\pm0.9$\% against $67.9\pm0.4$\%). Swapping base precisions
+locates the cost: the QLoRA adapter served on the 16-bit base scores 68.0\% on MBPP, level with LoRA,
+while the LoRA adapter served on the 4-bit base drops to 64.8\%. The loss comes from running on 4-bit
+weights at inference, not from training on them. At 0.5B parameters QLoRA saves only about 0.15~GB of
+training memory and is slower, so it is useful only when 16-bit weights do not fit, and an adapter
+trained with QLoRA can still be deployed on the 16-bit base.
+
+\subsection{The cost of specialization}
+\label{sec:spec}
+Repair training can damage from-scratch code writing. On HumanEval generation (pass@1, greedy),
+the base model solves 52.4\%; all-layer LoRA falls to 7.9\% and attention LoRA r16 to 11.6\%, mostly
+because they return the empty function stub they were given, as if it were code to repair. IA3 keeps
+this skill intact (\IAgen\%, mean of three seeds), likely because it only rescales existing
+activations. One IA3 model can therefore both write and repair code.
+
+% ============================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+\textbf{Why sampling from the original bug works.} The model was trained on one kind of input: a buggy
+program and the feedback of its first failing test. Showing it its own failed fix is a different kind
+of input, and greedy decoding turns that mismatch into a fixed point. Sampling from the original bug
+keeps every attempt in distribution and spends the retry budget on diversity. This matches Olausson et
+al.~\cite{olausson2024selfrepair}, who find that drawing more independent samples is often a better use
+of compute than repairing a failed one, and the best-of-$N$ filtering of AlphaCode and
+CodeT~\cite{li2022alphacode,chen2023codet}.
+
+\textbf{Why a restricted update wins.} With 2,741 training pairs, methods that can change many weights
+fit the training set more closely (Fig.~\ref{fig:loss}) and start to overfit after one epoch, while IA3,
+which can only rescale features the base model already computes, keeps improving for three epochs and
+ends as the most accurate and least seed-sensitive method. The same restriction explains why IA3 keeps
+the base model's code-writing skill when LoRA loses it (Section~\ref{sec:spec}). For small datasets of
+small edits, a smaller hypothesis space appears to be an advantage, not a compromise.
+
+\textbf{Tests select and grade.} Retries choose a candidate with the same tests that grade it, so
+with-retries numbers are an upper bound on what a user with only those tests would get, and about one
+retry fix in ten is a lucky fix. We therefore report first-try accuracy, which involves no selection,
+next to every with-retries number. \textbf{Inference cost.} $N{=}10$ means up to 21 generations per bug;
+on an H100 a validation pass takes about 4 minutes for IA3 against 1.5 minutes for greedy repair.
+\textbf{Synthetic bugs.} Mutants are smaller and more local than many real faults~\cite{just2014mutants},
+so our rates describe local bugs with a failing test. \textbf{Scope.} One 0.5B model, Python only, and
+benchmarks the base model may have seen during pretraining; all systems share that base.
+\textbf{Seeds.} Only the four finalists were retrained with three seeds; other methods have one
+training seed, so differences of less than 1\% between them are not meaningful.
+
+% ============================================================
+\section{Conclusion}
+We set out to teach a small, half-billion-parameter code model to fix Python bugs using the message of
+a failing test. Fine-tuning on injected bugs doubles how often it fixes a bug on the first try, which is
+what one would expect. Three findings go beyond that.
+
+\textbf{Retries need sampling from the original bug.} Giving the model more tries only helps if each try
+starts again from the original bug and several different fixes are sampled. Showing the model its own
+failed fix makes it repeat the same mistake 80\% of the time. With ten samples per retry round, the share
+of validation bugs fixed by IA3 rises from 70\% with one attempt to 92\% with 21.
+
+\textbf{IA3 is the method to pick.} Nine of ten fine-tuning methods finish between 88.9\% and
+91.7\%, so the choice comes down to stability and cost. IA3 is the most accurate and the
+most consistent across training runs on validation ($91.6\pm0.1$\%), trains only 122,880 numbers that fit in a 0.5\,MB
+file, needs no more memory than the other adapters and is among the fastest to serve. On the held-out
+tests it repairs \IAmbpp\% of MBPP and \IAhe\% of HumanEval bugs, close to attention LoRA.
+
+\textbf{Check what the tests accept.} When the same tests choose and grade a fix, about one accepted
+retry fix in ten is right only for the tested inputs. With-retries numbers should therefore always be
+reported next to first-try numbers, and checked on new inputs where a reference exists.
+
+\textbf{Future work.} Training on the model's own successful retries (rejection-sampling fine-tuning)
+to raise first-try accuracy, so that fewer samples are needed; using hidden tests or the strict check to
+select candidates instead of only grading them; bugs written by models or collected from real projects;
+and larger base models.
+
+% ============================================================
+\section*{Team Contributions}
+\noindent{\footnotesize
+\begin{tabular}{@{}p{0.25\columnwidth}p{0.70\columnwidth}@{}}
+\toprule
+Member & Deliverables \\ \midrule
+Neha Rao & Evaluation harness (batched multi-round loop, feedback re-injection, unchanged-code
+detection), prompts and code extraction, HumanEval mutation and generate-then-repair mode,
+prompt-only baseline, results tables and figures, report writing. \\
+Abhinand Vijayakumar Binsu & MBPP bug-mutation pipeline (AST mutators, Level-2 composition,
+sandbox filtering, feedback cleaning), sandbox, SLURM scripts and offline HPC environment, dataset
+exploration and token-length study. \\
+Sai Bhavana Aluri & LoRA/QLoRA training (loss masking, NF4 setup) and SLURM training jobs, dataset
+validation, round and error diagnostics, statistical testing, one-epoch ablation. \\ \bottomrule
+\end{tabular}}
+
+\section*{Additional Information}
+\textbf{Source code.} All code we wrote is at
+\url{https://github.com/Abhinand-VB/llm_fine_tuning_for_python_bug_repair}. The repository root holds
+the original pipeline (\code{src/}, \code{configs/}, \code{slurm/}); the later experiments are in
+\code{extension/retry\_experiment} (sampled retries, ensembles, lucky-fix check),
+\code{extension/bug\_repair\_methods} (the ten training methods) and \code{extension/final\_seeds}
+(seed retraining), each with its configurations, SLURM scripts, result files and logs. The three final
+IA3 adapters (0.5\,MB each) are included; the other adapters (about 16\,GB) are kept on the HPC.
+Appendix~\ref{app:repro} gives step-by-step instructions to reproduce every number.
+\textbf{Open-source software and data.} PyTorch, Hugging Face Transformers, PEFT (0.21.3), TRL,
+Accelerate, bitsandbytes and Datasets; matplotlib for figures. The model is Qwen2.5-Coder-0.5B-Instruct
+from Hugging Face~\cite{hui2024qwen}; the data are MBPP~\cite{austin2021mbpp} and
+HumanEval~\cite{chen2021codex}.
+\textbf{Contributors outside the class.} None; the work has not been submitted for publication.
+\textbf{Computing.} SJSU College of Engineering HPC (NVIDIA H100 NVL and A100 GPUs).
+\textbf{AI assistance.} AI assistants were used to help draft text, debug code and check citations;
+every reported number was produced by our own scripts.
+
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{99}
+\bibitem{chen2024selfdebug} X. Chen, M. Lin, N. Sch\"arli, and D. Zhou, ``Teaching large language models to self-debug,'' in \emph{Proc. ICLR}, 2024.
+\bibitem{madaan2023selfrefine} A. Madaan \emph{et al.}, ``Self-Refine: Iterative refinement with self-feedback,'' in \emph{Proc. NeurIPS}, 2023.
+\bibitem{shinn2023reflexion} N. Shinn, F. Cassano, A. Gopinath, K. Narasimhan, and S. Yao, ``Reflexion: Language agents with verbal reinforcement learning,'' in \emph{Proc. NeurIPS}, 2023.
+\bibitem{olausson2024selfrepair} T. X. Olausson, J. P. Inala, C. Wang, J. Gao, and A. Solar-Lezama, ``Is self-repair a silver bullet for code generation?'' in \emph{Proc. ICLR}, 2024.
+\bibitem{hui2024qwen} B. Hui \emph{et al.}, ``Qwen2.5-Coder technical report,'' arXiv:2409.12186, 2024.
+\bibitem{austin2021mbpp} J. Austin \emph{et al.}, ``Program synthesis with large language models,'' arXiv:2108.07732, 2021.
+\bibitem{chen2021codex} M. Chen \emph{et al.}, ``Evaluating large language models trained on code,'' arXiv:2107.03374, 2021.
+\bibitem{hu2022lora} E. J. Hu \emph{et al.}, ``LoRA: Low-rank adaptation of large language models,'' in \emph{Proc. ICLR}, 2022.
+\bibitem{gupta2017deepfix} R. Gupta, S. Pal, A. Kanade, and S. Shevade, ``DeepFix: Fixing common C language errors by deep learning,'' in \emph{Proc. AAAI}, 2017, pp. 1345--1351.
+\bibitem{tufano2019nmt} M. Tufano \emph{et al.}, ``An empirical study on learning bug-fixing patches in the wild via neural machine translation,'' \emph{ACM Trans. Softw. Eng. Methodol.}, vol. 28, no. 4, pp. 1--29, 2019.
+\bibitem{yasunaga2021bifi} M. Yasunaga and P. Liang, ``Break-It-Fix-It: Unsupervised learning for program repair,'' in \emph{Proc. ICML}, 2021.
+\bibitem{jiang2023impact} N. Jiang, K. Liu, T. Lutellier, and L. Tan, ``Impact of code language models on automated program repair,'' in \emph{Proc. ICSE}, 2023, pp. 1430--1442.
+\bibitem{legoues2012genprog} C. Le Goues, T. Nguyen, S. Forrest, and W. Weimer, ``GenProg: A generic method for automatic software repair,'' \emph{IEEE Trans. Softw. Eng.}, vol. 38, no. 1, pp. 54--72, 2012.
+\bibitem{jia2011mutation} Y. Jia and M. Harman, ``An analysis and survey of the development of mutation testing,'' \emph{IEEE Trans. Softw. Eng.}, vol. 37, no. 5, pp. 649--678, 2011.
+\bibitem{just2014mutants} R. Just \emph{et al.}, ``Are mutants a valid substitute for real faults in software testing?'' in \emph{Proc. FSE}, 2014, pp. 654--665.
+\bibitem{li2022alphacode} Y. Li \emph{et al.}, ``Competition-level code generation with AlphaCode,'' \emph{Science}, vol. 378, no. 6624, pp. 1092--1097, 2022.
+\bibitem{chen2023codet} B. Chen \emph{et al.}, ``CodeT: Code generation with generated tests,'' in \emph{Proc. ICLR}, 2023.
+\bibitem{dettmers2023qlora} T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer, ``QLoRA: Efficient finetuning of quantized LLMs,'' in \emph{Proc. NeurIPS}, 2023.
+\bibitem{li2024loftq} Y. Li \emph{et al.}, ``LoftQ: LoRA-fine-tuning-aware quantization for large language models,'' in \emph{Proc. ICLR}, 2024.
+\bibitem{liu2024dora} S.-Y. Liu \emph{et al.}, ``DoRA: Weight-decomposed low-rank adaptation,'' in \emph{Proc. ICML}, 2024.
+\bibitem{liu2022ia3} H. Liu \emph{et al.}, ``Few-shot parameter-efficient fine-tuning is better and cheaper than in-context learning,'' in \emph{Proc. NeurIPS}, 2022.
+\bibitem{lester2021prompt} B. Lester, R. Al-Rfou, and N. Constant, ``The power of scale for parameter-efficient prompt tuning,'' in \emph{Proc. EMNLP}, 2021.
+\end{thebibliography}
+
+% ============================================================
+% Supplementary material (not counted toward the page limit)
+\clearpage
+\onecolumn
+\appendices
+\section{Reproducing Our Results}
+\label{app:repro}
+This appendix is supplementary material. It explains how to rerun every experiment in the paper from
+the public repository. Paths are relative to the repository root. Most commands were run as SLURM jobs on
+the SJSU CoE HPC; each \code{sbatch} file in the repository contains the exact \code{python} command it
+runs. Sampled results depend on the GPU, batching and library versions, so a rerun should match our
+numbers closely but not exactly. The adapters of the non-final methods (about 16\,GB) are not in the
+repository; retraining one from its configuration file takes 6--23 minutes on an H100.
+
+\subsection{What is where}
+{\small
+\begin{tabular}{@{}p{0.33\textwidth}p{0.62\textwidth}@{}}
+\toprule
+Folder & Contents \\ \midrule
+\code{src/}, \code{configs/}, \code{slurm/} & Original pipeline: bug mutation (\code{mutate.py}),
+HumanEval mutants (\code{data.py}), LoRA/QLoRA training (\code{train.py}), greedy repair loop
+(\code{evaluate.py}), analysis (\code{analyze.py}). \\
+\code{extension/bug\_repair\_methods/} & Extended \code{src/} (adds IA3, DoRA, LoftQ, prompt tuning and
+full fine-tuning to \code{train.py}; the \code{mbpp-val} split and \code{--system full} to the
+evaluator), configurations for the ten methods (\code{configs/methods}, \code{configs/plan3},
+\code{configs/fix}), SLURM scripts, result files and training logs. Use this \code{src/} for every
+experiment after Section~\ref{sec:retries}; the root \code{src/} lacks these options. \\
+\code{extension/retry\_experiment/} & Sampled-retry evaluator (\code{retry\_eval.py}, which also runs
+the lucky-fix check), ensemble evaluator (\code{ensemble\_eval.py}), aggregation of test results
+(\code{aggregate\_test.py}), SLURM scripts and all retry, ensemble and test result files. \\
+\code{extension/final\_seeds/} & Configurations, SLURM script and results for retraining the four
+finalists with seeds 43 and 44; IA3 adapters for seeds 43 and 44. \\
+\bottomrule
+\end{tabular}}
+
+\subsection{Environment}
+\begin{itemize}
+\item Python 3.12 (\code{module load python3/3.12.12} on the HPC) and a virtual environment with the
+packages in \code{requirements.txt}: \code{bash slurm/setup\_env.sh} where the machine has internet, or
+\code{bash slurm/setup\_offline.sh} from pre-downloaded wheels (see \code{docs/HPC\_SETUP.md}). The
+requirements are not version-pinned; our runs used torch 2.7.1 (CUDA 12.6), Transformers 5 and PEFT
+0.21.3, and we recommend pinning these when reproducing.
+\item Model: \code{Qwen/Qwen2.5-Coder-0.5B-Instruct}, downloaded once by \code{setup\_env.sh}. Every job
+sets \code{MODEL\_PATH} to a local copy, \code{HF\_HUB\_OFFLINE=1} and
+\code{TOKENIZERS\_PARALLELISM=false}, because compute nodes have no internet.
+\item Hardware: one GPU per job. Timing numbers in Table~\ref{tab:cost} are from an NVIDIA H100 NVL
+(\code{--partition=nsfq --gres=gpu:h100:1}); the epoch study ran on A100-40GB
+(\code{--partition=gpuqs --gres=gpu:a100:1}). Any GPU with 16\,GB is enough for every method.
+\item Folder layout: the extension scripts were run with the three extension folders directly in the
+home folder, next to the repository, and some paths in \code{ensemble\_eval.py},
+\code{aggregate\_test.py} and the \code{sbatch} files refer to \code{\textasciitilde/bug\_repair\_methods},
+\code{\textasciitilde/retry\_experiment} and \code{\textasciitilde/final\_seeds}. Recreate that layout
+with symbolic links before running them:
+\end{itemize}
+{\footnotesize
+\begin{verbatim}
+R=~/llm_fine_tuning_for_python_bug_repair
+git clone https://github.com/Abhinand-VB/llm_fine_tuning_for_python_bug_repair $R
+cd $R && bash slurm/setup_env.sh
+for d in bug_repair_methods retry_experiment final_seeds; do ln -s $R/extension/$d ~/$d; done
+\end{verbatim}}
+
+\subsection{Steps}
+\textbf{1. Build the datasets} (CPU, Linux or macOS because of the process sandbox). \code{mutate.py}
+downloads MBPP and writes the training, validation and test mutants (2,741 / 693 / 1,483); \code{data.py}
+writes the 395 HumanEval mutants and needs \code{data/raw/HumanEval.jsonl.gz} in place. The random seed
+is 258. Copy or link \code{data/processed} into each extension folder that reads it.
+{\footnotesize
+\begin{verbatim}
+python src/mutate.py      # data/processed/{train,validation,test}.jsonl
+python src/data.py        # data/processed/humaneval_mutants.jsonl
+\end{verbatim}}
+
+\textbf{2. Train the ten methods} (from \code{extension/bug\_repair\_methods}). Each configuration file
+fully specifies a run; \code{methods\_run.sbatch} trains and then evaluates greedily.
+{\footnotesize
+\begin{verbatim}
+# DoRA; likewise loftq, ia3_lr*, prompt_lr*, full_lr*
+CONFIG=configs/methods/dora.json sbatch slurm/methods_run.sbatch
+# which runs:
+#   python src/train.py --config configs/methods/dora.json --max-steps -1 --output-dir adapters/dora
+# final IA3 (3 epochs, one checkpoint per epoch):
+CONFIG=configs/fix/ia3_lr05_s42.json sbatch slurm/fix.sbatch
+\end{verbatim}}
+The LoRA variants (all layers, attention r16/r64, MLP r16) and QLoRA use the root configurations in
+\code{configs/ext/} through \code{bash slurm/run\_ext.sh configs/ext/<name>.json}. Learning-rate sweeps
+use the \code{*\_lr*} configurations with \code{EVAL=0}. The epoch study (Section~\ref{sec:epochs}) is
+\code{slurm/plan3.sbatch} and \code{slurm/fix.sbatch}, which score every epoch's checkpoint on validation.
+
+\textbf{3. Sampled retries on validation} (from \code{extension/retry\_experiment}). An \emph{arm} is
+written \code{rep\_penalty:start:temperature:N}, where \code{start} is \code{orig} (the original bug),
+\code{last} (the last failed fix) or \code{hist} (both). Round 1 is always greedy.
+{\footnotesize
+\begin{verbatim}
+sbatch retry.sbatch --system lora \
+       --adapter ~/bug_repair_methods/adapters/fix/ia3_lr05_s42/epoch3 \
+       --eval-set mbpp-val --seeds 0,1,2 --arms "1.0:orig:1.6:5 1.0:orig:1.6:10" \
+       --out results/n10_ia3.json
+sbatch retry.sbatch --system baseline --eval-set mbpp-val --seeds 0,1,2 \
+       --arms "1.05:orig:1.0:5 1.05:orig:1.0:10" --out results/n10_base.json
+\end{verbatim}}
+The retry-design study (Fig.~\ref{fig:retrydesign}) uses the same script with the arms listed in the
+\code{arm} field of \code{results/val\_lora.json} and \code{results/val\_lora\_ext.json}; the remaining
+methods use \code{n10rest.sbatch} (\code{--arms "1.0:orig:<T>:10"}, $T{=}1.6$, or 1.0 for prompt tuning).
+
+\textbf{4. Seed retraining} (from \code{extension/final\_seeds}), then validation with retries as in step 3:
+{\footnotesize
+\begin{verbatim}
+# 8 configurations: 4 finalists x seeds 43 and 44
+CONFIG=configs/ia3_lr05_s43.json sbatch -J tr-ia3_lr05_s43 train.sbatch
+\end{verbatim}}
+
+\textbf{5. Held-out tests} (from \code{extension/retry\_experiment}), once per training seed and test set:
+{\footnotesize
+\begin{verbatim}
+# IA3 seed 43 on MBPP; likewise --eval-set humaneval and the other seeds
+sbatch retry.sbatch --system lora --adapter ~/final_seeds/adapters/ia3_lr05_s43/epoch3 \
+       --eval-set mbpp --seeds 0,1,2 --arms "1.0:orig:1.6:10" \
+       --out results/final_ia3_s43-mbpp.json
+ENS_SEED=43 sbatch ensemble.sbatch --mixes "ia3=4,attn=3,dora=3" --eval-set mbpp \
+       --out results/ens_s43-mbpp.json
+python aggregate_test.py     # prints the test-table numbers and the lucky-fix rate
+\end{verbatim}}
+The lucky-fix check runs automatically inside \code{retry\_eval.py} and \code{ensemble\_eval.py} on MBPP;
+its counts are stored as \code{strict\_fail\_round1} and \code{strict\_fail\_retry} (failures, checked) in
+every result row. HumanEval generation from scratch (Section~\ref{sec:spec}) is
+\code{python src/evaluate.py --system lora --adapter <adapter> --eval-set humaneval-gen --close-block}
+(through \code{slurm/closed\_eval.sbatch}).
+
+\textbf{6. Figures and tables.} \code{final\_report/make\_figs.py} draws every figure from the numbers in
+the result files; the training-loss figure reads the \code{log\_history} saved in each
+\code{train\_*.json}.
+
+\subsection{Final configuration}
+{\small
+\begin{tabular}{@{}p{0.30\textwidth}p{0.65\textwidth}@{}}
+\toprule
+Setting & Value \\ \midrule
+IA3 & key, value and MLP down-projection; 122,880 parameters; \code{configs/fix/ia3\_lr05\_s42.json} \\
+Optimization & learning rate $1.5\times10^{-3}$, cosine schedule, 3\% warm-up, 3 epochs, batch 1 with 16
+accumulation steps, maximum length 1,024, bf16, loss on the answer only (TRL \code{SFTTrainer}) \\
+Seeds & training 42, 43, 44; sampling 0, 1, 2 \\
+Prompt & zero-shot chat prompt with problem, buggy code and feedback (one-shot for the base model) \\
+Repair loop & round 1 greedy; rounds 2--3 sample $N{=}10$ fixes from the original bug at
+$\tau{=}1.6$, top-$p$ 0.95, repetition penalty 1.0 (1.05 and $\tau{=}1.0$ for the base model), at most
+512 new tokens; duplicates removed; first passing candidate accepted \\
+Sandbox & separate process, 3\,s timeout per program \\
+\bottomrule
+\end{tabular}}
+
+\subsection{Where each result is stored}
+{\small
+\begin{tabular}{@{}p{0.33\textwidth}p{0.62\textwidth}@{}}
+\toprule
+Result & File(s), under \code{extension/} unless noted \\ \midrule
+Dataset sizes (Table~\ref{tab:data}) & \code{data/processed/*.jsonl} (root), \code{exploration/mutation\_stats.json} \\
+First study (greedy loop) & \code{results/eval\_\{baseline,lora,qlora\}\_*.json} (root) \\
+Retry design (Fig.~\ref{fig:retrydesign}) & \code{retry\_experiment/results/val\_\{lora,baseline\}\{,\_ext\}.json} \\
+Ten methods (Fig.~\ref{fig:methods}) & \code{retry\_experiment/results/n10\_*.json} \\
+Epoch study (Section~\ref{sec:epochs}) & \code{bug\_repair\_methods/results/\{plan3,fix\}/eval\_*.json}, \code{retry\_experiment/results/cand\_reg\_*.json} \\
+Training cost and loss (Table~\ref{tab:cost}, Fig.~\ref{fig:loss}) & \code{bug\_repair\_methods/results/methods/train\_*.json}, \code{final\_seeds/results/train\_*.json}, \code{results/ext/train\_*.json} (root), \code{logs/} \\
+Seeds (Table~\ref{tab:seeds}) & \code{retry\_experiment/results/seed\_*.json} (seed 42: \code{n10\_*.json}) \\
+Test results (Table~\ref{tab:test}) & \code{retry\_experiment/results/final\_*.json}, \code{ens\_*.json} \\
+Lucky fixes (Section~\ref{sec:lucky}) & \code{strict\_fail\_*} fields in the MBPP rows of the files above \\
+QLoRA seeds and precision swap & \code{results/ext/eval\_\{lora,qlora\}\_s4*\_mbpp.json},
+\code{results/ext/eval\_nf4adapter\_bf16base\_mbpp.json},
+\code{results/ext/eval\_bf16adapter\_nf4base\_mbpp.json} (root) \\
+Code writing (Section~\ref{sec:spec}) & \code{bug\_repair\_methods/results/closed\_final/} \code{eval\_ia3f\_*\_humaneval-gen.json} \\
+\bottomrule
+\end{tabular}}
+
+\end{document}

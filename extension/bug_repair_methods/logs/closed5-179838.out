@@ -1,0 +1,78 @@
+Loading python 3.12.12 module ....
+=== loftq humaneval Thu Dec  3 08:23:59 PM PST 2026
+[qlora/humaneval] 395 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   4%|▍         | 11/290 [00:00<00:02, 109.43it/s]Loading weights:  47%|████▋     | 137/290 [00:00<00:00, 780.45it/s]Loading weights:  93%|█████████▎| 269/290 [00:00<00:00, 1024.39it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 921.41it/s] 
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 215/395; 215/395 solved so far (301s)
+round 2: fixed 10/180; 225/395 solved so far (162s)
+round 3: fixed 2/170; 227/395 solved so far (157s)
+[qlora/humaneval] pass rate 57.5%; repair rate by round {'1': 0.5443, '2': 0.5696, '3': 0.5747}; 10.3 min; wrote results/closed/eval_loftq_humaneval.json
+=== loftq humaneval-gen Thu Dec  3 08:34:30 PM PST 2026
+[qlora/humaneval-gen] 164 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   3%|▎         | 9/290 [00:00<00:03, 89.63it/s]Loading weights:  47%|████▋     | 136/290 [00:00<00:00, 781.66it/s]Loading weights:  92%|█████████▏| 268/290 [00:00<00:00, 1021.21it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 915.54it/s] 
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 0: 6/164 pass@1
+round 1: fixed 0/158; 6/164 solved so far (174s)
+round 2: fixed 0/158; 6/164 solved so far (94s)
+round 3: fixed 0/158; 6/164 solved so far (93s)
+[qlora/humaneval-gen] pass@1 3.7%, pass rate 3.7%; repair rate by round {'1': 0.0, '2': 0.0, '3': 0.0}; 7.8 min; wrote results/closed/eval_loftq_humaneval-gen.json
+=== qlora_attn_r16 humaneval Thu Dec  3 08:42:27 PM PST 2026
+[qlora/humaneval] 395 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   3%|▎         | 9/290 [00:00<00:03, 89.30it/s]Loading weights:  47%|████▋     | 137/290 [00:00<00:00, 780.00it/s]Loading weights:  93%|█████████▎| 269/290 [00:00<00:00, 1024.17it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 919.05it/s] 
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 272/395; 272/395 solved so far (221s)
+round 2: fixed 2/123; 274/395 solved so far (120s)
+round 3: fixed 2/121; 276/395 solved so far (77s)
+[qlora/humaneval] pass rate 69.9%; repair rate by round {'1': 0.6886, '2': 0.6937, '3': 0.6987}; 7.0 min; wrote results/closed/eval_qlora_attn_r16_humaneval.json
+=== qlora_attn_r16 humaneval-gen Thu Dec  3 08:49:35 PM PST 2026
+[qlora/humaneval-gen] 164 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   4%|▍         | 12/290 [00:00<00:02, 119.85it/s]Loading weights:  47%|████▋     | 137/290 [00:00<00:00, 783.70it/s]Loading weights:  93%|█████████▎| 269/290 [00:00<00:00, 1025.88it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 924.25it/s] 
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 0: 3/164 pass@1
+round 1: fixed 1/161; 4/164 solved so far (133s)
+round 2: fixed 0/160; 4/164 solved so far (87s)
+round 3: fixed 0/160; 4/164 solved so far (87s)
+[qlora/humaneval-gen] pass@1 1.8%, pass rate 2.4%; repair rate by round {'1': 0.0062, '2': 0.0062, '3': 0.0062}; 6.8 min; wrote results/closed/eval_qlora_attn_r16_humaneval-gen.json
+=== qlora_attn_r64 humaneval Thu Dec  3 08:56:36 PM PST 2026
+[qlora/humaneval] 395 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   3%|▎         | 9/290 [00:00<00:03, 89.54it/s]Loading weights:  47%|████▋     | 137/290 [00:00<00:00, 782.22it/s]Loading weights:  93%|█████████▎| 269/290 [00:00<00:00, 1025.68it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 920.83it/s] 
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 222/395; 222/395 solved so far (374s)
+round 2: fixed 3/173; 225/395 solved so far (181s)
+round 3: fixed 0/170; 225/395 solved so far (181s)
+[qlora/humaneval] pass rate 57.0%; repair rate by round {'1': 0.562, '2': 0.5696, '3': 0.5696}; 12.3 min; wrote results/closed/eval_qlora_attn_r64_humaneval.json
+=== qlora_attn_r64 humaneval-gen Thu Dec  3 09:09:01 PM PST 2026
+[qlora/humaneval-gen] 164 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   4%|▍         | 11/290 [00:00<00:02, 109.74it/s]Loading weights:  47%|████▋     | 137/290 [00:00<00:00, 783.13it/s]Loading weights:  93%|█████████▎| 269/290 [00:00<00:00, 1026.26it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 922.98it/s] 
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 0: 0/164 pass@1
+round 1: fixed 0/164; 0/164 solved so far (156s)
+round 2: fixed 0/164; 0/164 solved so far (139s)
+round 3: fixed 0/164; 0/164 solved so far (139s)
+[qlora/humaneval-gen] pass@1 0.0%, pass rate 0.0%; repair rate by round {'1': 0.0, '2': 0.0, '3': 0.0}; 8.5 min; wrote results/closed/eval_qlora_attn_r64_humaneval-gen.json
+=== qlora_mlp_r16 humaneval Thu Dec  3 09:17:44 PM PST 2026
+[qlora/humaneval] 395 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/290 [00:00<00:04, 59.99it/s]Loading weights:  47%|████▋     | 136/290 [00:00<00:00, 786.81it/s]Loading weights:  93%|█████████▎| 269/290 [00:00<00:00, 1026.82it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 920.34it/s] 
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 244/395; 244/395 solved so far (222s)
+round 2: fixed 4/151; 248/395 solved so far (128s)
+round 3: fixed 0/147; 248/395 solved so far (108s)
+[qlora/humaneval] pass rate 62.8%; repair rate by round {'1': 0.6177, '2': 0.6278, '3': 0.6278}; 7.6 min; wrote results/closed/eval_qlora_mlp_r16_humaneval.json
+=== qlora_mlp_r16 humaneval-gen Thu Dec  3 09:25:32 PM PST 2026
+[qlora/humaneval-gen] 164 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   4%|▍         | 13/290 [00:00<00:02, 129.87it/s]Loading weights:  47%|████▋     | 137/290 [00:00<00:00, 781.38it/s]Loading weights:  93%|█████████▎| 269/290 [00:00<00:00, 1024.49it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 923.44it/s] 
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 0: 1/164 pass@1
+round 1: fixed 0/163; 1/164 solved so far (86s)
+round 2: fixed 0/163; 1/164 solved so far (69s)
+round 3: fixed 0/163; 1/164 solved so far (69s)
+[qlora/humaneval-gen] pass@1 0.6%, pass rate 0.6%; repair rate by round {'1': 0.0, '2': 0.0, '3': 0.0}; 5.3 min; wrote results/closed/eval_qlora_mlp_r16_humaneval-gen.json
+ALL_DONE

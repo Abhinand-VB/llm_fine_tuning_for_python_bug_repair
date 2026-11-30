@@ -1,0 +1,12 @@
+Job 180608 on g32.hpc.coe at Sat Dec  5 03:19:40 AM PST 2026
+Loading python 3.12.12 module ....
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 222/290 [00:00<00:00, 2210.00it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2230.49it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+lora humaneval 395 NVIDIA H100 NVL
+<string>:36: SyntaxWarning: invalid decimal literal
+{"system": "lora", "set": "humaneval", "arm": "1.0:orig:1.6:10", "seed": 0, "n": 395, "by_round": [0.6962, 0.8759, 0.9165], "sec": 125}
+<string>:17: SyntaxWarning: invalid escape sequence '\R'
+{"system": "lora", "set": "humaneval", "arm": "1.0:orig:1.6:10", "seed": 1, "n": 395, "by_round": [0.6962, 0.8633, 0.9013], "sec": 126}
+{"system": "lora", "set": "humaneval", "arm": "1.0:orig:1.6:10", "seed": 2, "n": 395, "by_round": [0.6962, 0.8785, 0.9038], "sec": 125}
+Finished at Sat Dec  5 03:27:43 AM PST 2026

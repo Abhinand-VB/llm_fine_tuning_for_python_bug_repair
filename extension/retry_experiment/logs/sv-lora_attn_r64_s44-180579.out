@@ -1,0 +1,13 @@
+Job 180579 on g32.hpc.coe at Sat Dec  5 01:56:34 AM PST 2026
+Loading python 3.12.12 module ....
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 221/290 [00:00<00:00, 2183.95it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2216.10it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+lora mbpp-val 693 NVIDIA H100 NVL
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:10", "seed": 0, "n": 693, "by_round": [0.6883, 0.8615, 0.8918], "strict_fail_round1": [5, 471], "strict_fail_retry": [17, 141], "sec": 242}
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:10", "seed": 1, "n": 693, "by_round": [0.6883, 0.8672, 0.8947], "strict_fail_round1": [5, 471], "strict_fail_retry": [7, 143], "sec": 279}
+<string>:2: SyntaxWarning: invalid escape sequence '\.'
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:10", "seed": 2, "n": 693, "by_round": [0.6883, 0.8499, 0.9033], "strict_fail_round1": [5, 471], "strict_fail_retry": [14, 149], "sec": 272}
+Finished at Sat Dec  5 02:11:45 AM PST 2026

@@ -1,0 +1,15 @@
+Job 180313 on g31.hpc.coe at Fri Dec  4 05:59:07 PM PST 2026
+Loading python 3.12.12 module ....
+=== loftq
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   1%|          | 3/290 [00:00<00:15, 18.28it/s]Loading weights:   2%|▏         | 5/290 [00:09<11:28,  2.41s/it]Loading weights:  47%|████▋     | 136/290 [00:10<00:08, 19.04it/s]Loading weights:  92%|█████████▏| 268/290 [00:10<00:00, 44.94it/s]Loading weights: 100%|██████████| 290/290 [00:10<00:00, 28.53it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+qlora mbpp-val 693 NVIDIA H100 NVL
+{"system": "qlora", "set": "mbpp-val", "arm": "1.0:orig:1.6:10", "seed": 0, "n": 693, "by_round": [0.6566, 0.8629, 0.9105], "strict_fail_round1": [7, 449], "strict_fail_retry": [23, 176], "sec": 386}
+{"system": "qlora", "set": "mbpp-val", "arm": "1.0:orig:1.6:10", "seed": 1, "n": 693, "by_round": [0.6566, 0.86, 0.9004], "strict_fail_round1": [7, 449], "strict_fail_retry": [19, 169], "sec": 463}
+<string>:2: SyntaxWarning: invalid escape sequence '\.'
+<string>:2: SyntaxWarning: invalid escape sequence '\{'
+<string>:7: SyntaxWarning: 'int' object is not subscriptable; perhaps you missed a comma?
+<string>:2: SyntaxWarning: invalid decimal literal
+{"system": "qlora", "set": "mbpp-val", "arm": "1.0:orig:1.6:10", "seed": 2, "n": 693, "by_round": [0.6566, 0.8745, 0.8947], "strict_fail_round1": [7, 449], "strict_fail_retry": [22, 165], "sec": 444}
+Finished at Fri Dec  4 06:24:15 PM PST 2026

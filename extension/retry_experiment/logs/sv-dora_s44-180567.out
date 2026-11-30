@@ -1,0 +1,11 @@
+Job 180567 on g31.hpc.coe at Sat Dec  5 01:16:58 AM PST 2026
+Loading python 3.12.12 module ....
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 225/290 [00:00<00:00, 2244.92it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2229.50it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+lora mbpp-val 693 NVIDIA H100 NVL
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:10", "seed": 0, "n": 693, "by_round": [0.6941, 0.873, 0.9163], "strict_fail_round1": [15, 475], "strict_fail_retry": [19, 154], "sec": 473}
+<string>:2: SyntaxWarning: invalid escape sequence '\ '
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:10", "seed": 1, "n": 693, "by_round": [0.6941, 0.8701, 0.9033], "strict_fail_round1": [15, 475], "strict_fail_retry": [17, 145], "sec": 482}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:10", "seed": 2, "n": 693, "by_round": [0.6941, 0.8672, 0.9004], "strict_fail_round1": [15, 475], "strict_fail_retry": [17, 143], "sec": 467}
+Finished at Sat Dec  5 01:44:59 AM PST 2026

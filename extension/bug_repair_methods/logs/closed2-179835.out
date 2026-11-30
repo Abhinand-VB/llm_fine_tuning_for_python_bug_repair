@@ -1,0 +1,70 @@
+Loading python 3.12.12 module ....
+=== lora_3ep humaneval Thu Dec  3 08:23:59 PM PST 2026
+[lora/humaneval] 395 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 243/290 [00:00<00:00, 2395.71it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2451.29it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 279/395; 279/395 solved so far (176s)
+round 2: fixed 6/116; 285/395 solved so far (69s)
+round 3: fixed 1/110; 286/395 solved so far (68s)
+[lora/humaneval] pass rate 72.4%; repair rate by round {'1': 0.7063, '2': 0.7215, '3': 0.7241}; 5.2 min; wrote results/closed/eval_lora_3ep_humaneval.json
+=== lora_3ep humaneval-gen Thu Dec  3 08:29:24 PM PST 2026
+[lora/humaneval-gen] 164 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  81%|████████  | 234/290 [00:00<00:00, 2339.81it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2379.92it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 0: 13/164 pass@1
+round 1: fixed 0/151; 13/164 solved so far (78s)
+round 2: fixed 0/151; 13/164 solved so far (77s)
+round 3: fixed 0/151; 13/164 solved so far (77s)
+[lora/humaneval-gen] pass@1 7.9%, pass rate 7.9%; repair rate by round {'1': 0.0, '2': 0.0, '3': 0.0}; 5.6 min; wrote results/closed/eval_lora_3ep_humaneval-gen.json
+=== qlora_3ep humaneval Thu Dec  3 08:35:09 PM PST 2026
+[qlora/humaneval] 395 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   6%|▌         | 16/290 [00:00<00:01, 157.73it/s]Loading weights:  51%|█████▏    | 149/290 [00:00<00:00, 841.61it/s]Loading weights:  99%|█████████▊| 286/290 [00:00<00:00, 1081.28it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 954.40it/s] 
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 262/395; 262/395 solved so far (323s)
+round 2: fixed 2/133; 264/395 solved so far (147s)
+round 3: fixed 0/131; 264/395 solved so far (147s)
+[qlora/humaneval] pass rate 66.8%; repair rate by round {'1': 0.6633, '2': 0.6684, '3': 0.6684}; 10.3 min; wrote results/closed/eval_qlora_3ep_humaneval.json
+=== qlora_3ep humaneval-gen Thu Dec  3 08:45:36 PM PST 2026
+[qlora/humaneval-gen] 164 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   4%|▍         | 13/290 [00:00<00:02, 129.82it/s]Loading weights:  51%|█████     | 147/290 [00:00<00:00, 837.01it/s]Loading weights:  97%|█████████▋| 280/290 [00:00<00:00, 1060.67it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 945.63it/s] 
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 0: 2/164 pass@1
+round 1: fixed 0/162; 2/164 solved so far (126s)
+round 2: fixed 0/162; 2/164 solved so far (136s)
+round 3: fixed 0/162; 2/164 solved so far (136s)
+[qlora/humaneval-gen] pass@1 1.2%, pass rate 1.2%; repair rate by round {'1': 0.0, '2': 0.0, '3': 0.0}; 9.2 min; wrote results/closed/eval_qlora_3ep_humaneval-gen.json
+=== full_lr1e-5 humaneval Thu Dec  3 08:54:56 PM PST 2026
+[full/humaneval] 395 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:09,  4.16it/s]Loading weights:  14%|█▍        | 40/290 [00:00<00:01, 145.68it/s]Loading weights:  27%|██▋       | 78/290 [00:00<00:00, 225.49it/s]Loading weights:  43%|████▎     | 124/290 [00:00<00:00, 293.72it/s]Loading weights:  59%|█████▉    | 172/290 [00:00<00:00, 337.48it/s]Loading weights:  76%|███████▌  | 220/290 [00:00<00:00, 373.16it/s]Loading weights:  91%|█████████▏| 265/290 [00:00<00:00, 394.50it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 313.05it/s]
+round 1: fixed 271/395; 271/395 solved so far (84s)
+round 2: fixed 5/124; 276/395 solved so far (32s)
+round 3: fixed 0/119; 276/395 solved so far (32s)
+[full/humaneval] pass rate 69.9%; repair rate by round {'1': 0.6861, '2': 0.6987, '3': 0.6987}; 2.5 min; wrote results/closed/eval_full_lr1e-5_humaneval.json
+=== full_lr1e-5 humaneval-gen Thu Dec  3 08:57:32 PM PST 2026
+[full/humaneval-gen] 164 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 208/290 [00:00<00:00, 2062.74it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2114.00it/s]
+round 0: 0/164 pass@1
+round 1: fixed 0/164; 0/164 solved so far (31s)
+round 2: fixed 0/164; 0/164 solved so far (31s)
+round 3: fixed 0/164; 0/164 solved so far (31s)
+[full/humaneval-gen] pass@1 0.0%, pass rate 0.0%; repair rate by round {'1': 0.0, '2': 0.0, '3': 0.0}; 2.1 min; wrote results/closed/eval_full_lr1e-5_humaneval-gen.json
+=== full_lr5e-6 humaneval Thu Dec  3 08:59:46 PM PST 2026
+[full/humaneval] 395 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:08,  4.24it/s]Loading weights:  14%|█▍        | 40/290 [00:00<00:01, 147.55it/s]Loading weights:  26%|██▌       | 76/290 [00:00<00:00, 220.58it/s]Loading weights:  41%|████▏     | 120/290 [00:00<00:00, 290.07it/s]Loading weights:  55%|█████▌    | 160/290 [00:00<00:00, 318.58it/s]Loading weights:  72%|███████▏  | 208/290 [00:00<00:00, 352.22it/s]Loading weights:  88%|████████▊ | 256/290 [00:00<00:00, 384.42it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 308.55it/s]
+round 1: fixed 271/395; 271/395 solved so far (90s)
+round 2: fixed 6/124; 277/395 solved so far (36s)
+round 3: fixed 0/118; 277/395 solved so far (35s)
+[full/humaneval] pass rate 70.1%; repair rate by round {'1': 0.6861, '2': 0.7013, '3': 0.7013}; 2.7 min; wrote results/closed/eval_full_lr5e-6_humaneval.json
+=== full_lr5e-6 humaneval-gen Thu Dec  3 09:02:35 PM PST 2026
+[full/humaneval-gen] 164 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 219/290 [00:00<00:00, 2180.93it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2223.65it/s]
+round 0: 10/164 pass@1
+round 1: fixed 3/154; 13/164 solved so far (31s)
+round 2: fixed 0/151; 13/164 solved so far (29s)
+round 3: fixed 0/151; 13/164 solved so far (29s)
+[full/humaneval-gen] pass@1 6.1%, pass rate 7.9%; repair rate by round {'1': 0.0195, '2': 0.0195, '3': 0.0195}; 2.2 min; wrote results/closed/eval_full_lr5e-6_humaneval-gen.json
+ALL_DONE

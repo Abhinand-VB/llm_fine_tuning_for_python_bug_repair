@@ -95,7 +95,7 @@ On the SJSU HPC, `bash slurm/run_all.sh` submits the training and every evaluati
 | Member | Responsibilities |
 |---|---|
 | **Neha Rao** (016403179) | Leads the evaluation harness and HumanEval benchmarking; produces comparison charts and final documentation |
-| **Abhinand Vijayakumar Binsu** (019107920) | Co-manages the MBPP data pipeline, assists with SLURM fine-tuning jobs, contributes to evaluation analysis |
+| **Abhinand Vijayakumar Binsu** | Co-manages the MBPP data pipeline, assists with SLURM fine-tuning jobs, contributes to evaluation analysis |
 | **Sai Bhavana Aluri** (020092033) | Leads model configuration and LoRA/QLoRA training via SLURM; supports dataset validation |
 
 ## References

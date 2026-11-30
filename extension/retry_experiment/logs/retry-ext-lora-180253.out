@@ -1,0 +1,9 @@
+Job 180253 on g20.hpc.coe at Fri Dec  4 01:46:53 PM PST 2026
+Loading python 3.12.12 module ....
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 221/290 [00:00<00:00, 2191.63it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2206.77it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+lora mbpp-val 693 NVIDIA H100 NVL
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:5", "seed": 0, "n": 693, "by_round": [0.6898, 0.7561, 0.7893], "strict_fail_round1": [11, 472], "strict_fail_retry": [7, 69], "sec": 150}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:2.0:5", "seed": 0, "n": 693, "by_round": [0.6898, 0.7633, 0.8081], "strict_fail_round1": [11, 472], "strict_fail_retry": [9, 82], "sec": 389}
+Finished at Fri Dec  4 01:58:16 PM PST 2026

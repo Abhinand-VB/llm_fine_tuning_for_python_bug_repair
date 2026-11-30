@@ -1,0 +1,123 @@
+Job 179974 on cs001.hpc.coe at Fri Dec  4 01:54:07 AM PST 2026
+Loading python 3.12.12 module ....
+=== train ia3_s42 Fri Dec  4 01:54:07 AM PST 2026
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<02:17,  2.10it/s]Loading weights:   7%|▋         | 21/290 [00:00<00:05, 47.38it/s]Loading weights:  11%|█▏        | 33/290 [00:00<00:03, 65.09it/s]Loading weights:  16%|█▌        | 45/290 [00:00<00:03, 72.08it/s]Loading weights:  20%|██        | 58/290 [00:00<00:02, 84.42it/s]Loading weights:  35%|███▍      | 101/290 [00:01<00:01, 174.07it/s]Loading weights:  46%|████▌     | 134/290 [00:01<00:00, 214.26it/s]Loading weights:  55%|█████▌    | 160/290 [00:01<00:00, 221.68it/s]Loading weights:  67%|██████▋   | 193/290 [00:01<00:00, 236.22it/s]Loading weights:  81%|████████▏ | 236/290 [00:01<00:00, 288.01it/s]Loading weights:  92%|█████████▏| 267/290 [00:01<00:00, 271.87it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 176.02it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[ia3_s42] train=48 val=48 examples; dtype=bf16; 4bit=False
+Adding EOS to train dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Adding EOS to train dataset: 100%|██████████| 48/48 [00:00<00:00, 4671.04 examples/s]
+Tokenizing train dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Tokenizing train dataset: 100%|██████████| 48/48 [00:00<00:00, 697.61 examples/s]
+Building labels for train dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Building labels for train dataset: 100%|██████████| 48/48 [00:00<00:00, 3659.22 examples/s]
+Truncating train dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Truncating train dataset: 100%|██████████| 48/48 [00:00<00:00, 7208.51 examples/s]
+Dropping fully masked examples from train dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Dropping fully masked examples from train dataset: 100%|██████████| 48/48 [00:00<00:00, 16377.34 examples/s]
+Adding EOS to eval dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Adding EOS to eval dataset: 100%|██████████| 48/48 [00:00<00:00, 16045.80 examples/s]
+Tokenizing eval dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Tokenizing eval dataset: 100%|██████████| 48/48 [00:00<00:00, 806.65 examples/s]
+Building labels for eval dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Building labels for eval dataset: 100%|██████████| 48/48 [00:00<00:00, 3649.01 examples/s]
+Truncating eval dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Truncating eval dataset: 100%|██████████| 48/48 [00:00<00:00, 7013.40 examples/s]
+Dropping fully masked examples from eval dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Dropping fully masked examples from eval dataset: 100%|██████████| 48/48 [00:00<00:00, 16525.21 examples/s]
+  0%|          | 0/9 [00:00<?, ?it/s] 11%|█         | 1/9 [00:04<00:34,  4.30s/it] 22%|██▏       | 2/9 [00:06<00:20,  2.91s/it] 33%|███▎      | 3/9 [00:08<00:14,  2.46s/it]
+  0%|          | 0/6 [00:00<?, ?it/s][A
+ 67%|██████▋   | 4/6 [00:00<00:00, 28.70it/s][A                                             
+                                             [A 33%|███▎      | 3/9 [00:08<00:14,  2.46s/it]
+100%|██████████| 6/6 [00:00<00:00, 28.70it/s][A
+                                             [A 44%|████▍     | 4/9 [00:10<00:11,  2.40s/it] 56%|█████▌    | 5/9 [00:12<00:09,  2.28s/it] 67%|██████▋   | 6/9 [00:14<00:06,  2.16s/it]{'eval_loss': '0.06102', 'eval_runtime': '0.301', 'eval_samples_per_second': '159.5', 'eval_steps_per_second': '19.93', 'eval_entropy': '0.09536', 'eval_mean_token_accuracy': '0.986', 'eval_num_tokens': '1.671e+04', 'epoch': '1'}
+
+  0%|          | 0/6 [00:00<?, ?it/s][A
+ 67%|██████▋   | 4/6 [00:00<00:00, 28.91it/s][A                                             
+                                             [A 67%|██████▋   | 6/9 [00:14<00:06,  2.16s/it]
+100%|██████████| 6/6 [00:00<00:00, 28.91it/s][A
+                                             [A 78%|███████▊  | 7/9 [00:16<00:04,  2.19s/it] 89%|████████▉ | 8/9 [00:18<00:02,  2.11s/it]100%|██████████| 9/9 [00:20<00:00,  2.05s/it]{'eval_loss': '0.05387', 'eval_runtime': '0.2699', 'eval_samples_per_second': '177.9', 'eval_steps_per_second': '22.23', 'eval_entropy': '0.07505', 'eval_mean_token_accuracy': '0.986', 'eval_num_tokens': '3.341e+04', 'epoch': '2'}
+
+  0%|          | 0/6 [00:00<?, ?it/s][A
+ 67%|██████▋   | 4/6 [00:00<00:00, 27.68it/s][A                                             
+                                             [A100%|██████████| 9/9 [00:20<00:00,  2.05s/it]
+100%|██████████| 6/6 [00:00<00:00, 27.68it/s][A
+                                             [A                                             100%|██████████| 9/9 [00:20<00:00,  2.05s/it]100%|██████████| 9/9 [00:20<00:00,  2.33s/it]
+{'eval_loss': '0.05289', 'eval_runtime': '0.2779', 'eval_samples_per_second': '172.7', 'eval_steps_per_second': '21.59', 'eval_entropy': '0.07368', 'eval_mean_token_accuracy': '0.9863', 'eval_num_tokens': '5.012e+04', 'epoch': '3'}
+{'train_runtime': '20.94', 'train_samples_per_second': '6.875', 'train_steps_per_second': '0.43', 'train_loss': '0.05277', 'epoch': '3'}
+[ia3_s42] done in 0.35 min; trainable 122,880 (0.025%); peak 1.172 GB
+[ia3_s42] adapter -> adapters/plan3_smoke/ia3_s42; metrics -> /fs/atipa/home/USER/bug_repair_methods/results/train_ia3_s42.json
+=== eval ia3_s42_ep1 on mbpp-val Fri Dec  4 01:55:10 AM PST 2026
+[lora/mbpp-val] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 248/290 [00:00<00:00, 2479.48it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2465.79it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 4/8; 4/8 solved so far (2s)
+round 2: fixed 0/4; 4/8 solved so far (2s)
+round 3: fixed 0/4; 4/8 solved so far (2s)
+[lora/mbpp-val] pass rate 50.0%; repair rate by round {'1': 0.5, '2': 0.5, '3': 0.5}; 0.1 min; wrote results/plan3_smoke/eval_ia3_s42_ep1_mbpp-val.json
+=== eval ia3_s42_ep1 on mbpp Fri Dec  4 01:55:24 AM PST 2026
+[lora/mbpp] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 245/290 [00:00<00:00, 2437.33it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2486.30it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 3/8; 3/8 solved so far (2s)
+round 2: fixed 0/5; 3/8 solved so far (2s)
+round 3: fixed 0/5; 3/8 solved so far (2s)
+[lora/mbpp] pass rate 37.5%; repair rate by round {'1': 0.375, '2': 0.375, '3': 0.375}; 0.1 min; wrote results/plan3_smoke/eval_ia3_s42_ep1_mbpp.json
+=== eval ia3_s42_ep1 on humaneval Fri Dec  4 01:55:37 AM PST 2026
+[lora/humaneval] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 220/290 [00:00<00:00, 2175.88it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2233.63it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 1/8; 1/8 solved so far (5s)
+round 2: fixed 0/7; 1/8 solved so far (5s)
+round 3: fixed 0/7; 1/8 solved so far (5s)
+[lora/humaneval] pass rate 12.5%; repair rate by round {'1': 0.125, '2': 0.125, '3': 0.125}; 0.2 min; wrote results/plan3_smoke/eval_ia3_s42_ep1_humaneval.json
+=== eval ia3_s42_ep2 on mbpp-val Fri Dec  4 01:55:59 AM PST 2026
+[lora/mbpp-val] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 255/290 [00:00<00:00, 2496.06it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2580.21it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 4/8; 4/8 solved so far (2s)
+round 2: fixed 0/4; 4/8 solved so far (2s)
+round 3: fixed 0/4; 4/8 solved so far (2s)
+[lora/mbpp-val] pass rate 50.0%; repair rate by round {'1': 0.5, '2': 0.5, '3': 0.5}; 0.1 min; wrote results/plan3_smoke/eval_ia3_s42_ep2_mbpp-val.json
+=== eval ia3_s42_ep2 on mbpp Fri Dec  4 01:56:12 AM PST 2026
+[lora/mbpp] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  81%|████████  | 235/290 [00:00<00:00, 2349.25it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2389.72it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 1/8; 1/8 solved so far (3s)
+round 2: fixed 0/7; 1/8 solved so far (2s)
+round 3: fixed 0/7; 1/8 solved so far (2s)
+[lora/mbpp] pass rate 12.5%; repair rate by round {'1': 0.125, '2': 0.125, '3': 0.125}; 0.1 min; wrote results/plan3_smoke/eval_ia3_s42_ep2_mbpp.json
+=== eval ia3_s42_ep2 on humaneval Fri Dec  4 01:56:27 AM PST 2026
+[lora/humaneval] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 231/290 [00:00<00:00, 2307.54it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2347.41it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 1/8; 1/8 solved so far (5s)
+round 2: fixed 0/7; 1/8 solved so far (5s)
+round 3: fixed 0/7; 1/8 solved so far (5s)
+[lora/humaneval] pass rate 12.5%; repair rate by round {'1': 0.125, '2': 0.125, '3': 0.125}; 0.2 min; wrote results/plan3_smoke/eval_ia3_s42_ep2_humaneval.json
+=== eval ia3_s42_ep3 on mbpp-val Fri Dec  4 01:56:50 AM PST 2026
+[lora/mbpp-val] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 221/290 [00:00<00:00, 2196.15it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2296.71it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 4/8; 4/8 solved so far (2s)
+round 2: fixed 0/4; 4/8 solved so far (2s)
+round 3: fixed 0/4; 4/8 solved so far (2s)
+[lora/mbpp-val] pass rate 50.0%; repair rate by round {'1': 0.5, '2': 0.5, '3': 0.5}; 0.1 min; wrote results/plan3_smoke/eval_ia3_s42_ep3_mbpp-val.json
+=== eval ia3_s42_ep3 on mbpp Fri Dec  4 01:57:03 AM PST 2026
+[lora/mbpp] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  80%|████████  | 232/290 [00:00<00:00, 2296.71it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2369.02it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 1/8; 1/8 solved so far (3s)
+round 2: fixed 0/7; 1/8 solved so far (2s)
+round 3: fixed 0/7; 1/8 solved so far (2s)
+[lora/mbpp] pass rate 12.5%; repair rate by round {'1': 0.125, '2': 0.125, '3': 0.125}; 0.1 min; wrote results/plan3_smoke/eval_ia3_s42_ep3_mbpp.json
+=== eval ia3_s42_ep3 on humaneval Fri Dec  4 01:57:18 AM PST 2026
+[lora/humaneval] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  80%|████████  | 233/290 [00:00<00:00, 2329.69it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2373.01it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+round 1: fixed 1/8; 1/8 solved so far (5s)
+round 2: fixed 0/7; 1/8 solved so far (5s)
+round 3: fixed 0/7; 1/8 solved so far (5s)
+[lora/humaneval] pass rate 12.5%; repair rate by round {'1': 0.125, '2': 0.125, '3': 0.125}; 0.2 min; wrote results/plan3_smoke/eval_ia3_s42_ep3_humaneval.json
+Finished at Fri Dec  4 01:57:40 AM PST 2026

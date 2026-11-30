@@ -1,0 +1,20 @@
+Job 180272 on g21.hpc.coe at Fri Dec  4 03:09:07 PM PST 2026
+Loading python 3.12.12 module ....
+=== reg_qlora16_drop10_ep2
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 231/290 [00:00<00:00, 2295.44it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2297.58it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+lora mbpp-val 693 NVIDIA H100 NVL
+{"system": "lora", "set": "mbpp-val", "arm": "1.05:last:0:1", "seed": 0, "n": 693, "by_round": [0.6811, 0.6955, 0.6955], "strict_fail_round1": [5, 466], "strict_fail_retry": [1, 10], "sec": 99}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.0:5", "seed": 0, "n": 693, "by_round": [0.6768, 0.772, 0.8009], "strict_fail_round1": [5, 463], "strict_fail_retry": [1, 86], "sec": 145}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:5", "seed": 0, "n": 693, "by_round": [0.6768, 0.7994, 0.8268], "strict_fail_round1": [5, 463], "strict_fail_retry": [2, 104], "sec": 135}
+=== reg_qlora16_drop10_ep1
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  79%|███████▊  | 228/290 [00:00<00:00, 2274.23it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2304.35it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+lora mbpp-val 693 NVIDIA H100 NVL
+{"system": "lora", "set": "mbpp-val", "arm": "1.05:last:0:1", "seed": 0, "n": 693, "by_round": [0.6638, 0.684, 0.684], "strict_fail_round1": [4, 454], "strict_fail_retry": [0, 14], "sec": 103}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.0:5", "seed": 0, "n": 693, "by_round": [0.6609, 0.785, 0.8196], "strict_fail_round1": [5, 452], "strict_fail_retry": [3, 110], "sec": 136}
+<string>:4: SyntaxWarning: 'int' object is not callable; perhaps you missed a comma?
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:5", "seed": 0, "n": 693, "by_round": [0.6609, 0.8167, 0.8615], "strict_fail_round1": [5, 452], "strict_fail_retry": [8, 139], "sec": 258}
+Finished at Fri Dec  4 03:33:10 PM PST 2026

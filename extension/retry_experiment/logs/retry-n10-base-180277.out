@@ -1,0 +1,325 @@
+Job 180277 on g22.hpc.coe at Fri Dec  4 03:33:45 PM PST 2026
+Loading python 3.12.12 module ....
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 243/290 [00:00<00:00, 2408.11it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2393.63it/s]
+baseline mbpp-val 693 NVIDIA H100 NVL
+['Valid string.', 'String length should be atleast 8.']
+['String must have 1 upper case character.', 'String must have 1 upper case character.']
+['Valid string.', 'String length should be atleast 8.']
+['Valid string.', 'String length should be atleast 8.']
+['String must have 1 upper case character.', 'String must have 1 upper case character.']
+['Valid string.', 'String length should be atleast 8.']
+['Valid string.', 'String length should be atleast 8.']
+['Valid string.', 'String length should be atleast 8.']
+['Valid string.', 'String length should be atleast 8.']
+['String must have 1 upper case character.', 'String must have 1 upper case character.']
+['Valid string.']
+<string>:3: SyntaxWarning: invalid escape sequence '\d'
+<string>:4: SyntaxWarning: invalid escape sequence '\d'
+<string>:4: SyntaxWarning: invalid escape sequence '\W'
+{'test': 0, 'message': '<lambda>', 'result': None}
+{'test': 1, 'message': '<lambda>', 'result': <re.Match object; span=(3, 4), match='P'>}
+{'test': 2, 'message': '<lambda>', 'result': <re.Match object; span=(0, 3), match='123'>}
+{'test': 3, 'message': '<lambda>', 'result': True}
+[{'test': 0, 'message': '<lambda>', 'result': None}, {'test': 1, 'message': '<lambda>', 'result': <re.Match object; span=(3, 4), match='P'>}, {'test': 2, 'message': '<lambda>', 'result': <re.Match object; span=(0, 3), match='123'>}, {'test': 3, 'message': '<lambda>', 'result': True}]
+{'test': 0, 'message': '<lambda>', 'result': <re.Match object; span=(0, 6), match='python'>}
+{'test': 1, 'message': '<lambda>', 'result': None}
+{'test': 2, 'message': '<lambda>', 'result': None}
+{'test': 3, 'message': '<lambda>', 'result': False}
+['Valid string.']
+<string>:6: SyntaxWarning: invalid escape sequence '\w'
+True
+False
+5
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+<string>:4: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+18
+9
+3
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+Linear Sequence
+Non Linear Sequence
+Linear Sequence
+Non Linear Sequence
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+0
+<string>:5: SyntaxWarning: invalid escape sequence '\d'
+1
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+5
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+{"system": "baseline", "set": "mbpp-val", "arm": "1.05:orig:1.0:5", "seed": 0, "n": 693, "by_round": [0.3348, 0.5844, 0.6926], "strict_fail_round1": [20, 226], "strict_fail_retry": [47, 248], "sec": 255}
+<string>:4: SyntaxWarning: invalid escape sequence '\d'
+<string>:9: RuntimeWarning: invalid value encountered in scalar divide
+<string>:10: RuntimeWarning: invalid value encountered in scalar divide
+(0, 'python programming language')
+(None, None)
+(None, None)
+(None, None)
+(0, 'a')
+(0, 'abc')
+(15, 17)
+[['Clearly']]
+10
+20
+35
+56
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+Python
+HelloWorld
+123abcDef
+!!!这是一个测试!!
+<string>:6: SyntaxWarning: invalid escape sequence '\w'
+<string>:2: SyntaxWarning: 'generator' object is not subscriptable; perhaps you missed a comma?
+1
+2
+4
+16
+0-7: Clearly
+1-7: Clearly
+<string>:2: SyntaxWarning: invalid escape sequence '\.'
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:5: SyntaxWarning: invalid escape sequence '\w'
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+<string>:5: SyntaxWarning: invalid escape sequence '\w'
+0-7: Clearly
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+(15, 17)
+{"system": "baseline", "set": "mbpp-val", "arm": "1.05:orig:1.0:5", "seed": 1, "n": 693, "by_round": [0.3348, 0.5974, 0.6739], "strict_fail_round1": [20, 226], "strict_fail_retry": [40, 235], "sec": 248}
+<string>:2: SyntaxWarning: invalid escape sequence '\.'
+<string>:5: SyntaxWarning: invalid escape sequence '\w'
+<string>:7: SyntaxWarning: invalid escape sequence '\w'
+(-1.9999999999999998, 2.0000000000000004)
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+True
+30
+2
+Linear Sequence
+Linear Sequence
+6
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+<string>:5: SyntaxWarning: invalid escape sequence '\w'
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+[]
+[4]
+[0]
+16
+2
+1
+<string>:4: SyntaxWarning: invalid escape sequence '\d'
+12
+5
+3
+2
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+<string>:4: SyntaxWarning: invalid escape sequence '\d'
+<string>:8: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+<string>:8: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+True
+{"system": "baseline", "set": "mbpp-val", "arm": "1.05:orig:1.0:5", "seed": 2, "n": 693, "by_round": [0.3348, 0.6061, 0.6825], "strict_fail_round1": [20, 226], "strict_fail_retry": [45, 241], "sec": 246}
+{5: 1, 6: 1, (5, 6): 1, 7: 1, (8, 9): 1, 9: 1}
+True
+True
+True
+<string>:4: SyntaxWarning: invalid escape sequence '\d'
+<string>:5: SyntaxWarning: invalid escape sequence '\d'
+<string>:8: SyntaxWarning: invalid escape sequence '\d'
+Python
+Python
+Hello World
+(1, [[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])
+(2, [[3, 4], [5, 6, 7]])
+2
+<string>:6: SyntaxWarning: invalid escape sequence '\s'
+True
+True
+0-7: Clearly
+20
+56
+252
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+<string>:4: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+False
+False
+False
+False
+False
+False
+False
+True
+2147483648
+5
+6
+3
+7
+32
+9
+11
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+(45, 4.5)
+<string>:5: SyntaxWarning: invalid escape sequence '\w'
+<string>:6: SyntaxWarning: invalid escape sequence '\d'
+Non Linear Sequence
+Non Linear Sequence
+Linear Sequence
+Non Linear Sequence
+Non Linear Sequence
+0 - 0: Clearly
+The triangle is not scalene
+<string>:6: SyntaxWarning: invalid escape sequence '\d'
+['Valid string.']
+['Valid string.']
+['Valid string.']
+['Invalid string at position 2.']
+<string>:6: SyntaxWarning: invalid escape sequence '\w'
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+1: Clearly
+True
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+{"system": "baseline", "set": "mbpp-val", "arm": "1.05:orig:1.0:10", "seed": 0, "n": 693, "by_round": [0.3348, 0.6869, 0.7734], "strict_fail_round1": [20, 226], "strict_fail_retry": [52, 304], "sec": 323}
+1512
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+<function check_string.<locals>.<lambda> at 0x7efc703dfa60>
+<function check_string.<locals>.<lambda> at 0x7efc703dfa60>
+<function check_string.<locals>.<lambda> at 0x7efc703dfa60>
+<function check_string.<locals>.<lambda> at 0x7efc703dfa60>
+<function check_string.<locals>.<lambda> at 0x7efc703dfa60>
+<function check_string.<locals>.<lambda> at 0x7efc703dfa60>
+pytho
+worl
+Pytho
+Worl
+Worl
+Cap
+False
+False
+False
+6
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+7
+11
+49
+True
+True
+True
+True
+False
+[<function check_string.<locals>.<lambda> at 0x7efc70d60540>, <function check_string.<locals>.<lambda> at 0x7efc703f3ce0>, <function check_string.<locals>.<lambda> at 0x7efc703f3d80>]
+[<function check_string.<locals>.<lambda> at 0x7efc703f3d80>, <function check_string.<locals>.<lambda> at 0x7efc703f3c40>]
+[<function check_string.<locals>.<lambda> at 0x7efc70d60540>, <function check_string.<locals>.<lambda> at 0x7efc703f3c40>, <function check_string.<locals>.<lambda> at 0x7efc703f3ce0>]
+[<function check_string.<locals>.<lambda> at 0x7efc70d60540>, <function check_string.<locals>.<lambda> at 0x7efc703f3c40>, <function check_string.<locals>.<lambda> at 0x7efc703f3d80>]
+[<function check_string.<locals>.<lambda> at 0x7efc70d60540>, <function check_string.<locals>.<lambda> at 0x7efc703f3c40>, <function check_string.<locals>.<lambda> at 0x7efc703f3d80>, <function check_string.<locals>.<lambda> at 0x7efc703f3ce0>]
+['String must have 1 upper case character.', 'String must have 1 lower case charac...', 'String length should be atleast 8.']
+['String must have 1 upper case character.', 'String must have 1 lower case charac...', 'String length should be atleast 8.']
+['Valid string.']
+Pytho
+True
+False
+<string>:5: SyntaxWarning: invalid escape sequence '\d'
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+
+15
+25
+37
+
+
+68
+79
+
+
+1
+5
+(-1.9999999999999998, 2.0000000000000004)
+7
+11
+49
+{"system": "baseline", "set": "mbpp-val", "arm": "1.05:orig:1.0:10", "seed": 1, "n": 693, "by_round": [0.3348, 0.6898, 0.7908], "strict_fail_round1": [20, 226], "strict_fail_retry": [60, 316], "sec": 332}
+True
+False
+<string>:3: SyntaxWarning: invalid escape sequence '\d'
+<string>:5: SyntaxWarning: invalid escape sequence '\d'
+<string>:4: SyntaxWarning: invalid escape sequence '\s'
+
+
+
+Leading
+Trailing
+
+52
+0-1: Clearly, he has no excuse for such behavior
+7
+<string>:4: SyntaxWarning: invalid escape sequence '\d'
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+9
+4
+9
+12
+<string>:9: SyntaxWarning: invalid escape sequence '\s'
+<string>:8: SyntaxWarning: invalid escape sequence '\w'
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+Positions: []
+Adverbs: []
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:6: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+[15, 25, 37, 68, 79]
+[False, True, False, False]
+[False, False, False, 'String length should be atleast 8.']
+[False, False, False, False]
+[False, True, False, False]
+[False, False, False, 'String length should be atleast 8.']
+<string>:3: SyntaxWarning: invalid escape sequence '\s'
+<string>:9: SyntaxWarning: invalid escape sequence '\w'
+['String must have 1 number.', 'String length should be atleast 8.']
+['String must have 1 upper case character.', 'String length should be atleast 8.']
+['String must have 1 upper case character.', 'String must have 1 number.', 'String length should be atleast 8.']
+['String must have 1 lower case character.', 'String must have 1 number.', 'String length should be atleast 8.']
+['String must have 1 upper case character.', 'String must have 1 lower case character.', 'String must have 1 number.', 'String length should be atleast 8.']
+<string>:2: SyntaxWarning: invalid escape sequence '\d'
+Python
+Hello World
+123 Abc Xyz
+
+31
+0
+0
+0
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:6: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:4: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:6: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+<string>:7: SyntaxWarning: invalid escape sequence '\d'
+<string>:7: SyntaxWarning: invalid escape sequence '\d'
+1-2: ly
+31
+{"system": "baseline", "set": "mbpp-val", "arm": "1.05:orig:1.0:10", "seed": 2, "n": 693, "by_round": [0.3348, 0.6811, 0.7734], "strict_fail_round1": [20, 226], "strict_fail_retry": [66, 304], "sec": 319}
+Finished at Fri Dec  4 04:03:44 PM PST 2026

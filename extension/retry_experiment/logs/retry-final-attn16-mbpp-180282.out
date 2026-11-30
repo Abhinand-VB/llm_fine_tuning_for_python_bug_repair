@@ -1,0 +1,26 @@
+Job 180282 on g27.hpc.coe at Fri Dec  4 04:17:03 PM PST 2026
+Loading python 3.12.12 module ....
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  71%|███████   | 206/290 [00:00<00:00, 2046.52it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2108.26it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+lora mbpp 1483 NVIDIA H100 NVL
+{"system": "lora", "set": "mbpp", "arm": "1.05:last:0:1", "seed": 0, "n": 1483, "by_round": [0.6696, 0.6837, 0.6851], "strict_fail_round1": [16, 978], "strict_fail_retry": [2, 22], "sec": 178}
+<string>:4: SyntaxWarning: invalid escape sequence '\+'
+{"system": "lora", "set": "mbpp", "arm": "1.0:orig:1.6:5", "seed": 0, "n": 1483, "by_round": [0.675, 0.8206, 0.8678], "strict_fail_round1": [13, 984], "strict_fail_retry": [25, 279], "sec": 421}
+{"system": "lora", "set": "mbpp", "arm": "1.0:orig:1.6:5", "seed": 1, "n": 1483, "by_round": [0.675, 0.8092, 0.8658], "strict_fail_round1": [13, 984], "strict_fail_retry": [27, 277], "sec": 413}
+<string>:4: SyntaxWarning: invalid escape sequence '\/'
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+{"system": "lora", "set": "mbpp", "arm": "1.0:orig:1.6:5", "seed": 2, "n": 1483, "by_round": [0.675, 0.8078, 0.8523], "strict_fail_round1": [13, 984], "strict_fail_retry": [24, 257], "sec": 414}
+1
+0
+<string>:4: SyntaxWarning: invalid escape sequence '\?'
+<string>:4: SyntaxWarning: invalid escape sequence '\d'
+{"system": "lora", "set": "mbpp", "arm": "1.0:orig:1.6:10", "seed": 0, "n": 1483, "by_round": [0.675, 0.8591, 0.8995], "strict_fail_round1": [13, 984], "strict_fail_retry": [34, 326], "sec": 459}
+1
+<string>:3: SyntaxWarning: 'generator' object is not subscriptable; perhaps you missed a comma?
+0
+{"system": "lora", "set": "mbpp", "arm": "1.0:orig:1.6:10", "seed": 1, "n": 1483, "by_round": [0.675, 0.8591, 0.9029], "strict_fail_round1": [13, 984], "strict_fail_retry": [34, 331], "sec": 506}
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+<string>:4: SyntaxWarning: invalid escape sequence '\w'
+{"system": "lora", "set": "mbpp", "arm": "1.0:orig:1.6:10", "seed": 2, "n": 1483, "by_round": [0.675, 0.857, 0.8928], "strict_fail_round1": [13, 984], "strict_fail_retry": [28, 316], "sec": 488}
+Finished at Fri Dec  4 05:12:19 PM PST 2026

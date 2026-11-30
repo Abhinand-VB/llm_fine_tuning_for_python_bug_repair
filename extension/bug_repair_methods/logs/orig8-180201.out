@@ -1,0 +1,21 @@
+Job 180201 on cs004.hpc.coe at Fri Dec  4 12:06:56 PM PST 2026
+Loading python 3.12.12 module ....
+NVIDIA A100-PCIE-40GB
+=== train lora_orig8_s42 Fri Dec  4 12:06:59 PM PST 2026
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  69%|██████▉   | 200/290 [00:00<00:00, 1999.22it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2112.77it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+[lora_orig8_s42] train=338 val=84 examples; dtype=bf16; 4bit=False
+Adding EOS to train dataset:   0%|          | 0/338 [00:00<?, ? examples/s]Adding EOS to train dataset: 100%|██████████| 338/338 [00:00<00:00, 29620.67 examples/s]
+Tokenizing train dataset:   0%|          | 0/338 [00:00<?, ? examples/s]Tokenizing train dataset:  46%|████▌     | 154/338 [00:00<00:00, 1525.39 examples/s]Tokenizing train dataset:  93%|█████████▎| 315/338 [00:00<00:00, 1570.68 examples/s]Tokenizing train dataset: 100%|██████████| 338/338 [00:00<00:00, 1387.48 examples/s]
+Building labels for train dataset:   0%|          | 0/338 [00:00<?, ? examples/s]Building labels for train dataset: 100%|██████████| 338/338 [00:00<00:00, 6341.67 examples/s]
+Truncating train dataset:   0%|          | 0/338 [00:00<?, ? examples/s]Truncating train dataset: 100%|██████████| 338/338 [00:00<00:00, 12997.13 examples/s]
+Dropping fully masked examples from train dataset:   0%|          | 0/338 [00:00<?, ? examples/s]Dropping fully masked examples from train dataset: 100%|██████████| 338/338 [00:00<00:00, 41241.45 examples/s]
+Adding EOS to eval dataset:   0%|          | 0/84 [00:00<?, ? examples/s]Adding EOS to eval dataset: 100%|██████████| 84/84 [00:00<00:00, 23931.64 examples/s]
+Tokenizing eval dataset:   0%|          | 0/84 [00:00<?, ? examples/s]Tokenizing eval dataset: 100%|██████████| 84/84 [00:00<00:00, 1287.22 examples/s]
+Building labels for eval dataset:   0%|          | 0/84 [00:00<?, ? examples/s]Building labels for eval dataset: 100%|██████████| 84/84 [00:00<00:00, 5487.02 examples/s]
+Truncating eval dataset:   0%|          | 0/84 [00:00<?, ? examples/s]Truncating eval dataset: 100%|██████████| 84/84 [00:00<00:00, 10098.65 examples/s]
+Dropping fully masked examples from eval dataset:   0%|          | 0/84 [00:00<?, ? examples/s]Dropping fully masked examples from eval dataset: 100%|██████████| 84/84 [00:00<00:00, 27471.46 examples/s]
+  0%|          | 0/176 [00:00<?, ?it/s]  1%|          | 1/176 [00:04<12:43,  4.36s/it]slurmstepd-cs004: error: *** JOB 180201 ON cs004 CANCELLED AT 2026-12-04T12:07:18 ***

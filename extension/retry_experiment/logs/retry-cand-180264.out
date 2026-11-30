@@ -1,0 +1,31 @@
+Job 180264 on g22.hpc.coe at Fri Dec  4 02:22:21 PM PST 2026
+Loading python 3.12.12 module ....
+=== lora_attn_r64
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 239/290 [00:00<00:00, 2378.93it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2384.31it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+lora mbpp-val 693 NVIDIA H100 NVL
+{"system": "lora", "set": "mbpp-val", "arm": "1.05:last:0:1", "seed": 0, "n": 693, "by_round": [0.6753, 0.6825, 0.6825], "strict_fail_round1": [8, 462], "strict_fail_retry": [0, 5], "sec": 77}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.0:5", "seed": 0, "n": 693, "by_round": [0.6912, 0.7879, 0.8297], "strict_fail_round1": [7, 473], "strict_fail_retry": [6, 96], "sec": 114}
+<string>:2: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+<string>:2: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+<string>:2: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+<string>:2: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:5", "seed": 0, "n": 693, "by_round": [0.6912, 0.8268, 0.8687], "strict_fail_round1": [7, 473], "strict_fail_retry": [12, 123], "sec": 159}
+=== lora_1ep
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  80%|████████  | 232/290 [00:00<00:00, 2317.45it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2356.49it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+lora mbpp-val 693 NVIDIA H100 NVL
+{"system": "lora", "set": "mbpp-val", "arm": "1.05:last:0:1", "seed": 0, "n": 693, "by_round": [0.6883, 0.7128, 0.7128], "strict_fail_round1": [8, 471], "strict_fail_retry": [1, 17], "sec": 83}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.0:5", "seed": 0, "n": 693, "by_round": [0.7042, 0.8196, 0.8485], "strict_fail_round1": [9, 482], "strict_fail_retry": [2, 100], "sec": 115}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:5", "seed": 0, "n": 693, "by_round": [0.7042, 0.824, 0.8701], "strict_fail_round1": [9, 482], "strict_fail_retry": [11, 115], "sec": 169}
+=== lora_mlp_r16
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  80%|████████  | 232/290 [00:00<00:00, 2319.56it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2347.27it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+lora mbpp-val 693 NVIDIA H100 NVL
+{"system": "lora", "set": "mbpp-val", "arm": "1.05:last:0:1", "seed": 0, "n": 693, "by_round": [0.6768, 0.6898, 0.6898], "strict_fail_round1": [7, 463], "strict_fail_retry": [0, 9], "sec": 68}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.0:5", "seed": 0, "n": 693, "by_round": [0.6941, 0.7893, 0.8196], "strict_fail_round1": [7, 475], "strict_fail_retry": [6, 87], "sec": 98}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:5", "seed": 0, "n": 693, "by_round": [0.6941, 0.8095, 0.8543], "strict_fail_round1": [7, 475], "strict_fail_retry": [15, 111], "sec": 197}
+Finished at Fri Dec  4 02:51:43 PM PST 2026

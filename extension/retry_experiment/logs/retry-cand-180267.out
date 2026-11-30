@@ -1,0 +1,42 @@
+Job 180267 on g27.hpc.coe at Fri Dec  4 02:26:53 PM PST 2026
+Loading python 3.12.12 module ....
+=== loftq
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:23,  3.47it/s]Loading weights:   1%|          | 3/290 [00:00<00:33,  8.59it/s]Loading weights:  12%|█▏        | 35/290 [00:00<00:02, 105.59it/s]Loading weights:  22%|██▏       | 65/290 [00:00<00:01, 161.33it/s]Loading weights:  35%|███▍      | 101/290 [00:00<00:00, 215.04it/s]Loading weights:  47%|████▋     | 136/290 [00:00<00:00, 252.88it/s]Loading weights:  59%|█████▉    | 171/290 [00:00<00:00, 279.98it/s]Loading weights:  70%|██████▉   | 202/290 [00:01<00:00, 287.25it/s]Loading weights:  80%|████████  | 233/290 [00:01<00:00, 287.08it/s]Loading weights:  93%|█████████▎| 269/290 [00:01<00:00, 300.12it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 225.56it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+qlora mbpp-val 693 NVIDIA H100 NVL
+{"system": "qlora", "set": "mbpp-val", "arm": "1.05:last:0:1", "seed": 0, "n": 693, "by_round": [0.6479, 0.6724, 0.6739], "strict_fail_round1": [7, 443], "strict_fail_retry": [0, 18], "sec": 140}
+{"system": "qlora", "set": "mbpp-val", "arm": "1.0:orig:1.0:5", "seed": 0, "n": 693, "by_round": [0.6566, 0.8023, 0.8369], "strict_fail_round1": [7, 449], "strict_fail_retry": [14, 125], "sec": 245}
+{"system": "qlora", "set": "mbpp-val", "arm": "1.0:orig:1.6:5", "seed": 0, "n": 693, "by_round": [0.6566, 0.8413, 0.8759], "strict_fail_round1": [7, 449], "strict_fail_retry": [25, 152], "sec": 390}
+=== prompt
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 208/290 [00:00<00:00, 2068.65it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2107.67it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+lora mbpp-val 693 NVIDIA H100 NVL
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/peft/peft_model.py:1673: UserWarning: Position ids are not supported for parameter efficient tuning. Ignoring position ids.
+  warnings.warn("Position ids are not supported for parameter efficient tuning. Ignoring position ids.")
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/peft/peft_model.py:1673: UserWarning: Position ids are not supported for parameter efficient tuning. Ignoring position ids.
+  warnings.warn("Position ids are not supported for parameter efficient tuning. Ignoring position ids.")
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/peft/peft_model.py:1673: UserWarning: Position ids are not supported for parameter efficient tuning. Ignoring position ids.
+  warnings.warn("Position ids are not supported for parameter efficient tuning. Ignoring position ids.")
+{"system": "lora", "set": "mbpp-val", "arm": "1.05:last:0:1", "seed": 0, "n": 693, "by_round": [0.5642, 0.596, 0.596], "strict_fail_round1": [21, 388], "strict_fail_retry": [2, 19], "sec": 71}
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/peft/peft_model.py:1673: UserWarning: Position ids are not supported for parameter efficient tuning. Ignoring position ids.
+  warnings.warn("Position ids are not supported for parameter efficient tuning. Ignoring position ids.")
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/peft/peft_model.py:1673: UserWarning: Position ids are not supported for parameter efficient tuning. Ignoring position ids.
+  warnings.warn("Position ids are not supported for parameter efficient tuning. Ignoring position ids.")
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/peft/peft_model.py:1673: UserWarning: Position ids are not supported for parameter efficient tuning. Ignoring position ids.
+  warnings.warn("Position ids are not supported for parameter efficient tuning. Ignoring position ids.")
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.0:5", "seed": 0, "n": 693, "by_round": [0.5599, 0.7085, 0.7706], "strict_fail_round1": [22, 385], "strict_fail_retry": [9, 143], "sec": 116}
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/peft/peft_model.py:1673: UserWarning: Position ids are not supported for parameter efficient tuning. Ignoring position ids.
+  warnings.warn("Position ids are not supported for parameter efficient tuning. Ignoring position ids.")
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/peft/peft_model.py:1673: UserWarning: Position ids are not supported for parameter efficient tuning. Ignoring position ids.
+  warnings.warn("Position ids are not supported for parameter efficient tuning. Ignoring position ids.")
+<string>:4: SyntaxWarning: invalid escape sequence '\D'
+<string>:5: SyntaxWarning: invalid decimal literal
+<string>:4: SyntaxWarning: invalid escape sequence '\.'
+4
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.6:5", "seed": 0, "n": 693, "by_round": [0.5599, 0.658, 0.7056], "strict_fail_round1": [22, 385], "strict_fail_retry": [10, 99], "sec": 285}
+Finished at Fri Dec  4 02:56:31 PM PST 2026

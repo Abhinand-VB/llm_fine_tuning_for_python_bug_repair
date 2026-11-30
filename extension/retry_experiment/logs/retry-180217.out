@@ -1,0 +1,10 @@
+Job 180217 on g31.hpc.coe at Fri Dec  4 12:54:26 PM PST 2026
+Loading python 3.12.12 module ....
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<01:50,  2.62it/s]Loading weights:   8%|▊         | 24/290 [00:00<00:04, 61.11it/s]Loading weights:  12%|█▏        | 36/290 [00:00<00:03, 69.39it/s]Loading weights:  19%|█▉        | 56/290 [00:00<00:02, 95.11it/s]Loading weights:  26%|██▌       | 74/290 [00:00<00:01, 112.49it/s]Loading weights:  33%|███▎      | 96/290 [00:01<00:01, 135.02it/s]Loading weights:  44%|████▍     | 127/290 [00:01<00:00, 173.48it/s]Loading weights:  51%|█████     | 148/290 [00:01<00:00, 182.96it/s]Loading weights:  58%|█████▊    | 168/290 [00:01<00:00, 177.05it/s]Loading weights:  67%|██████▋   | 193/290 [00:01<00:00, 193.14it/s]Loading weights:  74%|███████▍  | 215/290 [00:01<00:00, 178.51it/s]Loading weights:  85%|████████▍ | 246/290 [00:01<00:00, 207.47it/s]Loading weights:  92%|█████████▏| 268/290 [00:01<00:00, 205.04it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 154.98it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.
+  warnings.warn(
+lora mbpp-val 40 NVIDIA H100 NVL
+{"system": "lora", "set": "mbpp-val", "arm": "1.05:last:0:1", "seed": 0, "n": 40, "by_round": [0.75, 0.75, 0.75], "strict_fail_round1": [0, 30], "strict_fail_retry": [0, 0], "sec": 14}
+{"system": "lora", "set": "mbpp-val", "arm": "1.0:orig:1.0:5", "seed": 0, "n": 40, "by_round": [0.75, 0.75, 0.75], "strict_fail_round1": [0, 30], "strict_fail_retry": [0, 0], "sec": 16}
+{"system": "lora", "set": "mbpp-val", "arm": "1.05:hist:0.7:5", "seed": 0, "n": 40, "by_round": [0.75, 0.75, 0.75], "strict_fail_round1": [0, 30], "strict_fail_retry": [0, 0], "sec": 16}
+Finished at Fri Dec  4 12:57:00 PM PST 2026

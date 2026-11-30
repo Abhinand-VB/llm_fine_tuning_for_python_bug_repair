@@ -47,7 +47,7 @@ from `src/mutate.py`), so what you see on screen matches the evaluated numbers.
    coe-hpc1, so one hop is enough. Replace `g2` with your node:
 
    ```powershell
-   ssh -L 7860:g2:7860 019107920@coe-hpc1.sjsu.edu -N
+   ssh -L 7860:g2:7860 USER@coe-hpc1.sjsu.edu -N
    ```
 
    The terminal stays silent while the tunnel is open. Then open **http://localhost:7860**.

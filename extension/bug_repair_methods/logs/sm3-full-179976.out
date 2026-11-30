@@ -1,0 +1,114 @@
+Job 179976 on cs003.hpc.coe at Fri Dec  4 01:54:07 AM PST 2026
+Loading python 3.12.12 module ....
+=== train full_s42 Fri Dec  4 01:54:07 AM PST 2026
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  29%|██▊       | 83/290 [00:00<00:00, 826.63it/s]Loading weights:  76%|███████▌  | 220/290 [00:00<00:00, 1133.68it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1181.36it/s]
+/fs/atipa/home/USER/llm_fine_tuning_for_python_bug_repair/.venv/lib/python3.12/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[full_s42] train=48 val=48 examples; dtype=bf16; 4bit=False
+Adding EOS to train dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Adding EOS to train dataset: 100%|██████████| 48/48 [00:00<00:00, 11393.70 examples/s]
+Tokenizing train dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Tokenizing train dataset: 100%|██████████| 48/48 [00:00<00:00, 831.06 examples/s]
+Building labels for train dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Building labels for train dataset: 100%|██████████| 48/48 [00:00<00:00, 3845.56 examples/s]
+Truncating train dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Truncating train dataset: 100%|██████████| 48/48 [00:00<00:00, 7532.42 examples/s]
+Dropping fully masked examples from train dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Dropping fully masked examples from train dataset: 100%|██████████| 48/48 [00:00<00:00, 17191.24 examples/s]
+Adding EOS to eval dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Adding EOS to eval dataset: 100%|██████████| 48/48 [00:00<00:00, 16430.80 examples/s]
+Tokenizing eval dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Tokenizing eval dataset: 100%|██████████| 48/48 [00:00<00:00, 803.88 examples/s]
+Building labels for eval dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Building labels for eval dataset: 100%|██████████| 48/48 [00:00<00:00, 3882.72 examples/s]
+Truncating eval dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Truncating eval dataset: 100%|██████████| 48/48 [00:00<00:00, 7328.70 examples/s]
+Dropping fully masked examples from eval dataset:   0%|          | 0/48 [00:00<?, ? examples/s]Dropping fully masked examples from eval dataset: 100%|██████████| 48/48 [00:00<00:00, 17691.26 examples/s]
+  0%|          | 0/9 [00:00<?, ?it/s] 11%|█         | 1/9 [00:03<00:25,  3.14s/it] 22%|██▏       | 2/9 [00:05<00:17,  2.44s/it] 33%|███▎      | 3/9 [00:07<00:13,  2.22s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.44s/it][AWriting model shards: 100%|██████████| 1/1 [00:02<00:00,  2.44s/it]
+
+  0%|          | 0/6 [00:00<?, ?it/s][A
+ 50%|█████     | 3/6 [00:00<00:00, 25.98it/s][A
+100%|██████████| 6/6 [00:00<00:00, 24.58it/s][A                                             
+                                             [A 33%|███▎      | 3/9 [00:09<00:13,  2.22s/it]
+100%|██████████| 6/6 [00:00<00:00, 24.58it/s][A
+                                             [A 44%|████▍     | 4/9 [00:11<00:16,  3.28s/it] 56%|█████▌    | 5/9 [00:13<00:11,  2.81s/it] 67%|██████▋   | 6/9 [00:15<00:07,  2.52s/it]{'eval_loss': '0.04604', 'eval_runtime': '0.2939', 'eval_samples_per_second': '163.3', 'eval_steps_per_second': '20.42', 'eval_entropy': '0.05483', 'eval_mean_token_accuracy': '0.9867', 'eval_num_tokens': '1.671e+04', 'epoch': '1'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.34s/it][AWriting model shards: 100%|██████████| 1/1 [00:03<00:00,  3.34s/it]
+
+  0%|          | 0/6 [00:00<?, ?it/s][A
+ 50%|█████     | 3/6 [00:00<00:00, 28.31it/s][A
+100%|██████████| 6/6 [00:00<00:00, 22.84it/s][A                                             
+                                             [A 67%|██████▋   | 6/9 [00:19<00:07,  2.52s/it]
+100%|██████████| 6/6 [00:00<00:00, 22.84it/s][A
+                                             [A 78%|███████▊  | 7/9 [00:21<00:07,  3.53s/it] 89%|████████▉ | 8/9 [00:23<00:03,  3.08s/it]100%|██████████| 9/9 [00:25<00:00,  2.74s/it]{'eval_loss': '0.03888', 'eval_runtime': '0.3056', 'eval_samples_per_second': '157.1', 'eval_steps_per_second': '19.64', 'eval_entropy': '0.04529', 'eval_mean_token_accuracy': '0.9889', 'eval_num_tokens': '3.341e+04', 'epoch': '2'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.93s/it][AWriting model shards: 100%|██████████| 1/1 [00:01<00:00,  1.93s/it]
+
+  0%|          | 0/6 [00:00<?, ?it/s][A
+ 50%|█████     | 3/6 [00:00<00:00, 26.03it/s][A
+100%|██████████| 6/6 [00:00<00:00, 22.56it/s][A                                             
+                                             [A100%|██████████| 9/9 [00:27<00:00,  2.74s/it]
+100%|██████████| 6/6 [00:00<00:00, 22.56it/s][A
+                                             [A                                             100%|██████████| 9/9 [00:27<00:00,  2.74s/it]100%|██████████| 9/9 [00:27<00:00,  3.10s/it]
+{'eval_loss': '0.03714', 'eval_runtime': '0.3118', 'eval_samples_per_second': '154', 'eval_steps_per_second': '19.25', 'eval_entropy': '0.03355', 'eval_mean_token_accuracy': '0.9895', 'eval_num_tokens': '5.012e+04', 'epoch': '3'}
+{'train_runtime': '27.88', 'train_samples_per_second': '5.165', 'train_steps_per_second': '0.323', 'train_loss': '0.0312', 'epoch': '3'}
+[full_s42] done in 0.47 min; trainable 494,032,768 (100.0%); peak 9.24 GB
+[full_s42] adapter -> adapters/plan3_smoke/full_s42; metrics -> /fs/atipa/home/USER/bug_repair_methods/results/train_full_s42.json
+=== eval full_s42_ep1 on mbpp-val Fri Dec  4 01:54:52 AM PST 2026
+[full/mbpp-val] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<01:46,  2.73it/s]Loading weights:  21%|██▏       | 62/291 [00:00<00:01, 172.37it/s]Loading weights:  39%|███▉      | 113/291 [00:00<00:00, 268.46it/s]Loading weights:  55%|█████▍    | 159/291 [00:00<00:00, 319.97it/s]Loading weights:  76%|███████▋  | 222/291 [00:00<00:00, 402.78it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 333.53it/s]
+round 1: fixed 4/8; 4/8 solved so far (2s)
+round 2: fixed 0/4; 4/8 solved so far (1s)
+round 3: fixed 0/4; 4/8 solved so far (1s)
+[full/mbpp-val] pass rate 50.0%; repair rate by round {'1': 0.5, '2': 0.5, '3': 0.5}; 0.1 min; wrote results/plan3_smoke/eval_full_s42_ep1_mbpp-val.json
+=== eval full_s42_ep1 on mbpp Fri Dec  4 01:55:02 AM PST 2026
+[full/mbpp] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 125/291 [00:00<00:00, 1233.25it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1680.05it/s]
+round 1: fixed 1/8; 1/8 solved so far (2s)
+round 2: fixed 0/7; 1/8 solved so far (2s)
+round 3: fixed 0/7; 1/8 solved so far (2s)
+[full/mbpp] pass rate 12.5%; repair rate by round {'1': 0.125, '2': 0.125, '3': 0.125}; 0.1 min; wrote results/plan3_smoke/eval_full_s42_ep1_mbpp.json
+=== eval full_s42_ep1 on humaneval Fri Dec  4 01:55:14 AM PST 2026
+[full/humaneval] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 108/291 [00:00<00:00, 1079.10it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1641.44it/s]
+round 1: fixed 1/8; 1/8 solved so far (4s)
+round 2: fixed 0/7; 1/8 solved so far (4s)
+round 3: fixed 0/7; 1/8 solved so far (4s)
+[full/humaneval] pass rate 12.5%; repair rate by round {'1': 0.125, '2': 0.125, '3': 0.125}; 0.2 min; wrote results/plan3_smoke/eval_full_s42_ep1_humaneval.json
+=== eval full_s42_ep2 on mbpp-val Fri Dec  4 01:55:31 AM PST 2026
+[full/mbpp-val] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<00:54,  5.36it/s]Loading weights:   1%|          | 2/291 [00:00<00:53,  5.45it/s]Loading weights:  22%|██▏       | 65/291 [00:00<00:01, 198.95it/s]Loading weights:  42%|████▏     | 123/291 [00:00<00:00, 315.87it/s]Loading weights:  60%|█████▉    | 174/291 [00:00<00:00, 372.73it/s]Loading weights:  84%|████████▍ | 244/291 [00:00<00:00, 461.60it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 344.27it/s]
+round 1: fixed 7/8; 7/8 solved so far (2s)
+round 2: fixed 1/1; 8/8 solved so far (1s)
+[full/mbpp-val] pass rate 100.0%; repair rate by round {'1': 0.875, '2': 1.0, '3': 1.0}; 0.0 min; wrote results/plan3_smoke/eval_full_s42_ep2_mbpp-val.json
+=== eval full_s42_ep2 on mbpp Fri Dec  4 01:55:40 AM PST 2026
+[full/mbpp] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 196/291 [00:00<00:00, 1953.78it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2104.86it/s]
+round 1: fixed 3/8; 3/8 solved so far (2s)
+round 2: fixed 0/5; 3/8 solved so far (2s)
+round 3: fixed 0/5; 3/8 solved so far (2s)
+[full/mbpp] pass rate 37.5%; repair rate by round {'1': 0.375, '2': 0.375, '3': 0.375}; 0.1 min; wrote results/plan3_smoke/eval_full_s42_ep2_mbpp.json
+=== eval full_s42_ep2 on humaneval Fri Dec  4 01:55:51 AM PST 2026
+[full/humaneval] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  66%|██████▌   | 191/291 [00:00<00:00, 1905.17it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2115.11it/s]
+round 1: fixed 4/8; 4/8 solved so far (4s)
+round 2: fixed 0/4; 4/8 solved so far (4s)
+round 3: fixed 0/4; 4/8 solved so far (4s)
+[full/humaneval] pass rate 50.0%; repair rate by round {'1': 0.5, '2': 0.5, '3': 0.5}; 0.2 min; wrote results/plan3_smoke/eval_full_s42_ep2_humaneval.json
+=== eval full_s42_ep3 on mbpp-val Fri Dec  4 01:56:08 AM PST 2026
+[full/mbpp-val] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<01:53,  2.55it/s]Loading weights:  20%|█▉        | 57/291 [00:00<00:01, 151.41it/s]Loading weights:  39%|███▉      | 114/291 [00:00<00:00, 264.55it/s]Loading weights:  61%|██████    | 178/291 [00:00<00:00, 369.87it/s]Loading weights:  80%|████████  | 233/291 [00:00<00:00, 412.94it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 326.57it/s]
+round 1: fixed 7/8; 7/8 solved so far (2s)
+round 2: fixed 0/1; 7/8 solved so far (1s)
+round 3: fixed 0/1; 7/8 solved so far (1s)
+[full/mbpp-val] pass rate 87.5%; repair rate by round {'1': 0.875, '2': 0.875, '3': 0.875}; 0.1 min; wrote results/plan3_smoke/eval_full_s42_ep3_mbpp-val.json
+=== eval full_s42_ep3 on mbpp Fri Dec  4 01:56:19 AM PST 2026
+[full/mbpp] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 126/291 [00:00<00:00, 1257.21it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1737.71it/s]
+round 1: fixed 3/8; 3/8 solved so far (2s)
+round 2: fixed 0/5; 3/8 solved so far (2s)
+round 3: fixed 0/5; 3/8 solved so far (2s)
+[full/mbpp] pass rate 37.5%; repair rate by round {'1': 0.375, '2': 0.375, '3': 0.375}; 0.1 min; wrote results/plan3_smoke/eval_full_s42_ep3_mbpp.json
+=== eval full_s42_ep3 on humaneval Fri Dec  4 01:56:30 AM PST 2026
+[full/humaneval] 8 examples, 0-shot, 3 rounds, batch 32
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  30%|███       | 88/291 [00:00<00:00, 858.55it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1557.03it/s]
+round 1: fixed 4/8; 4/8 solved so far (4s)
+round 2: fixed 0/4; 4/8 solved so far (4s)
+round 3: fixed 0/4; 4/8 solved so far (4s)
+[full/humaneval] pass rate 50.0%; repair rate by round {'1': 0.5, '2': 0.5, '3': 0.5}; 0.2 min; wrote results/plan3_smoke/eval_full_s42_ep3_humaneval.json
+Finished at Fri Dec  4 01:56:47 AM PST 2026
