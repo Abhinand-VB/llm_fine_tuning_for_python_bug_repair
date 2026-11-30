@@ -293,6 +293,51 @@ def fig_loss(plt, train):
     plt.close(fig)
 
 
+ABLATIONS = ROOT / "results" / "ablations"
+
+
+def fig_epoch_ablation(plt, train, evals):
+    """Compare 3-epoch (main) vs 1-epoch ablation repair curves on MBPP if ablation evals exist."""
+    ab_evals = {
+        s: load(ABLATIONS / f"eval_{s}_1ep_mbpp.json")
+        for s in ("lora", "qlora")
+    }
+    present = [s for s in ("lora", "qlora") if ab_evals[s] and get(evals, s, "mbpp", "repair_rate_by_round")]
+    if not present:
+        return
+
+    fig, axes = plt.subplots(1, len(present), figsize=(5.4 * len(present), 3.6), squeeze=False)
+    for ax, s in zip(axes[0], present):
+        rr_3ep = get(evals, s, "mbpp", "repair_rate_by_round")
+        rr_1ep = (ab_evals[s].get("metrics") or {}).get("repair_rate_by_round") or {}
+
+        ks = [1, 2, 3]
+        ys_3ep = [100 * rr_3ep[str(k)] for k in ks if str(k) in rr_3ep]
+        ys_1ep = [100 * rr_1ep[str(k)] for k in ks if str(k) in rr_1ep]
+
+        ax.plot(ks[: len(ys_3ep)], ys_3ep, color=COLORS[s], linewidth=2, marker=MARKERS[s],
+                markersize=7, markeredgecolor="white", markeredgewidth=1.5, label="3 epochs (main)")
+        ax.plot(ks[: len(ys_1ep)], ys_1ep, color=COLORS[s], linewidth=2, linestyle="--",
+                marker="D", markersize=6, markeredgecolor="white", markeredgewidth=1.5,
+                label="1 epoch (ablation)")
+
+        if ys_3ep:
+            ax.annotate(f"3ep: {ys_3ep[-1]:.1f}%", (ks[len(ys_3ep) - 1], ys_3ep[-1]),
+                        xytext=(6, 4), textcoords="offset points", fontsize=8, color=INK)
+        if ys_1ep:
+            ax.annotate(f"1ep: {ys_1ep[-1]:.1f}%", (ks[len(ys_1ep) - 1], ys_1ep[-1]),
+                        xytext=(6, -12), textcoords="offset points", fontsize=8, color=INK_2)
+
+        ax.set_xticks([1, 2, 3])
+        ax.set_xlim(0.8, 3.75)
+        ax.set_ylim(0, 100)
+        style(ax, f"{LABELS[s]}: 1-epoch vs 3-epoch (MBPP)", "Repaired by round k (%)", "Repair round")
+        ax.legend(frameon=False, fontsize=8, loc="upper left")
+
+    fig.tight_layout()
+    fig.savefig(FIGURES / "epoch_ablation_comparison.png", dpi=200)
+    plt.close(fig)
+
 # ------------------------------------------------------------------ qualitative examples
 
 def write_examples(evals, k=3):
@@ -303,21 +348,31 @@ def write_examples(evals, k=3):
     if not base or not tuned:
         return
     name, tuned = tuned
+    qlora = evals.get(("qlora", "mbpp")) if name != "qlora" else None
     data = load_eval_set("mbpp", len(base["per_task"]))
+    vs = f"Baseline vs {LABELS[name]}" + (f" vs {LABELS['qlora']}" if qlora else "")
     L = ["# Qualitative examples (MBPP test mutants)", "",
-         f"Baseline vs {LABELS[name]}. Code is the final program each system produced.", ""]
+         f"{vs}. Code is the final program each system produced.", ""]
+
+    rnd = lambda r: "failed all 3" if r is None else f"solved round {r}"
 
     def block(title, i):
         ex, b, t = data[i], base["per_task"][i], tuned["per_task"][i]
         last = lambda row: row["rounds"][-1]["code"] if row["rounds"] else ""
-        return [f"### {title}: task {ex['task_id']} ({ex['bug_type']}, {ex['mutation']})", "",
-                f"**Problem:** {ex['problem']}", "", "**Buggy code**", "```python",
-                ex["buggy_code"], "```", "", f"**Initial feedback**", "```", ex["feedback"], "```", "",
-                f"**Baseline** (solved round {b['solved_round']})", "```python", last(b), "```", "",
-                f"**{LABELS[name]}** (solved round {t['solved_round']})", "```python", last(t),
-                "```", ""]
+        lines = [f"### {title}: task {ex['task_id']} ({ex['bug_type']}, {ex['mutation']})", "",
+                 f"**Problem:** {ex['problem']}", "", "**Buggy code**", "```python",
+                 ex["buggy_code"], "```", "", f"**Initial feedback**", "```", ex["feedback"], "```", "",
+                 f"**Baseline** ({rnd(b['solved_round'])})", "```python", last(b), "```", "",
+                 f"**{LABELS[name]}** ({rnd(t['solved_round'])})", "```python", last(t),
+                 "```", ""]
+        if qlora:
+            q = qlora["per_task"][i]
+            lines += [f"**{LABELS['qlora']}** ({rnd(q['solved_round'])})", "```python",
+                      last(q), "```", ""]
+        return lines
 
-    n = min(len(base["per_task"]), len(tuned["per_task"]))
+    n = min([len(base["per_task"]), len(tuned["per_task"])]
+            + ([len(qlora["per_task"])] if qlora else []))
     won = [i for i in range(n) if tuned["per_task"][i]["solved_round"] is not None
            and base["per_task"][i]["solved_round"] is None]
     lost = [i for i in range(n) if tuned["per_task"][i]["solved_round"] is None
@@ -326,15 +381,45 @@ def write_examples(evals, k=3):
                  and base["per_task"][i]["solved_round"] is None]
     noop = [i for i in range(n) if base["per_task"][i]["rounds"]
             and base["per_task"][i]["rounds"][0].get("unchanged")]
+    q_won = [i for i in range(n) if qlora and qlora["per_task"][i]["solved_round"] is not None
+             and base["per_task"][i]["solved_round"] is None]
+    q_txt = f"; {LABELS['qlora']} fixed {len(q_won)} the baseline missed" if qlora else ""
     L += [f"Counts over {n} tasks: {LABELS[name]} fixed {len(won)} the baseline missed; the "
           f"baseline fixed {len(lost)} that {LABELS[name]} missed; {len(both_fail)} unsolved by "
-          f"both; the baseline returned the buggy code unchanged in round 1 on {len(noop)}.", ""]
+          f"both{q_txt}; the baseline returned the buggy code unchanged in round 1 on {len(noop)}.", ""]
+    
+    if qlora:
+        q = qlora["per_task"]
+        t = tuned["per_task"]
+        lora_over_qlora = [i for i in range(n) if t[i]["solved_round"] is not None
+                           and q[i]["solved_round"] is None]
+        qlora_over_lora = [i for i in range(n) if q[i]["solved_round"] is not None
+                           and t[i]["solved_round"] is None]
+        both_tuned = [i for i in range(n) if t[i]["solved_round"] is not None
+                      and q[i]["solved_round"] is not None]
+        
+        counts_by_sys = {
+            LABELS["baseline"]: sum(1 for i in range(n)
+                                    if base["per_task"][i]["solved_round"] is not None),
+            LABELS[name]: sum(1 for i in range(n) if t[i]["solved_round"] is not None),
+            LABELS["qlora"]: sum(1 for i in range(n) if q[i]["solved_round"] is not None),
+        }
+        best = max(counts_by_sys, key=counts_by_sys.get)
+        
+        L[-2] = (L[-2][:-1] + f"; {LABELS[name]} fixed {len(lora_over_qlora)} that {LABELS['qlora']} "
+                 f"missed; {LABELS['qlora']} fixed {len(qlora_over_lora)} that {LABELS[name]} missed; "
+                 f"{len(both_tuned)} solved by both {LABELS[name]} and {LABELS['qlora']}."
+                 f" Overall, {best} solved the most tasks ({counts_by_sys[best]}/{n}).")
+        
+        
     for title, idx in ((f"{LABELS[name]} repairs, baseline fails", won),
                        (f"Baseline repairs, {LABELS[name]} fails", lost),
                        ("Both fail", both_fail),
                        ("Baseline returns the bug unchanged", noop)):
         for i in idx[:k]:
             L += block(title, i)
+            
+    
     (RESULTS / "examples.md").write_text("\n".join(L), encoding="utf-8")
 
 
@@ -352,6 +437,7 @@ def main():
     fig_accuracy_vs_compute(plt, rows)
     fig_by_bug_type(plt, rows)
     fig_loss(plt, train)
+    fig_epoch_ablation(plt, train, rows)
     write_examples(evals)
     found = [f"train_{s}" for s in train if train[s]] + [f"eval_{s}_{e}" for (s, e) in evals
                                                           if evals[(s, e)]]
